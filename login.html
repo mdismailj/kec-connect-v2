@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In | KEC CONNECT</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="kec-style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body class="justify-content-center py-4">
+
+<div class="container py-3">
+  <div class="row justify-content-center">
+    <div class="col-lg-10 col-xl-9 kec-animate">
+      <div class="auth-wrapper row g-0">
+        <div class="col-md-5 auth-banner d-none d-md-flex">
+          <div>
+            <a href="index.html" class="text-white text-decoration-none fw-bold fs-5 d-flex align-items-center gap-2 mb-5">
+              <span class="brand-mark"><i class="fa-solid fa-graduation-cap"></i></span>
+              <span>KEC CONNECT</span>
+            </a>
+            <span class="gateway-pill mb-3"><i class="fa-solid fa-key text-warning"></i> Member Access</span>
+            <h2 class="text-white fw-bold mb-3">Welcome Back, Scholar.</h2>
+            <p class="small text-white-50" style="line-height: 1.7;">
+              Sign in to open the protected Home Portal, view your Secure KEC ID, join Peer Study Pods, and track CAT/Semester portions.
+            </p>
+          </div>
+          <div class="bg-white bg-opacity-10 p-3 rounded-4 border border-white border-opacity-10">
+            <div class="small fw-bold text-info mb-1"><i class="fa-solid fa-shield-check me-1"></i> Institutional Domain Lock</div>
+            <div class="small text-white-50">Restricted to verified <strong class="text-white">@kongu.edu</strong> &amp; <strong class="text-white">@kongu.ac.in</strong> accounts.</div>
+          </div>
+        </div>
+
+        <div class="col-md-7 p-4 p-sm-5 bg-white">
+          <div class="d-flex justify-content-between align-items-center mb-4 pb-3 border-bottom">
+            <div>
+              <span class="badge bg-primary bg-opacity-10 text-primary fw-bold mb-1">Verified Login</span>
+              <h3 class="fw-bold text-dark mb-1">Portal Sign In</h3>
+              <p class="text-muted small mb-0">Enter your KEC credentials to access Home</p>
+            </div>
+            <img src="kec.png" alt="KEC Logo" class="shadow-sm border" style="height: 48px; width: 48px; object-fit: cover; border-radius: 12px;">
+          </div>
+
+          <form id="login-form">
+            <div class="mb-3">
+              <label for="email" class="form-label small fw-semibold text-dark">KEC Email Address</label>
+              <div class="input-group">
+                <span class="input-group-text bg-light border-end-0 text-muted"><i class="fa-regular fa-envelope"></i></span>
+                <input type="email" id="email" class="form-control border-start-0 ps-1" placeholder="name@kongu.edu" required>
+              </div>
+            </div>
+            <div class="mb-4">
+              <label for="password" class="form-label small fw-semibold text-dark">Password</label>
+              <div class="input-group">
+                <span class="input-group-text bg-light border-end-0 text-muted"><i class="fa-solid fa-lock"></i></span>
+                <input type="password" id="password" class="form-control border-start-0 ps-1" placeholder="••••••••" required>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary w-100 py-2.5 fw-semibold shadow-sm">
+              Sign In to Home Portal <i class="fa-solid fa-arrow-right ms-1"></i>
+            </button>
+          </form>
+
+          <div class="text-center mt-4 pt-3 border-top small text-muted">
+            New to KEC CONNECT? <a href="signup.html" class="text-primary fw-semibold text-decoration-none">Create Account</a>
+            <div class="mt-2"><a href="index.html" class="text-secondary text-decoration-none"><i class="fa-solid fa-house me-1"></i> Back to Gateway</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="supabase-config.js"></script>
+<script src="login.js"></script>
+</body>
+</html>

@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Peer Learning Hub | KEC CONNECT</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="kec-style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg kec-navbar sticky-top py-3">
+  <div class="container">
+    <a class="navbar-brand fw-bold text-dark d-flex align-items-center gap-2 text-decoration-none" href="home.html">
+      <span class="brand-mark"><i class="fa-solid fa-people-group"></i></span>
+      <span>
+        <span class="d-block lh-1">KEC CONNECT <span class="badge bg-success ms-1" style="font-size: 0.65rem;">PEER HUB</span></span>
+        <span class="brand-subtitle">Collaborative Study Network</span>
+      </span>
+    </a>
+    <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#peerNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="peerNav">
+      <ul class="navbar-nav kec-nav-links mx-auto gap-1">
+        <li class="nav-item"><a class="nav-link" href="home.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link active" href="peer-learning.html">Peer Learning</a></li>
+        <li class="nav-item"><a class="nav-link" href="academics.html">Regulations &amp; Portions</a></li>
+        <li class="nav-item"><a class="nav-link" href="dashboard.html">My Profile &amp; Directory</a></li>
+        <li class="nav-item"><a class="nav-link" href="contact.html">Coordinators</a></li>
+      </ul>
+      <button class="btn btn-outline-danger btn-sm fw-semibold px-3" onclick="logout()">
+        <i class="fa-solid fa-right-from-bracket me-1"></i> Logout
+      </button>
+    </div>
+  </div>
+</nav>
+
+<section class="kec-hero-banner py-4 mb-4">
+  <div class="container py-2">
+    <span class="gateway-pill mb-2"><i class="fa-solid fa-sparkles text-warning"></i> Live KEC Study Network</span>
+    <h2 class="text-white fw-bold mb-1">Peer-to-Peer Collaborative Learning Hub</h2>
+    <p class="small text-white-50 mb-0">Teach what you know, learn what you need. Host live study pods or solve peer doubts across KEC departments.</p>
+  </div>
+</section>
+
+<div class="container pb-5 kec-animate">
+  <div class="row g-4">
+    <div class="col-lg-5">
+      <div class="hub-card p-4">
+        <div class="d-flex align-items-center justify-content-between mb-3">
+          <h5 class="fw-bold mb-0"><i class="fa-solid fa-chalkboard-user text-primary me-2"></i>Host a Peer Study Pod</h5>
+          <span class="badge bg-primary bg-opacity-10 text-primary">Live Pods</span>
+        </div>
+        <form id="pod-form" class="mb-4 bg-light p-3 rounded-4 border">
+          <div class="mb-2">
+            <input type="text" id="pod-topic" class="form-control form-control-sm" placeholder="Topic (e.g., Linear Algebra Eigenvalues)" required>
+          </div>
+          <div class="row g-2 mb-2">
+            <div class="col-6">
+              <select id="pod-exam" class="form-select form-select-sm">
+                <option value="GATE">GATE</option>
+                <option value="CAT / GMAT">CAT / GMAT</option>
+                <option value="CAT-1 / CAT-2 Prep">CAT-1 / CAT-2 Prep</option>
+                <option value="Core Subjects">Core Subjects</option>
+                <option value="Coding / C / Python">Coding / C / Python</option>
+              </select>
+            </div>
+            <div class="col-6">
+              <input type="text" id="pod-time" class="form-control form-control-sm" placeholder="Today 5:00 PM" required>
+            </div>
+          </div>
+          <div class="mb-2">
+            <input type="text" id="pod-venue" class="form-control form-control-sm" placeholder="Venue or Meet Link (e.g., Library 2nd Flr)" required>
+          </div>
+          <button type="submit" class="btn btn-primary btn-sm w-100 fw-semibold">
+            <i class="fa-solid fa-plus me-1"></i> Create Study Pod
+          </button>
+        </form>
+
+        <h6 class="fw-bold text-uppercase text-muted small mb-3">Active Peer Study Pods</h6>
+        <div id="pods-list" class="small text-muted">Loading study pods...</div>
+      </div>
+    </div>
+
+    <div class="col-lg-7">
+      <div class="hub-card p-4">
+        <div class="d-flex align-items-center justify-content-between mb-3">
+          <h5 class="fw-bold mb-0"><i class="fa-solid fa-comments text-success me-2"></i>Peer Doubt-Solving Forum</h5>
+          <span class="badge bg-success bg-opacity-10 text-success">Q&amp;A Thread</span>
+        </div>
+        <form id="doubt-form" class="bg-light p-3 rounded-4 border mb-4">
+          <div class="row g-2 mb-2">
+            <div class="col-md-8">
+              <input type="text" id="doubt-title" class="form-control form-control-sm" placeholder="Ask a question..." required>
+            </div>
+            <div class="col-md-4">
+              <input type="text" id="doubt-subject" class="form-control form-control-sm" placeholder="Subject / Tag" required>
+            </div>
+          </div>
+          <textarea id="doubt-details" rows="2" class="form-control form-control-sm mb-2" placeholder="Explain where you are stuck..." required></textarea>
+          <button type="submit" class="btn btn-success btn-sm fw-semibold px-3">
+            <i class="fa-solid fa-paper-plane me-1"></i> Post Doubt to Peers
+          </button>
+        </form>
+
+        <h6 class="fw-bold text-uppercase text-muted small mb-3">Recent Peer Discussions</h6>
+        <div id="doubts-list" class="small text-muted">Loading peer doubts...</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer class="kec-footer">
+  <div class="container d-flex flex-column flex-sm-row justify-content-between align-items-center gap-2">
+    <div>&copy; 2026 <strong class="text-white">KEC CONNECT</strong> • Peer Learning Hub</div>
+    <div><a href="home.html">Back to Home Portal</a></div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="supabase-config.js"></script>
+<script>
+  let currentProfile = null;
+
+  async function initPeerHub() {
+    const { data: { session } } = await supabaseClient.auth.getSession();
+    if (!session) {
+      window.location.replace("index.html");
+      return;
+    }
+
+    const { data: profile } = await supabaseClient.from('profiles').select('*').eq('id', session.user.id).single();
+    if (!profile) return;
+    currentProfile = profile;
+    loadPods();
+    loadDoubts();
+  }
+
+  document.getElementById("pod-form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const { error } = await supabaseClient.from('peer_sessions').insert([{
+      topic: document.getElementById("pod-topic").value.trim(),
+      exam_or_subject: document.getElementById("pod-exam").value,
+      schedule_time: document.getElementById("pod-time").value.trim(),
+      venue_or_link: document.getElementById("pod-venue").value.trim(),
+      host_id: currentProfile.id,
+      host_name: currentProfile.full_name,
+      host_dept: currentProfile.department
+    }]);
+    if (error) alert(error.message);
+    else { document.getElementById("pod-form").reset(); loadPods(); }
+  });
+
+  async function loadPods() {
+    const { data: pods } = await supabaseClient.from('peer_sessions').select('*').order('created_at', { ascending: false });
+    const { data: members } = await supabaseClient.from('peer_session_members').select('*');
+
+    const container = document.getElementById("pods-list");
+    if (!pods || pods.length === 0) {
+      container.innerHTML = `<p class="text-muted">No active study pods yet.</p>`;
+      return;
+    }
+
+    container.innerHTML = pods.map(pod => {
+      const podMembers = (members || []).filter(m => m.session_id === pod.id);
+      const hasJoined = podMembers.some(m => m.user_id === currentProfile.id);
+
+      return `
+        <div class="pod-card">
+          <div class="d-flex justify-content-between align-items-start">
+            <span class="badge bg-primary mb-1">${escapeHTML(pod.exam_or_subject)}</span>
+            <span class="badge bg-dark">${podMembers.length} Joined</span>
+          </div>
+          <h6 class="fw-bold text-dark mb-1">${escapeHTML(pod.topic)}</h6>
+          <div class="text-muted small mb-1"><i class="fa-regular fa-clock me-1"></i>${escapeHTML(pod.schedule_time)} • <i class="fa-solid fa-location-dot me-1"></i>${escapeHTML(pod.venue_or_link)}</div>
+          <div class="text-secondary" style="font-size: 11px;">Hosted by <strong>${escapeHTML(pod.host_name)}</strong> (${escapeHTML(pod.host_dept)})</div>
+          <div class="mt-2">
+            ${hasJoined
+              ? `<button class="btn btn-outline-danger btn-sm py-0 px-2" onclick="leavePod('${pod.id}')">Leave Pod</button>`
+              : `<button class="btn btn-primary btn-sm py-0 px-2" onclick="joinPod('${pod.id}')">Join Pod</button>`
+            }
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  async function joinPod(sessionId) {
+    const { error } = await supabaseClient.from('peer_session_members').insert([{
+      session_id: sessionId, user_id: currentProfile.id, user_name: currentProfile.full_name
+    }]);
+    if (error) alert(error.message);
+    else loadPods();
+  }
+
+  async function leavePod(sessionId) {
+    await supabaseClient.from('peer_session_members').delete().eq('session_id', sessionId).eq('user_id', currentProfile.id);
+    loadPods();
+  }
+
+  document.getElementById("doubt-form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const { error } = await supabaseClient.from('peer_doubts').insert([{
+      title: document.getElementById("doubt-title").value.trim(),
+      subject: document.getElementById("doubt-subject").value.trim(),
+      details: document.getElementById("doubt-details").value.trim(),
+      asked_by_id: currentProfile.id,
+      asked_by_name: currentProfile.full_name,
+      asked_by_role: currentProfile.role
+    }]);
+    if (error) alert(error.message);
+    else { document.getElementById("doubt-form").reset(); loadDoubts(); }
+  });
+
+  async function loadDoubts() {
+    const { data: doubts } = await supabaseClient.from('peer_doubts').select('*').order('created_at', { ascending: false });
+    const { data: answers } = await supabaseClient.from('peer_answers').select('*').order('created_at', { ascending: true });
+
+    const container = document.getElementById("doubts-list");
+    if (!doubts || doubts.length === 0) {
+      container.innerHTML = `<p class="text-muted">No doubts asked yet.</p>`;
+      return;
+    }
+
+    container.innerHTML = doubts.map(d => {
+      const dAnswers = (answers || []).filter(a => a.doubt_id === d.id);
+      return `
+        <div class="doubt-card">
+          <div class="d-flex justify-content-between align-items-center mb-1">
+            <span class="badge bg-info bg-opacity-10 text-primary">${escapeHTML(d.subject)}</span>
+            <span class="badge role-badge-${d.asked_by_role}">${d.asked_by_role.toUpperCase()}</span>
+          </div>
+          <h6 class="fw-bold text-dark mb-1">${escapeHTML(d.title)}</h6>
+          <p class="text-secondary small mb-2">${escapeHTML(d.details)}</p>
+          <div class="text-muted mb-2" style="font-size: 11px;">Asked by ${escapeHTML(d.asked_by_name)}</div>
+
+          <div class="mb-2">
+            ${dAnswers.map(a => `
+              <div class="answer-box">
+                <div class="d-flex justify-content-between align-items-center mb-1">
+                  <strong class="text-dark" style="font-size: 12px;">${escapeHTML(a.answered_by_name)}</strong>
+                  <span class="badge role-badge-${a.answered_by_role}" style="font-size: 10px;">${a.answered_by_role.toUpperCase()}</span>
+                </div>
+                <div>${escapeHTML(a.answer_text)}</div>
+              </div>
+            `).join('')}
+          </div>
+
+          <div class="input-group input-group-sm mt-2">
+            <input type="text" id="ans-${d.id}" class="form-control" placeholder="Write a peer explanation...">
+            <button class="btn btn-outline-success fw-semibold" onclick="postAnswer('${d.id}')">Reply</button>
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  async function postAnswer(doubtId) {
+    const input = document.getElementById(`ans-${doubtId}`);
+    const text = input.value.trim();
+    if (!text) return;
+
+    const { error } = await supabaseClient.from('peer_answers').insert([{
+      doubt_id: doubtId,
+      answer_text: text,
+      answered_by_id: currentProfile.id,
+      answered_by_name: currentProfile.full_name,
+      answered_by_role: currentProfile.role
+    }]);
+    if (error) alert(error.message);
+    else loadDoubts();
+  }
+
+  async function logout() {
+    await supabaseClient.auth.signOut();
+    window.location.replace("index.html");
+  }
+
+  initPeerHub();
+</script>
+</body>
+</html>

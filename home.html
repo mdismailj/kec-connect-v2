@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home | KEC CONNECT Executive Portal</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="kec-style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+
+<!-- Executive Glass Navbar -->
+<nav class="navbar navbar-expand-lg kec-navbar sticky-top py-3">
+  <div class="container">
+    <a class="navbar-brand fw-bold text-dark d-flex align-items-center gap-2 text-decoration-none" href="home.html">
+      <span class="brand-mark"><i class="fa-solid fa-graduation-cap"></i></span>
+      <span>
+        <span class="d-block lh-1">KEC CONNECT</span>
+        <span class="brand-subtitle">Executive Portal</span>
+      </span>
+    </a>
+    <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#portalNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="portalNav">
+      <ul class="navbar-nav kec-nav-links mx-auto gap-1">
+        <li class="nav-item"><a class="nav-link active" href="home.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="peer-learning.html">Peer Learning</a></li>
+        <li class="nav-item"><a class="nav-link" href="academics.html">Regulations &amp; Portions</a></li>
+        <li class="nav-item"><a class="nav-link" href="dashboard.html">My Profile &amp; Directory</a></li>
+        <li class="nav-item"><a class="nav-link" href="contact.html">Coordinators</a></li>
+      </ul>
+      <button class="btn btn-outline-danger btn-sm fw-semibold px-3" onclick="logout()">
+        <i class="fa-solid fa-right-from-bracket me-1"></i> Logout
+      </button>
+    </div>
+  </div>
+</nav>
+
+<div class="container my-4 pb-4 kec-animate">
+
+  <!-- 1. Compact Member Strip -->
+  <div class="member-strip d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+    <div class="d-flex align-items-center gap-3">
+      <div class="rounded-circle bg-primary bg-opacity-10 text-primary d-flex align-items-center justify-content-center fw-bold" style="width:46px; height:46px;">
+        <i class="fa-solid fa-user-check"></i>
+      </div>
+      <div>
+        <div class="d-flex align-items-center gap-2">
+          <h5 class="fw-bold text-dark mb-0">Welcome, <span id="user-name">Scholar</span></h5>
+          <span class="badge bg-primary bg-opacity-10 text-primary" id="user-role-badge">VERIFIED</span>
+        </div>
+        <div class="small text-muted" id="user-dept-info">Kongu Engineering College • Perundurai</div>
+      </div>
+    </div>
+
+    <div class="d-flex flex-wrap align-items-center gap-2">
+      <div class="secure-badge" id="user-kec-id">KEC-XXX-2026-00000000-00</div>
+      <button class="btn btn-light border btn-sm fw-semibold" onclick="copyMyID()" title="Copy ID">
+        <i class="fa-regular fa-copy"></i>
+      </button>
+      <a href="dashboard.html" class="btn btn-dark btn-sm fw-semibold px-3 rounded-3">My Workspace</a>
+    </div>
+  </div>
+
+  <!-- 2. TOP SECTION: CAT & SEMESTER EXAM STRUCTURE (R2026 - R2020) -->
+  <section class="exam-hero-panel mb-4">
+    <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+      <div>
+        <span class="tag-gold mb-2 d-inline-block"><i class="fa-solid fa-crown me-1"></i> KEC AUTONOMOUS ACADEMIC BLUEPRINT (R2026 – R2020)</span>
+        <h2 class="text-white fw-bold mb-1">CAT & End-Semester Examination Structure</h2>
+        <p class="small text-white-50 mb-0" id="home-exam-subtitle">Regulation 2026: Only 2 Continuous Assessment Tests (60 Marks • 2 Hrs each) + End-Semester Exam.</p>
+      </div>
+      <div class="d-flex flex-wrap align-items-center gap-2">
+        <div class="btn-group btn-group-sm" role="group" aria-label="Regulation switch">
+          <button type="button" class="btn btn-warning text-dark fw-bold" id="home-reg-2026" onclick="setHomeExamReg('R2026')">R2026 (2 CATs)</button>
+          <button type="button" class="btn btn-outline-light fw-semibold" id="home-reg-legacy" onclick="setHomeExamReg('LEGACY')">R2024 – R2020</button>
+        </div>
+        <a href="academics.html" class="btn btn-warning text-dark fw-bold px-4 py-2 rounded-3 shadow-sm">
+          Explore Unit-Wise Portions <i class="fa-solid fa-arrow-right ms-1"></i>
+        </a>
+      </div>
+    </div>
+
+    <div class="row g-3" id="home-exam-cards"></div>
+  </section>
+
+  <!-- 3. FACULTY ADVISORY & INTERACTION SLIDE (WITH DEPT FILTER & SEARCH) -->
+  <section class="slider-wrapper mb-4">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-3">
+      <div>
+        <span class="text-success fw-bold small text-uppercase"><i class="fa-solid fa-user-tie me-1"></i> Academic & Research Guidance</span>
+        <div class="d-flex align-items-center gap-2">
+          <h4 class="fw-bold text-dark mb-0">Faculty Advisory & Interaction Lounge</h4>
+          <span class="badge bg-success bg-opacity-10 text-success" id="faculty-count-badge">113 Faculty</span>
+        </div>
+      </div>
+
+      <!-- Filter by Department, Search & Slide Controls -->
+      <div class="d-flex flex-wrap align-items-center gap-2">
+        <select id="faculty-dept-filter" class="form-select form-select-sm fw-semibold" style="width: 165px;" onchange="filterFacultySlides()">
+          <option value="ALL">All Departments</option>
+          <option value="CSE">CSE (54)</option>
+          <option value="IT">IT (30)</option>
+          <option value="MCA">MCA (14)</option>
+          <option value="MBA">MBA (15)</option>
+        </select>
+
+        <input type="text" id="faculty-search-input" class="form-control form-control-sm" style="width: 190px;" placeholder="Search faculty name..." onkeyup="filterFacultySlides()">
+
+        <button class="slider-nav-btn" type="button" data-bs-target="#facultyCarousel" data-bs-slide="prev" title="Previous Faculty">
+          <i class="fa-solid fa-chevron-left"></i>
+        </button>
+        <button class="slider-nav-btn" type="button" data-bs-target="#facultyCarousel" data-bs-slide="next" title="Next Faculty">
+          <i class="fa-solid fa-chevron-right"></i>
+        </button>
+      </div>
+    </div>
+
+    <div id="facultyCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="5000">
+      <div class="carousel-inner" id="faculty-slides-container">
+        <!-- Populated dynamically with all 113 KEC Faculty + Live Registered Faculty -->
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. SENIOR MENTOR INTERACTION SLIDE (CAROUSEL) -->
+  <section class="slider-wrapper mb-4">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+      <div>
+        <span class="text-primary fw-bold small text-uppercase"><i class="fa-solid fa-handshake-angle me-1"></i> Peer & Alumni Guidance</span>
+        <h4 class="fw-bold text-dark mb-0">Senior Mentor Interaction Lounge</h4>
+      </div>
+      <div class="d-flex align-items-center gap-2">
+        <button class="slider-nav-btn" type="button" data-bs-target="#seniorCarousel" data-bs-slide="prev" title="Previous Senior">
+          <i class="fa-solid fa-chevron-left"></i>
+        </button>
+        <button class="slider-nav-btn" type="button" data-bs-target="#seniorCarousel" data-bs-slide="next" title="Next Senior">
+          <i class="fa-solid fa-chevron-right"></i>
+        </button>
+      </div>
+    </div>
+
+    <div id="seniorCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="6000">
+      <div class="carousel-inner" id="senior-slides-container">
+        <!-- Populated dynamically with Live Supabase Seniors + Featured Seniors -->
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. CAMPUS STUDY HUB & PRIORITY NOTICES -->
+  <div class="row g-4">
+    <div class="col-lg-5">
+      <div class="rich-card d-flex flex-column justify-content-between">
+        <div>
+          <span class="badge bg-success bg-opacity-10 text-success mb-2">Offline & Online Peer Hub</span>
+          <h5 class="fw-bold text-dark mb-3">Central Library Study Sessions</h5>
+          <div class="p-3 rounded-3 bg-light border mb-3 small">
+            <div class="mb-2"><i class="fa-solid fa-location-dot text-danger me-2"></i><strong>Venue:</strong> Central Library (2nd Floor GD Hall), KEC</div>
+            <div class="mb-2"><i class="fa-regular fa-clock text-primary me-2"></i><strong>Weekdays:</strong> Mon – Fri (4:30 PM – 7:00 PM)</div>
+            <div><i class="fa-solid fa-trophy text-warning me-2"></i><strong>Weekend Mocks:</strong> Saturday (10:00 AM – 1:00 PM)</div>
+          </div>
+        </div>
+        <div class="d-grid gap-2">
+          <a href="peer-learning.html" class="btn btn-primary fw-semibold rounded-3">
+            <i class="fa-solid fa-people-group me-1"></i> Join or Host a Study Pod
+          </a>
+          <a href="contact.html" class="btn btn-outline-dark btn-sm fw-semibold rounded-3">
+            View Wing Coordinators
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-7">
+      <div class="rich-card">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h5 class="fw-bold text-dark mb-0"><i class="fa-solid fa-bullhorn text-danger me-2"></i>Priority Official Notices</h5>
+          <a href="dashboard.html" class="btn btn-outline-primary btn-sm fw-semibold rounded-3">Post Notice</a>
+        </div>
+        <div id="home-notices" class="small text-muted">Loading priority notices...</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- Unified Interactive Modal: Consult Faculty OR Ask Senior Mentor -->
+<div class="modal fade" id="askMentorModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content rounded-4 border-0 shadow-lg">
+      <div class="modal-header border-bottom-0 pb-0">
+        <h5 class="modal-title fw-bold">Consult <span id="modal-mentor-name" class="text-primary">Mentor</span></h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <p class="small text-muted mb-3">Your academic query will be posted directly to the Peer & Faculty Discussion Forum.</p>
+        <form id="quick-mentor-question-form">
+          <input type="hidden" id="target-mentor-name">
+          <input type="hidden" id="target-mentor-role">
+          <div class="mb-2">
+            <label class="form-label small fw-semibold">Subject / Topic</label>
+            <input type="text" id="mq-title" class="form-control form-control-sm" placeholder="e.g., Clarification on Unit 2 Numerical / Project Guidance" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label small fw-semibold">Your Question</label>
+            <textarea id="mq-details" rows="3" class="form-control form-control-sm" placeholder="Describe your doubt clearly..." required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary w-100 fw-semibold rounded-3">
+            Submit Question <i class="fa-solid fa-paper-plane ms-1"></i>
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer class="kec-footer">
+  <div class="container d-flex flex-column flex-sm-row justify-content-between align-items-center gap-2">
+    <div>&copy; 2026 <strong class="text-white">KEC CONNECT</strong> • Kongu Engineering College, Perundurai, Erode.</div>
+    <div class="d-flex gap-3">
+      <a href="about.html">About</a>
+      <a href="academics.html">Regulations</a>
+      <a href="contact.html">Coordinators</a>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="supabase-config.js"></script>
+<script>
+  let currentProfile = null;
+  let allCombinedFaculty = [];
+
+  // =========================================================================
+  // KEC FACULTY DIRECTORY (CSE - 54, MCA - 14, MBA - 15, IT - 30)
+  // =========================================================================
+  const rawKecFaculties = [
+    // --- Department of Computer Science and Engineering (CSE) ---
+    ["Dr. S. Malliga", "CSE", "Senior Professor & HOD"],
+    ["Dr. C. S. Kanimozhi Selvi", "CSE", "Senior Professor"],
+    ["Dr. R. Thamilselvan", "CSE", "Senior Professor & COE"],
+    ["Dr. N. Shanthi", "CSE", "Senior Professor & Dean"],
+    ["Dr. K. Sangeetha", "CSE", "Professor"],
+    ["Dr. S. Shanthi", "CSE", "Professor"],
+    ["Dr. PCD. Kalaivaani", "CSE", "Associate Professor"],
+    ["Dr. M. Geetha", "CSE", "Associate Professor"],
+    ["Dr. T. Maragatham", "CSE", "Associate Professor"],
+    ["Dr. N. Sasipriyaa", "CSE", "Associate Professor"],
+    ["Dr. K. Dinesh", "CSE", "Associate Professor"],
+    ["Dr. P. S. Nandhini", "CSE", "Associate Professor"],
+    ["N. P. Saravanan", "CSE", "Assistant Professor (Selection Grade)"],
+    ["K. Devendran", "CSE", "Assistant Professor (Selection Grade)"],
+    ["B. Bizu", "CSE", "Assistant Professor (Selection Grade)"],
+    ["S. K. Logesh", "CSE", "Assistant Professor (Selection Grade)"],
+    ["S. Mohana Saranya", "CSE", "Assistant Professor (Selection Grade)"],
+    ["Dr. K. Venu", "CSE", "Assistant Professor (Selection Grade)"],
+    ["S. Ramya", "CSE", "Assistant Professor (Senior Grade)"],
+    ["C. Sagana", "CSE", "Assistant Professor (Senior Grade)"],
+    ["S. Mohanapriya", "CSE", "Assistant Professor (Senior Grade)"],
+    ["D. Nanthiya", "CSE", "Assistant Professor (Senior Grade)"],
+    ["Dr. J. Gowthami", "CSE", "Assistant Professor (Senior Grade)"],
+    ["S. Kavitha", "CSE", "Assistant Professor (Senior Grade)"],
+    ["P. Santhiya", "CSE", "Assistant Professor (Senior Grade)"],
+    ["K. Suresh Kumar", "CSE", "Assistant Professor (Senior Grade)"],
+    ["T. E. Ramya", "CSE", "Assistant Professor (Senior Grade)"],
+    ["S. Gayathri", "CSE", "Assistant Professor (Senior Grade)"],
+    ["R. S. Shudapreyaa", "CSE", "Assistant Professor (Senior Grade)"],
+    ["V. Manimaran", "CSE", "Assistant Professor (Senior Grade)"],
+    ["C. Roopa", "CSE", "Assistant Professor (Senior Grade)"],
+    ["K. Suvalakshmi", "CSE", "Assistant Professor (Senior Grade)"],
+    ["T. Arunkumar", "CSE", "Assistant Professor (Senior Grade)"],
+    ["M. Kannukkiniyal", "CSE", "Assistant Professor (Senior Grade)"],
+    ["K. T. Mohana Priya", "CSE", "Assistant Professor (Senior Grade)"],
+    ["S. Ramana", "CSE", "Assistant Professor (Senior Grade)"],
+    ["S. Kalpana", "CSE", "Assistant Professor (Senior Grade)"],
+    ["P. Jeevitha", "CSE", "Assistant Professor (Senior Grade)"],
+    ["Dr. P. Yuvarani", "CSE", "Assistant Professor (Senior Grade)"],
+    ["T. Sathya", "CSE", "Assistant Professor (Senior Grade)"],
+    ["K. Sudhakar", "CSE", "Assistant Professor (Senior Grade)"],
+    ["A. Kiruthika", "CSE", "Assistant Professor (Senior Grade)"],
+    ["B. Kalaivani", "CSE", "Assistant Professor (Senior Grade)"],
+    ["S. Madhumitha", "CSE", "Assistant Professor (Senior Grade)"],
+    ["M. Kowsalya", "CSE", "Assistant Professor (Senior Grade)"],
+    ["S. Karthika", "CSE", "Assistant Professor (Senior Grade)"],
+    ["N. Keerthini", "CSE", "Assistant Professor (Senior Grade)"],
+    ["S. Madhumathi", "CSE", "Assistant Professor (Senior Grade)"],
+    ["R. Ravichandran", "CSE", "Assistant Professor (Senior Grade)"],
+    ["J. Krithika", "CSE", "Assistant Professor (Senior Grade)"],
+    ["V. Nandhini", "CSE", "Assistant Professor (Senior Grade)"],
+    ["R. Subapriya", "CSE", "Assistant Professor (Senior Grade)"],
+    ["S. Sudha", "CSE", "Assistant Professor of Practice"],
+    ["T. Vignesh Prabhu", "CSE", "Adjunct Professor"],
+
+    // --- Department of Master of Computer Applications (MCA) ---
+    ["Dr. A. Tamilarasi", "MCA", "Senior Professor & HOD"],
+    ["Dr. M. Jagadeesan", "MCA", "Associate Professor"],
+    ["Dr. L. Rahunathan", "MCA", "Associate Professor"],
+    ["Dr. M. Pyingkodi", "MCA", "Associate Professor"],
+    ["Dr. D. Sivabalaselvamani", "MCA", "Associate Professor"],
+    ["S. Hemalatha", "MCA", "Assistant Professor (Selection Grade)"],
+    ["T. Kalpana", "MCA", "Assistant Professor"],
+    ["Dr. P. Vijayakumar", "MCA", "Assistant Professor"],
+    ["Dr. M. Sindhu", "MCA", "Assistant Professor"],
+    ["S. B. Karthikeyan", "MCA", "Assistant Professor"],
+    ["P. Dharanisri", "MCA", "Assistant Professor"],
+    ["P. Natarajan", "MCA", "Assistant Professor"],
+    ["V. Poongodi", "MCA", "Assistant Professor"],
+    ["S. Sathiyavathi", "MCA", "Assistant Professor"],
+
+    // --- Department of Master of Business Administration (MBA) ---
+    ["Dr. R. Somasundaram", "MBA", "Professor"],
+    ["Dr. P. Vidhya Priya", "MBA", "Professor"],
+    ["Dr. P. Karthikeyan", "MBA", "Professor & HOD"],
+    ["Dr. S. C. Vetrivel", "MBA", "Associate Professor"],
+    ["Dr. V. Krishnamoorthy", "MBA", "Associate Professor"],
+    ["Dr. P. Sundharesalingam", "MBA", "Associate Professor"],
+    ["Dr. M. Mohanasundari", "MBA", "Associate Professor"],
+    ["Dr. S. Padmavathy", "MBA", "Assistant Professor (Selection Grade)"],
+    ["Dr. N. Prakash", "MBA", "Assistant Professor (Selection Grade)"],
+    ["Dr. R. Maheswari", "MBA", "Assistant Professor (Senior Grade)"],
+    ["Dr. V. Vaishnavi", "MBA", "Assistant Professor (Senior Grade)"],
+    ["M. Dharshne", "MBA", "Assistant Professor"],
+    ["K. M. Jemima Nilofar", "MBA", "Assistant Professor"],
+    ["Dr. P. Arulananth", "MBA", "Assistant Professor"],
+    ["S. Ganesan", "MBA", "Adjunct Professor"],
+
+    // --- Department of Information Technology (IT) ---
+    ["Dr. S. Varadhaganapathy", "IT", "Senior Professor & HOD"],
+    ["Dr. J. Premalatha", "IT", "Senior Professor"],
+    ["Dr. S. Anandamurugan", "IT", "Professor"],
+    ["Dr. G. K. Kamalam", "IT", "Senior Associate Professor"],
+    ["Dr. R. Shanthakumari", "IT", "Associate Professor"],
+    ["Dr. E. M. Roopa Devi", "IT", "Associate Professor"],
+    ["D. Vijay Anand", "IT", "Assistant Professor (Selection Grade)"],
+    ["A. P. Ponselvakumar", "IT", "Assistant Professor (Selection Grade)"],
+    ["A. Jeevanantham", "IT", "Assistant Professor (Selection Grade)"],
+    ["Dr. V. Devisurya", "IT", "Assistant Professor (Selection Grade)"],
+    ["S. Vinothkumar", "IT", "Assistant Professor (Selection Grade)"],
+    ["R. Aarthi", "IT", "Assistant Professor (Selection Grade)"],
+    ["K. Sruthi", "IT", "Assistant Professor"],
+    ["S. Kavithra", "IT", "Assistant Professor"],
+    ["R. Sandhiya", "IT", "Assistant Professor"],
+    ["V. P. Gayathri", "IT", "Assistant Professor"],
+    ["P. Vanitha", "IT", "Assistant Professor"],
+    ["A. Deenu Mol", "IT", "Assistant Professor"],
+    ["T. Vaishnavi", "IT", "Assistant Professor"],
+    ["S. Krishnaveni", "IT", "Assistant Professor"],
+    ["M. E. Prathika", "IT", "Assistant Professor"],
+    ["T. S. Vishnu Priya", "IT", "Assistant Professor"],
+    ["Monica Murugesan", "IT", "Assistant Professor"],
+    ["S. Suganya", "IT", "Assistant Professor"],
+    ["G. Sasikala", "IT", "Assistant Professor"],
+    ["E. Sowmiya", "IT", "Assistant Professor"],
+    ["S. Sripriya", "IT", "Assistant Professor"],
+    ["M. Nithyakumar", "IT", "Assistant Professor"],
+    ["S. Govindaraj", "IT", "Assistant Professor"],
+    ["C. Vivek Amruth", "IT", "Adjunct Professor"]
+  ];
+
+  const deptFullTitles = {
+    CSE: "Computer Science and Engineering",
+    MCA: "Master of Computer Applications",
+    MBA: "Master of Business Administration",
+    IT: "Information Technology"
+  };
+
+  const formattedStaticFaculties = rawKecFaculties.map(([name, deptCode, designation]) => ({
+    name,
+    deptCode,
+    dept: `${deptFullTitles[deptCode]} (${deptCode}) • ${designation}`,
+    badge: designation.includes("HOD") ? `HOD • Dept of ${deptCode}` :
+           designation.includes("Dean") ? `Dean • Dept of ${deptCode}` :
+           designation.includes("COE") ? `Controller of Examinations • ${deptCode}` :
+           `KEC Faculty • Dept of ${deptCode}`,
+    expertise: deptCode === "MBA" ? "Management Strategy, Finance, Analytics & CAT Guidance" :
+               deptCode === "MCA" ? "Enterprise Software, Data Science & Application Development" :
+               deptCode === "IT"  ? "Full-Stack Web, Cloud Computing, AI & GATE IT" :
+                                    "Core Computing, Algorithms, Systems & GATE CSE",
+    quote: `Available for academic mentoring, CAT & End-Semester portion guidance, and project reviews in ${deptFullTitles[deptCode]}.`
+  }));
+
+  const featuredSeniors = [
+    {
+      name: "Arun Kumar S.",
+      dept: "CSE • Final Year",
+      badge: "GATE AIR 142 • IIT Madras Admit",
+      expertise: "Data Structures, Algorithms & GATE Strategy",
+      quote: "Consistency beats intensity. Solving 15 previous year GATE questions every evening in our library pod changed my rank completely."
+    },
+    {
+      name: "Priya Dharshini M.",
+      dept: "ECE • Final Year",
+      badge: "CAT 99.2%ile • IIM Call Getter",
+      expertise: "Quantitative Aptitude, DILR & GMAT Prep",
+      quote: "Don't wait until final year to start aptitude. Join our weekend mock analysis sessions to master time management early."
+    },
+    {
+      name: "Karthik Raja V.",
+      dept: "EIE • 2025 Alumni",
+      badge: "Core Instrumentation & PLC/SCADA Specialist",
+      expertise: "Sensors, Control Systems & Core Placements",
+      quote: "Strong fundamentals in CAT-1 and CAT-2 core subjects directly translate into cracking technical interviews and GATE."
+    }
+  ];
+
+  async function initProtectedHome() {
+    const { data: { session } } = await supabaseClient.auth.getSession();
+    if (!session) {
+      window.location.replace("index.html");
+      return;
+    }
+
+    // 1. Load Current User Profile
+    const { data: profile } = await supabaseClient
+      .from('profiles').select('*').eq('id', session.user.id).single();
+
+    if (profile) {
+      currentProfile = profile;
+      document.getElementById("user-role-badge").innerText = profile.role.toUpperCase();
+      document.getElementById("user-name").innerText = profile.full_name;
+      document.getElementById("user-dept-info").innerText = `${profile.department} • ${profile.year_or_designation} (${profile.roll_or_emp_id})`;
+      document.getElementById("user-kec-id").innerText = profile.kec_connect_id;
+    }
+
+    // 2. Load Live Registered Faculty & Seniors from Supabase
+    const { data: liveMembers } = await supabaseClient
+      .from('profiles')
+      .select('role, full_name, department, year_or_designation, target_exam_or_expertise, bio')
+      .in('role', ['faculty', 'senior'])
+      .limit(20);
+
+    const liveFaculty = (liveMembers || [])
+      .filter(m => m.role === 'faculty')
+      .map(f => ({
+        name: f.full_name,
+        deptCode: f.department,
+        dept: `${f.department} • ${f.year_or_designation}`,
+        badge: "Verified Portal Faculty",
+        expertise: f.target_exam_or_expertise || "Academic & Research Guidance",
+        quote: f.bio || "Available for academic mentoring, CAT exam doubts, and project guidance."
+      }));
+
+    const liveSeniors = (liveMembers || [])
+      .filter(m => m.role === 'senior')
+      .map(s => ({
+        name: s.full_name,
+        dept: `${s.department} • ${s.year_or_designation}`,
+        badge: "Verified KEC Senior Mentor",
+        expertise: s.target_exam_or_expertise || "GATE & Core Academics",
+        quote: s.bio || "Happy to help juniors with CAT exam preparation, lab records, and PG entrance roadmaps!"
+      }));
+
+    allCombinedFaculty = [...liveFaculty, ...formattedStaticFaculties];
+    renderCarouselSlides("faculty-slides-container", allCombinedFaculty, "Faculty");
+    renderCarouselSlides("senior-slides-container", [...liveSeniors, ...featuredSeniors], "Senior");
+
+    // 3. Load Priority Notices
+    const { data: notices } = await supabaseClient
+      .from('announcements').select('*').order('created_at', { ascending: false }).limit(4);
+
+    const container = document.getElementById("home-notices");
+    if (!notices || notices.length === 0) {
+      container.innerHTML = `<p class="text-muted mb-0">No urgent notices right now. Check Peer Learning Hub for active study sessions.</p>`;
+      return;
+    }
+
+    container.innerHTML = notices.map(n => `
+      <div class="notice-row">
+        <div class="d-flex justify-content-between align-items-center">
+          <strong class="text-dark">${escapeHTML(n.title)}</strong>
+          <span class="badge role-badge-${n.posted_by_role}">${n.posted_by_role.toUpperCase()}</span>
+        </div>
+        <p class="mb-1 mt-1 text-secondary">${escapeHTML(n.message)}</p>
+        <div class="text-muted" style="font-size: 11px;">Posted by ${escapeHTML(n.posted_by_name)}</div>
+      </div>
+    `).join('');
+  }
+
+  function filterFacultySlides() {
+    const deptFilter = document.getElementById("faculty-dept-filter").value;
+    const searchQuery = document.getElementById("faculty-search-input").value.toLowerCase().trim();
+
+    const filtered = allCombinedFaculty.filter(f => {
+      const matchesDept = deptFilter === "ALL" || f.deptCode === deptFilter;
+      const matchesName = f.name.toLowerCase().includes(searchQuery) || f.dept.toLowerCase().includes(searchQuery);
+      return matchesDept && matchesName;
+    });
+
+    document.getElementById("faculty-count-badge").innerText = `${filtered.length} Faculty`;
+    renderCarouselSlides("faculty-slides-container", filtered, "Faculty");
+  }
+
+  function renderCarouselSlides(containerId, list, roleType) {
+    const isFaculty = roleType === "Faculty";
+    const cardClass = isFaculty ? "faculty-slide-card" : "mentor-slide-card";
+    const avatarClass = isFaculty ? "faculty-avatar" : "mentor-avatar";
+    const badgeClass = isFaculty ? "bg-success text-white" : "bg-warning text-dark";
+    const btnClass = isFaculty ? "btn-success" : "btn-primary";
+    const btnLabel = isFaculty ? "Consult Faculty" : "Ask This Senior";
+    const highlightClass = isFaculty ? "text-success" : "text-primary";
+
+    const container = document.getElementById(containerId);
+
+    if (!list || list.length === 0) {
+      container.innerHTML = `
+        <div class="carousel-item active">
+          <div class="p-4 text-center text-muted bg-light rounded-4 border">
+            No matching faculty found. Try clearing the search filter.
+          </div>
+        </div>`;
+      return;
+    }
+
+    container.innerHTML = list.map((person, idx) => {
+      const cleanName = person.name.replace(/^Dr\.\s*|^Prof\.\s*/i, '');
+      const initials = cleanName.split(' ').filter(Boolean).map(n => n[0]).join('').substring(0, 2).toUpperCase();
+
+      return `
+        <div class="carousel-item ${idx === 0 ? 'active' : ''}">
+          <div class="${cardClass}">
+            <div class="row align-items-center g-4">
+              <div class="col-md-8">
+                <div class="d-flex align-items-center gap-3 mb-3">
+                  <div class="${avatarClass} flex-shrink-0">${escapeHTML(initials)}</div>
+                  <div>
+                    <div class="d-flex flex-wrap align-items-center gap-2 mb-1">
+                      <span class="badge ${badgeClass} fw-bold"><i class="fa-solid fa-award me-1"></i>${escapeHTML(person.badge)}</span>
+                      <span class="badge bg-dark bg-opacity-10 text-dark">${idx + 1} / ${list.length}</span>
+                    </div>
+                    <h4 class="fw-bold text-dark mb-0">${escapeHTML(person.name)}</h4>
+                    <div class="small text-muted fw-medium">${escapeHTML(person.dept)}</div>
+                    <div class="small ${highlightClass} fw-semibold mt-1">${escapeHTML(person.expertise)}</div>
+                  </div>
+                </div>
+                <p class="fst-italic text-secondary mb-0" style="font-size: 0.94rem;">
+                  "${escapeHTML(person.quote)}"
+                </p>
+              </div>
+              <div class="col-md-4 text-md-end">
+                <div class="d-flex flex-column gap-2">
+                  <button class="btn ${btnClass} fw-semibold rounded-3 py-2 ask-mentor-trigger"
+                          data-name="${escapeHTML(person.name)}"
+                          data-role="${roleType}">
+                    <i class="fa-solid fa-comment-dots me-1"></i> ${btnLabel}
+                  </button>
+                  <a href="academics.html" class="btn btn-outline-dark btn-sm fw-semibold rounded-3">
+                    View Portions & Syllabus
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  document.addEventListener("click", function (e) {
+    const btn = e.target.closest(".ask-mentor-trigger");
+    if (!btn) return;
+    const name = btn.getAttribute("data-name");
+    const role = btn.getAttribute("data-role");
+
+    document.getElementById("modal-mentor-name").innerText = name;
+    document.getElementById("target-mentor-name").value = name;
+    document.getElementById("target-mentor-role").value = role;
+
+    const modal = new bootstrap.Modal(document.getElementById("askMentorModal"));
+    modal.show();
+  });
+
+  document.getElementById("quick-mentor-question-form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    if (!currentProfile) return;
+
+    const mentorName = document.getElementById("target-mentor-name").value;
+    const mentorRole = document.getElementById("target-mentor-role").value;
+    const title = `[For ${mentorRole}: ${mentorName}] ` + document.getElementById("mq-title").value.trim();
+    const details = document.getElementById("mq-details").value.trim();
+
+    const { error } = await supabaseClient.from('peer_doubts').insert([{
+      title,
+      subject: mentorRole === "Faculty" ? "Faculty Guidance" : "Senior Mentorship",
+      details,
+      asked_by_id: currentProfile.id,
+      asked_by_name: currentProfile.full_name,
+      asked_by_role: currentProfile.role
+    }]);
+
+    if (error) {
+      alert("Error: " + error.message);
+    } else {
+      alert(`Question sent to ${mentorName}! Redirecting to Discussion Forum...`);
+      window.location.href = "peer-learning.html";
+    }
+  });
+
+  function copyMyID() {
+    const id = document.getElementById("user-kec-id").innerText;
+    navigator.clipboard.writeText(id);
+    alert("Copied your Secure ID: " + id);
+  }
+
+  async function logout() {
+    await supabaseClient.auth.signOut();
+    window.location.replace("index.html");
+  }
+
+  function setHomeExamReg(mode) {
+    const isR2026 = mode === 'R2026';
+    const btn2026 = document.getElementById("home-reg-2026");
+    const btnLegacy = document.getElementById("home-reg-legacy");
+    const subtitle = document.getElementById("home-exam-subtitle");
+    const container = document.getElementById("home-exam-cards");
+
+    if (isR2026) {
+      btn2026.className = "btn btn-warning text-dark fw-bold";
+      btnLegacy.className = "btn btn-outline-light fw-semibold";
+      subtitle.innerText = "Regulation 2026: Only 2 Continuous Assessment Tests (60 Marks • 2 Hrs each) + Continuous Internals & End-Semester Exam.";
+      container.innerHTML = `
+        <div class="col-md-6 col-lg-3">
+          <div class="exam-glass-box">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <span class="badge bg-primary">CAT - I (R2026)</span>
+              <span class="small text-info fw-semibold">60 Marks • 2 Hrs</span>
+            </div>
+            <h5 class="text-white fw-bold mb-2">First Half of Syllabus</h5>
+            <p class="small text-white-50 mb-0">Conducted for <strong>60 Marks (2 Hours)</strong>. Covers Units 1, 2 &amp; first half of Unit 3 under OBE Bloom's levels.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <div class="exam-glass-box">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <span class="badge bg-info text-dark">CAT - II (R2026)</span>
+              <span class="small text-info fw-semibold">60 Marks • 2 Hrs</span>
+            </div>
+            <h5 class="text-white fw-bold mb-2">Second Half of Syllabus</h5>
+            <p class="small text-white-50 mb-0">Conducted for <strong>60 Marks (2 Hours)</strong>. Covers remaining Unit 3, Unit 4 &amp; Unit 5. No CAT-III under R2026.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <div class="exam-glass-box">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <span class="badge bg-warning text-dark">CONTINUOUS INTERNALS</span>
+              <span class="small text-warning fw-semibold">2-CAT System</span>
+            </div>
+            <h5 class="text-white fw-bold mb-2">Tutorials, Quizzes &amp; Labs</h5>
+            <p class="small text-white-50 mb-0">With only 2 CATs in R2026, remaining internal marks come from assignments, skill labs, and OBE activities.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <div class="exam-glass-box" style="border-color: rgba(52, 211, 153, 0.35);">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <span class="badge bg-success">END SEMESTER (ESE)</span>
+              <span class="small text-success fw-semibold">100 Marks • 3 Hrs</span>
+            </div>
+            <h5 class="text-white fw-bold mb-2">All 5 Units (100%)</h5>
+            <p class="small text-white-50 mb-0">Final autonomous semester exam. Minimum <strong>75% attendance</strong> &amp; 50% aggregate required to pass.</p>
+          </div>
+        </div>
+      `;
+    } else {
+      btn2026.className = "btn btn-outline-light fw-semibold";
+      btnLegacy.className = "btn btn-warning text-dark fw-bold";
+      subtitle.innerText = "Regulations 2024 – 2020: Legacy 3-CAT Assessment Pattern (50 Marks • 1.5 Hrs) + End-Semester Exam.";
+      container.innerHTML = `
+        <div class="col-md-6 col-lg-3">
+          <div class="exam-glass-box">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <span class="badge bg-primary">CAT - I</span>
+              <span class="small text-info fw-semibold">50 Marks • 1.5 Hrs</span>
+            </div>
+            <h5 class="text-white fw-bold mb-2">Units 1 &amp; 2</h5>
+            <p class="small text-white-50 mb-0">Conducted around the 6th week. Covers Part-A (2-Mark fundamentals) &amp; Part-B analytical questions.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <div class="exam-glass-box">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <span class="badge bg-info text-dark">CAT - II</span>
+              <span class="small text-info fw-semibold">50 Marks • 1.5 Hrs</span>
+            </div>
+            <h5 class="text-white fw-bold mb-2">Units 3 &amp; 4</h5>
+            <p class="small text-white-50 mb-0">Conducted around the 11th week. Evaluates mid-semester core concepts under Bloom's Taxonomy levels.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <div class="exam-glass-box">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <span class="badge bg-warning text-dark">CAT - III / MODEL</span>
+              <span class="small text-warning fw-semibold">Unit 5 &amp; Revision</span>
+            </div>
+            <h5 class="text-white fw-bold mb-2">Final Unit &amp; Model</h5>
+            <p class="small text-white-50 mb-0">Covers Unit 5 &amp; full syllabus readiness alongside tutorials, quizzes, and lab assessments (40% Internal).</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <div class="exam-glass-box" style="border-color: rgba(52, 211, 153, 0.35);">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <span class="badge bg-success">END SEMESTER (ESE)</span>
+              <span class="small text-success fw-semibold">100 Marks • 3 Hrs</span>
+            </div>
+            <h5 class="text-white fw-bold mb-2">All 5 Units (100%)</h5>
+            <p class="small text-white-50 mb-0">60% External + 40% Internal weightage. Minimum <strong>75% attendance</strong> &amp; 50% aggregate required to pass.</p>
+          </div>
+        </div>
+      `;
+    }
+  }
+
+  setHomeExamReg('R2026');
+  initProtectedHome();
+</script>
+</body>
+</html>

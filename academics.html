@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KEC Regulations, CAT &amp; Semester Portions | KEC CONNECT</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="kec-style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg kec-navbar sticky-top py-3">
+  <div class="container">
+    <a class="navbar-brand fw-bold text-dark d-flex align-items-center gap-2 text-decoration-none" href="home.html">
+      <span class="brand-mark"><i class="fa-solid fa-graduation-cap"></i></span>
+      <span>
+        <span class="d-block lh-1">KEC CONNECT <span class="badge bg-primary ms-1" style="font-size: 0.65rem;">ACADEMICS</span></span>
+        <span class="brand-subtitle">Regulations &amp; Exam Blueprints</span>
+      </span>
+    </a>
+    <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#acadNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="acadNav">
+      <ul class="navbar-nav kec-nav-links mx-auto gap-1">
+        <li class="nav-item"><a class="nav-link" href="home.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="peer-learning.html">Peer Learning</a></li>
+        <li class="nav-item"><a class="nav-link active" href="academics.html">Regulations &amp; Portions</a></li>
+        <li class="nav-item"><a class="nav-link" href="dashboard.html">My Profile &amp; Directory</a></li>
+        <li class="nav-item"><a class="nav-link" href="contact.html">Coordinators</a></li>
+      </ul>
+      <a href="https://www.kongu.ac.in/" target="_blank" class="btn btn-dark btn-sm fw-semibold px-3">
+        Official KEC Site <i class="fa-solid fa-arrow-up-right-from-square ms-1"></i>
+      </a>
+    </div>
+  </div>
+</nav>
+
+<section class="kec-hero-banner py-4 mb-4">
+  <div class="container py-2">
+    <span class="gateway-pill mb-2"><i class="fa-solid fa-university text-info"></i> Kongu Engineering College (Autonomous) • Perundurai</span>
+    <h2 class="text-white fw-bold mb-1">Regulations (R2026 – R2020), CAT &amp; Semester Portions</h2>
+    <p class="small text-white-50 mb-0">Centralized CBCS Regulation guide, Continuous Assessment Test (CAT) blueprints, and department-wise unit portions.</p>
+  </div>
+</section>
+
+<div class="container pb-5 kec-animate">
+
+  <div class="acad-card p-4 mb-4">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-3">
+      <div>
+        <span class="text-primary fw-bold small text-uppercase">Autonomous Framework</span>
+        <h4 class="fw-bold mb-0">KEC Academic Regulations</h4>
+      </div>
+      <div class="d-flex flex-wrap gap-2">
+        <button class="reg-tab active" id="btn-R2026" onclick="showRegulation('R2026')">Regulation 2026 (Latest)</button>
+        <button class="reg-tab" id="btn-R2024" onclick="showRegulation('R2024')">Regulation 2024</button>
+        <button class="reg-tab" id="btn-R2022" onclick="showRegulation('R2022')">Regulation 2022</button>
+        <button class="reg-tab" id="btn-R2020" onclick="showRegulation('R2020')">Regulation 2020</button>
+      </div>
+    </div>
+
+    <div id="regulation-details" class="bg-light p-4 rounded-4 border"></div>
+  </div>
+
+  <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+    <h4 class="fw-bold mb-0"><i class="fa-solid fa-file-pen text-primary me-2"></i>CAT &amp; Semester Examination Pattern</h4>
+    <span class="badge bg-primary bg-opacity-10 text-primary fw-bold px-3 py-2" id="pattern-reg-badge">R2026 • 2 CATs Only (60 Marks • 2 Hrs)</span>
+  </div>
+  <div class="row g-3 mb-5" id="exam-pattern-cards"></div>
+
+  <div class="acad-card p-4">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+      <div>
+        <span class="text-success fw-bold small text-uppercase">Live Department Database</span>
+        <h4 class="fw-bold mb-0">Subject-Wise CAT &amp; Semester Portions</h4>
+      </div>
+      <button class="btn btn-primary btn-sm fw-semibold px-3" data-bs-toggle="collapse" data-bs-target="#addPortionCollapse">
+        <i class="fa-solid fa-plus me-1"></i> Add Subject Portion
+      </button>
+    </div>
+
+    <div class="collapse mb-4" id="addPortionCollapse">
+      <form id="portion-form" class="bg-light p-3 rounded-4 border">
+        <div class="row g-2">
+          <div class="col-md-3">
+            <select id="p-reg" class="form-select form-select-sm" onchange="syncExamOptions()" required>
+              <option value="R2026">Regulation 2026</option>
+              <option value="R2024">Regulation 2024</option>
+              <option value="R2022">Regulation 2022</option>
+              <option value="R2020">Regulation 2020</option>
+            </select>
+          </div>
+          <div class="col-md-3">
+            <select id="p-dept" class="form-select form-select-sm" required>
+              <option value="EIE">EIE</option>
+              <option value="ECE">ECE</option>
+              <option value="EEE">EEE</option>
+              <option value="CSE">CSE</option>
+              <option value="IT">IT</option>
+              <option value="AI&amp;DS">AI &amp; DS</option>
+              <option value="AI&amp;ML">AI &amp; ML</option>
+              <option value="MECH">MECH</option>
+              <option value="MTS">MTS</option>
+              <option value="CIVIL">CIVIL</option>
+              <option value="CHEM">CHEM</option>
+              <option value="FT">FT</option>
+              <option value="S&amp;H">S&amp;H (1st Year Common)</option>
+            </select>
+          </div>
+          <div class="col-md-3">
+            <select id="p-sem" class="form-select form-select-sm" required>
+              <option value="Sem 1">Semester 1</option>
+              <option value="Sem 2">Semester 2</option>
+              <option value="Sem 3">Semester 3</option>
+              <option value="Sem 4">Semester 4</option>
+              <option value="Sem 5">Semester 5</option>
+              <option value="Sem 6">Semester 6</option>
+              <option value="Sem 7">Semester 7</option>
+              <option value="Sem 8">Semester 8</option>
+            </select>
+          </div>
+          <div class="col-md-3">
+            <select id="p-exam" class="form-select form-select-sm" required>
+              <option value="CAT-1">CAT - 1</option>
+              <option value="CAT-2">CAT - 2</option>
+              <option value="CAT-3 / Model">CAT - 3 / Model</option>
+              <option value="End Semester">End Semester Exam</option>
+            </select>
+          </div>
+
+          <div class="col-md-3">
+            <input type="text" id="p-code" class="form-control form-control-sm" placeholder="Course Code (e.g., 26EIT11)" required>
+          </div>
+          <div class="col-md-5">
+            <input type="text" id="p-name" class="form-control form-control-sm" placeholder="Subject Name" required>
+          </div>
+          <div class="col-md-4">
+            <input type="text" id="p-date" class="form-control form-control-sm" placeholder="Exam Date (Optional)">
+          </div>
+
+          <div class="col-md-8">
+            <input type="text" id="p-units" class="form-control form-control-sm" placeholder="Unit-Wise Portions (e.g., Unit 1 &amp; Unit 2 topics)" required>
+          </div>
+          <div class="col-md-4">
+            <input type="url" id="p-link" class="form-control form-control-sm" placeholder="Syllabus / Notes Link (Optional)">
+          </div>
+        </div>
+        <button type="submit" class="btn btn-success btn-sm fw-semibold mt-2 px-3">Publish Exam Portion</button>
+      </form>
+    </div>
+
+    <div class="row g-2 mb-3">
+      <div class="col-md-2">
+        <select id="filter-reg" onchange="loadPortions()" class="form-select form-select-sm">
+          <option value="all">All Regulations</option>
+          <option value="R2026">R2026</option>
+          <option value="R2024">R2024</option>
+          <option value="R2022">R2022</option>
+          <option value="R2020">R2020</option>
+        </select>
+      </div>
+      <div class="col-md-2">
+        <select id="filter-dept" onchange="loadPortions()" class="form-select form-select-sm">
+          <option value="all">All Depts</option>
+          <option value="EIE">EIE</option>
+          <option value="ECE">ECE</option>
+          <option value="EEE">EEE</option>
+          <option value="CSE">CSE</option>
+          <option value="IT">IT</option>
+          <option value="AI&amp;DS">AI &amp; DS</option>
+          <option value="MECH">MECH</option>
+          <option value="CIVIL">CIVIL</option>
+          <option value="S&amp;H">S&amp;H</option>
+        </select>
+      </div>
+      <div class="col-md-2">
+        <select id="filter-sem" onchange="loadPortions()" class="form-select form-select-sm">
+          <option value="all">All Semesters</option>
+          <option value="Sem 1">Sem 1</option>
+          <option value="Sem 2">Sem 2</option>
+          <option value="Sem 3">Sem 3</option>
+          <option value="Sem 4">Sem 4</option>
+          <option value="Sem 5">Sem 5</option>
+          <option value="Sem 6">Sem 6</option>
+          <option value="Sem 7">Sem 7</option>
+          <option value="Sem 8">Sem 8</option>
+        </select>
+      </div>
+      <div class="col-md-3">
+        <select id="filter-exam" onchange="loadPortions()" class="form-select form-select-sm">
+          <option value="all">All Exams</option>
+          <option value="CAT-1">CAT - 1</option>
+          <option value="CAT-2">CAT - 2</option>
+          <option value="CAT-3 / Model">CAT - 3 / Model</option>
+          <option value="End Semester">End Semester</option>
+        </select>
+      </div>
+      <div class="col-md-3">
+        <input type="text" id="filter-search" onkeyup="loadPortions()" class="form-control form-control-sm" placeholder="Search subject or code...">
+      </div>
+    </div>
+
+    <div class="table-responsive rounded-3 border">
+      <table class="table table-hover align-middle small mb-0">
+        <thead>
+          <tr>
+            <th>Reg / Dept / Sem</th>
+            <th>Exam</th>
+            <th>Course Code &amp; Name</th>
+            <th>Unit-Wise Portions</th>
+            <th>Posted By</th>
+            <th>Notes</th>
+          </tr>
+        </thead>
+        <tbody id="portions-tbody">
+          <tr><td colspan="6" class="text-center py-4 text-muted">Loading portions...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<footer class="kec-footer">
+  <div class="container d-flex flex-column flex-sm-row justify-content-between align-items-center gap-2">
+    <div>&copy; 2026 <strong class="text-white">KEC CONNECT</strong> • Regulations &amp; Portions</div>
+    <div><a href="home.html">Back to Home Portal</a></div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="supabase-config.js"></script>
+<script>
+  let currentProfile = null;
+
+  const regulationsData = {
+    R2026: {
+      title: "KEC Regulation 2026 (Updated CBCS • 2-CAT Assessment System)",
+      highlights: [
+        "Applicable for students admitted from the Academic Year 2026–2027 onwards.",
+        "Only 2 Continuous Assessment Tests (CAT-I & CAT-II) per semester — each conducted for 60 Marks (2 Hours). There is no CAT-III.",
+        "Updated Outcome-Based Education (OBE) curriculum with enhanced hands-on lab integration, skill-based electives, and project-centric learning.",
+        "Minimum 75% overall attendance per semester is mandatory to appear for End Semester Examinations."
+      ]
+    },
+    R2024: {
+      title: "KEC Regulation 2024 (CBCS & NEP-Aligned Outcome Based Education)",
+      highlights: [
+        "Applicable for students admitted during Academic Years 2024–2025 and 2025–2026.",
+        "3 Continuous Assessment Tests (50 Marks • 1.5 Hours each) + 60% End Semester Examination (ESE).",
+        "Minimum 75% attendance mandatory (65%–74% eligible only with valid medical condonation)."
+      ]
+    },
+    R2022: {
+      title: "KEC Regulation 2022 (Outcome Based Education - CBCS)",
+      highlights: [
+        "Applicable for students admitted during 2022–2023 and 2023–2024.",
+        "5 structured Units per theory course mapped to Course Outcomes (CO1–CO5) and Bloom's Taxonomy.",
+        "Minimum 50% marks in ESE and 50% aggregate required to pass."
+      ]
+    },
+    R2020: {
+      title: "KEC Regulation 2020 (Choice Based Credit System)",
+      highlights: [
+        "Applicable for students admitted in 2020–2021 and 2021–2022.",
+        "10-point Letter Grading System (O, A+, A, B+, B, C, U) with CGPA calculation."
+      ]
+    }
+  };
+
+  function renderExamPattern(regKey) {
+    const badge = document.getElementById("pattern-reg-badge");
+    const grid = document.getElementById("exam-pattern-cards");
+
+    if (regKey === 'R2026') {
+      badge.innerText = "R2026 • 2 CATs Only (60 Marks • 2 Hrs)";
+      grid.innerHTML = `
+        <div class="col-md-4">
+          <div class="acad-card p-4">
+            <span class="exam-pill pill-cat1">CAT - I (R2026)</span>
+            <h5 class="fw-bold mt-3 mb-2">Continuous Assessment 1</h5>
+            <ul class="small text-muted ps-3 mb-0" style="line-height: 1.65;">
+              <li><strong>Marks &amp; Duration:</strong> 60 Marks (2 Hours)</li>
+              <li><strong>Portions:</strong> First Half (Units 1, 2 &amp; part of Unit 3)</li>
+              <li><strong>Pattern:</strong> Part A + Part B (OBE Bloom's Levels)</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="acad-card p-4">
+            <span class="exam-pill pill-cat2">CAT - II (R2026)</span>
+            <h5 class="fw-bold mt-3 mb-2">Continuous Assessment 2</h5>
+            <ul class="small text-muted ps-3 mb-0" style="line-height: 1.65;">
+              <li><strong>Marks &amp; Duration:</strong> 60 Marks (2 Hours)</li>
+              <li><strong>Portions:</strong> Second Half (Units 3, 4 &amp; 5)</li>
+              <li><strong>Note:</strong> Only 2 CATs under R2026 (No CAT-III)</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="acad-card p-4">
+            <span class="exam-pill pill-sem">END SEMESTER (ESE)</span>
+            <h5 class="fw-bold mt-3 mb-2">Final Autonomous Exam</h5>
+            <ul class="small text-muted ps-3 mb-0" style="line-height: 1.65;">
+              <li><strong>Marks &amp; Duration:</strong> 100 Marks (3 Hours)</li>
+              <li><strong>Portions:</strong> All 5 Units (100% Syllabus)</li>
+              <li><strong>Pass Criteria:</strong> Min 50% in ESE &amp; 50% Aggregate</li>
+            </ul>
+          </div>
+        </div>
+      `;
+    } else {
+      badge.innerText = `${regKey} • 3 CATs (50 Marks • 1.5 Hrs)`;
+      grid.innerHTML = `
+        <div class="col-md-6 col-lg-3">
+          <div class="acad-card p-4">
+            <span class="exam-pill pill-cat1">CAT - I</span>
+            <h5 class="fw-bold mt-3 mb-2">Continuous Assessment 1</h5>
+            <ul class="small text-muted ps-3 mb-0" style="line-height: 1.65;">
+              <li><strong>Portions:</strong> Unit 1 &amp; Unit 2</li>
+              <li><strong>Marks:</strong> 50 Marks (1.5 Hours)</li>
+              <li><strong>Pattern:</strong> Part A (2-Mark) + Part B (Descriptive)</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-3">
+          <div class="acad-card p-4">
+            <span class="exam-pill pill-cat2">CAT - II</span>
+            <h5 class="fw-bold mt-3 mb-2">Continuous Assessment 2</h5>
+            <ul class="small text-muted ps-3 mb-0" style="line-height: 1.65;">
+              <li><strong>Portions:</strong> Unit 3 &amp; Unit 4</li>
+              <li><strong>Marks:</strong> 50 Marks (1.5 Hours)</li>
+              <li><strong>Pattern:</strong> OBE Bloom's Taxonomy Levels</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-3">
+          <div class="acad-card p-4">
+            <span class="exam-pill pill-cat3">CAT - III / MODEL</span>
+            <h5 class="fw-bold mt-3 mb-2">Unit 5 &amp; Model Assessment</h5>
+            <ul class="small text-muted ps-3 mb-0" style="line-height: 1.65;">
+              <li><strong>Portions:</strong> Unit 5 / Full Syllabus Revision</li>
+              <li><strong>Focus:</strong> Pre-semester readiness &amp; internal consolidation</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-3">
+          <div class="acad-card p-4">
+            <span class="exam-pill pill-sem">END SEMESTER (ESE)</span>
+            <h5 class="fw-bold mt-3 mb-2">Final Autonomous Exam</h5>
+            <ul class="small text-muted ps-3 mb-0" style="line-height: 1.65;">
+              <li><strong>Portions:</strong> All 5 Units (100% Syllabus)</li>
+              <li><strong>Marks:</strong> 100 Marks (3 Hours)</li>
+              <li><strong>Pass Criteria:</strong> Min 50% in ESE &amp; 50% Aggregate</li>
+            </ul>
+          </div>
+        </div>
+      `;
+    }
+  }
+
+  function syncExamOptions() {
+    const reg = document.getElementById("p-reg").value;
+    const examSelect = document.getElementById("p-exam");
+    const cat3Opt = examSelect.querySelector('option[value="CAT-3 / Model"]');
+    if (cat3Opt) {
+      cat3Opt.hidden = (reg === 'R2026');
+      cat3Opt.disabled = (reg === 'R2026');
+      if (reg === 'R2026' && examSelect.value === 'CAT-3 / Model') {
+        examSelect.value = 'CAT-2';
+      }
+    }
+  }
+
+  function showRegulation(regKey) {
+    ['R2026', 'R2024', 'R2022', 'R2020'].forEach(r => document.getElementById(`btn-${r}`).classList.remove('active'));
+    document.getElementById(`btn-${regKey}`).classList.add('active');
+
+    const reg = regulationsData[regKey];
+    document.getElementById("regulation-details").innerHTML = `
+      <h6 class="fw-bold text-primary mb-2">${reg.title}</h6>
+      <ul class="small text-secondary mb-3">
+        ${reg.highlights.map(item => `<li class="mb-1">${item}</li>`).join('')}
+      </ul>
+      <a href="https://www.kongu.ac.in/" target="_blank" class="btn btn-outline-primary btn-sm fw-semibold">
+        View Official ${regKey} Syllabus on KEC Website <i class="fa-solid fa-external-link-alt ms-1"></i>
+      </a>
+    `;
+
+    renderExamPattern(regKey);
+  }
+
+  async function initAcademics() {
+    showRegulation('R2026');
+    syncExamOptions();
+    const { data: { session } } = await supabaseClient.auth.getSession();
+    if (!session) {
+      window.location.replace("index.html");
+      return;
+    }
+    const { data: profile } = await supabaseClient.from('profiles').select('*').eq('id', session.user.id).single();
+    currentProfile = profile;
+    loadPortions();
+  }
+
+  document.getElementById("portion-form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    if (!currentProfile) return alert("Please login first!");
+
+    const { error } = await supabaseClient.from('exam_portions').insert([{
+      regulation: document.getElementById("p-reg").value,
+      department: document.getElementById("p-dept").value,
+      semester: document.getElementById("p-sem").value,
+      exam_type: document.getElementById("p-exam").value,
+      subject_code: document.getElementById("p-code").value.trim().toUpperCase(),
+      subject_name: document.getElementById("p-name").value.trim(),
+      units_portion: document.getElementById("p-units").value.trim(),
+      exam_date: document.getElementById("p-date").value.trim(),
+      syllabus_link: document.getElementById("p-link").value.trim(),
+      posted_by_id: currentProfile.id,
+      posted_by_name: currentProfile.full_name,
+      posted_by_role: currentProfile.role
+    }]);
+
+    if (error) alert(error.message);
+    else { document.getElementById("portion-form").reset(); loadPortions(); }
+  });
+
+  async function loadPortions() {
+    const reg = document.getElementById("filter-reg").value;
+    const dept = document.getElementById("filter-dept").value;
+    const sem = document.getElementById("filter-sem").value;
+    const exam = document.getElementById("filter-exam").value;
+    const search = document.getElementById("filter-search").value.toLowerCase();
+
+    let query = supabaseClient.from('exam_portions').select('*').order('created_at', { ascending: false });
+    if (reg !== 'all') query = query.eq('regulation', reg);
+    if (dept !== 'all') query = query.eq('department', dept);
+    if (sem !== 'all') query = query.eq('semester', sem);
+    if (exam !== 'all') query = query.eq('exam_type', exam);
+
+    const { data } = await query;
+    const tbody = document.getElementById("portions-tbody");
+
+    const filtered = (data || []).filter(p =>
+      p.subject_name.toLowerCase().includes(search) ||
+      p.subject_code.toLowerCase().includes(search) ||
+      p.units_portion.toLowerCase().includes(search)
+    );
+
+    if (filtered.length === 0) {
+      tbody.innerHTML = `<tr><td colspan="6" class="text-center py-4 text-muted">No portions found. Click "+ Add Subject Portion" above to post!</td></tr>`;
+      return;
+    }
+
+    tbody.innerHTML = filtered.map(p => {
+      let pillClass = 'pill-sem';
+      if (p.exam_type === 'CAT-1') pillClass = 'pill-cat1';
+      else if (p.exam_type === 'CAT-2') pillClass = 'pill-cat2';
+      else if (p.exam_type.includes('CAT-3')) pillClass = 'pill-cat3';
+
+      return `
+        <tr>
+          <td>
+            <span class="badge bg-dark">${escapeHTML(p.regulation)}</span>
+            <span class="badge bg-primary bg-opacity-10 text-primary">${escapeHTML(p.department)}</span>
+            <div class="text-muted mt-1" style="font-size:11px;">${escapeHTML(p.semester)}</div>
+          </td>
+          <td>
+            <span class="exam-pill ${pillClass}">${escapeHTML(p.exam_type)}</span>
+            ${p.exam_date ? `<div class="text-muted mt-1" style="font-size:11px;">📅 ${escapeHTML(p.exam_date)}</div>` : ''}
+          </td>
+          <td>
+            <strong class="text-dark">${escapeHTML(p.subject_code)}</strong>
+            <div>${escapeHTML(p.subject_name)}</div>
+          </td>
+          <td style="max-width: 280px;">${escapeHTML(p.units_portion)}</td>
+          <td>
+            <div class="fw-semibold">${escapeHTML(p.posted_by_name)}</div>
+            <span class="text-muted text-uppercase" style="font-size:10px;">${escapeHTML(p.posted_by_role)}</span>
+          </td>
+          <td>
+            ${p.syllabus_link ? `<a href="${escapeHTML(p.syllabus_link)}" target="_blank" class="btn btn-outline-primary btn-sm py-0 px-2">PDF / Notes</a>` : '-'}
+          </td>
+        </tr>
+      `;
+    }).join('');
+  }
+
+  initAcademics();
+</script>
+</body>
+</html>
