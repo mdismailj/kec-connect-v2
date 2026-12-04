@@ -102,6 +102,19 @@
       justify-content: center;
       box-shadow: 0 10px 20px rgba(5, 150, 105, 0.25);
     }
+    .phone-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #ffffff;
+      border: 1px solid #bfdbfe;
+      color: #1e3a8a;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 50px;
+      margin-top: 6px;
+    }
     .slider-nav-btn {
       width: 40px;
       height: 40px;
@@ -299,14 +312,20 @@
     </div>
   </div>
 
-  <!-- 1. TOP SECTION: SENIOR MENTOR INTERACTION SLIDE -->
+  <!-- 1. TOP SECTION: SENIOR MENTOR INTERACTION SLIDE (20 EIE-A SENIORS + LIVE SENIORS) -->
   <section class="slider-wrapper mb-4">
-    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-3">
       <div>
-        <span class="text-primary fw-bold small text-uppercase"><i class="fa-solid fa-handshake-angle me-1"></i> Peer & Alumni Guidance</span>
-        <h4 class="fw-bold text-dark mb-0">Senior Mentor Interaction Lounge</h4>
+        <span class="text-primary fw-bold small text-uppercase"><i class="fa-solid fa-handshake-angle me-1"></i> Peer & Senior Guidance</span>
+        <div class="d-flex align-items-center gap-2">
+          <h4 class="fw-bold text-dark mb-0">Senior Mentor Interaction Lounge</h4>
+          <span class="badge bg-primary bg-opacity-10 text-primary" id="senior-count-badge">20 Seniors</span>
+        </div>
       </div>
-      <div class="d-flex align-items-center gap-2">
+
+      <div class="d-flex flex-wrap align-items-center gap-2">
+        <input type="text" id="senior-search-input" class="form-control form-control-sm" style="width: 215px;" placeholder="Search senior name or roll no..." onkeyup="filterSeniorSlides()">
+
         <button class="slider-nav-btn" type="button" data-bs-target="#seniorCarousel" data-bs-slide="prev" title="Previous Senior">
           <i class="fa-solid fa-chevron-left"></i>
         </button>
@@ -316,9 +335,9 @@
       </div>
     </div>
 
-    <div id="seniorCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="6000">
+    <div id="seniorCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="5500">
       <div class="carousel-inner" id="senior-slides-container">
-        <!-- Populated dynamically with Live Supabase Seniors + Featured Seniors -->
+        <!-- Populated dynamically with Live Supabase Seniors + 20 EIE-A Seniors -->
       </div>
     </div>
   </section>
@@ -595,8 +614,35 @@
     : (str) => String(str ?? "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
 
   let currentProfile = null;
+  let allCombinedSeniors = [];
   let allCombinedFaculty = [];
   let allRecordedVideos = [];
+
+  // =========================================================================
+  // 20 EIE-A SENIOR MENTORS (UPDATE 'phone' FIELD WITH THEIR PHONE NUMBERS)
+  // =========================================================================
+  const featuredSeniors = [
+    { name: "Aathish C", rollNo: "26MEIR22", phone: "+91 98XXX XXXXX", dept: "EIE - A • Senior Mentor (26MEIR22)", badge: "KEC Senior Mentor • EIE", expertise: "Engineering Physics, C Programming & CAT Prep", quote: "Happy to guide juniors with CAT-1 & CAT-2 notes, lab records, and problem-solving sessions." },
+    { name: "Abhinav K", rollNo: "26MEIR20", phone: "+91 98XXX XXXXX", dept: "EIE - A • Senior Mentor (26MEIR20)", badge: "KEC Senior Mentor • EIE", expertise: "Linear Algebra, Sensors & Core Instrumentation", quote: "Consistent practice in tutorial sheets makes autonomous CAT exams much easier to score high." },
+    { name: "Abinaya T", rollNo: "26MEIR43", phone: "+91 98XXX XXXXX", dept: "EIE - A • Senior Mentor (26MEIR43)", badge: "KEC Senior Mentor • EIE", expertise: "Circuit Theory, C Labs & Semester Exam Strategy", quote: "Reach out anytime for unit-wise important questions and lab viva preparation." },
+    { name: "Akshitha G S", rollNo: "26GEIR68", phone: "+91 98XXX XXXXX", dept: "EIE - A • Senior Mentor (26GEIR68)", badge: "KEC Senior Mentor • EIE", expertise: "Digital Logic, Mathematics & GATE Foundation", quote: "Building clear conceptual fundamentals early helps both semester grades and competitive exams." },
+    { name: "Anish P", rollNo: "26GEIR84", phone: "+91 98XXX XXXXX", dept: "EIE - A • Senior Mentor (26GEIR84)", badge: "KEC Senior Mentor • EIE", expertise: "Embedded Systems, IoT & Technical Workshops", quote: "Join our library study pods for hands-on electronics mini-projects and coding help." },
+    { name: "Bharath Nirmal B", rollNo: "26MEIR29", phone: "+91 98XXX XXXXX", dept: "EIE - A • Senior Mentor (26MEIR29)", badge: "KEC Senior Mentor • EIE", expertise: "Measurements, Instrumentation & Analytical Prep", quote: "Solving previous autonomous question papers is the best way to master Part-B questions." },
+    { name: "Bhavadharani S", rollNo: "26GEIR62", phone: "+91 98XXX XXXXX", dept: "EIE - A • Senior Mentor (26GEIR62)", badge: "KEC Senior Mentor • EIE", expertise: "Communication Skills, Presentation & Core Subjects", quote: "Feel free to connect for seminar tips, assignment guidance, and CAT revision." },
+    { name: "Boopesh R", rollNo: "26GEIR77", phone: "+91 98XXX XXXXX", dept: "EIE - A • Senior Mentor (26GEIR77)", badge: "KEC Senior Mentor • EIE", expertise: "C Programming, Logic Building & Lab Execution", quote: "Dry-running every C program on paper first will help you debug faster during lab exams." },
+    { name: "Chandraprakash S", rollNo: "26GEIR58", phone: "+91 98XXX XXXXX", dept: "EIE - A • Senior Mentor (26GEIR58)", badge: "KEC Senior Mentor • EIE", expertise: "Engineering Mechanics, Physics & Problem Solving", quote: "Available for peer doubt clearing sessions before CAT-1, CAT-2, and End-Semester exams." },
+    { name: "Deepthi U S", rollNo: "26MEIR23", phone: "+91 98XXX XXXXX", dept: "EIE - A • Senior Mentor (26MEIR23)", badge: "KEC Senior Mentor • EIE", expertise: "Linear Algebra, Calculus & Structured Notes", quote: "Organized unit-wise formula sheets save huge revision time during exam week." },
+    { name: "Devathanish B", rollNo: "26GEIR90", phone: "+91 98XXX XXXXX", dept: "EIE - A • Senior Mentor (26GEIR90)", badge: "KEC Senior Mentor • EIE", expertise: "Microcontrollers, Industrial Automation & Coding", quote: "Let's collaborate on hardware prototypes and peer coding challenges." },
+    { name: "Devibala A N", rollNo: "26GEIR85", phone: "+91 98XXX XXXXX", dept: "EIE - A • Senior Mentor (26GEIR85)", badge: "KEC Senior Mentor • EIE", expertise: "Electronics Fundamentals & Exam Time Management", quote: "Start preparing Unit 1 and Unit 2 early so you stay stress-free during CAT week." },
+    { name: "Dharanesh V", rollNo: "26GEIR103", phone: "+91 98XXX XXXXX", dept: "EIE - A • Senior Mentor (26GEIR103)", badge: "KEC Senior Mentor • EIE", expertise: "Programming in C, Algorithms & Aptitude", quote: "Always glad to help juniors with programming logic and peer study sessions." },
+    { name: "Dharnesh S", rollNo: "26MEIR10", phone: "+91 98XXX XXXXX", dept: "EIE - A • Senior Mentor (26MEIR10)", badge: "KEC Senior Mentor • EIE", expertise: "Physics Lab, Instrumentation & Core Basics", quote: "Focus on understanding the working principle behind every lab experiment." },
+    { name: "Dharshini S", rollNo: "26GEIR50", phone: "+91 98XXX XXXXX", dept: "EIE - A • Senior Mentor (26GEIR50)", badge: "KEC Senior Mentor • EIE", expertise: "Mathematics, Part-A 2-Mark Mastery & Notes", quote: "Scoring full marks in Part-A 2-mark questions sets up an easy 'O' or 'A+' grade." },
+    { name: "Dhivyasri J", rollNo: "26GEIR83", phone: "+91 98XXX XXXXX", dept: "EIE - A • Senior Mentor (26GEIR83)", badge: "KEC Senior Mentor • EIE", expertise: "Core EIE Subjects, Technical English & Viva Prep", quote: "Reach out for study materials, reference book tips, and CAT exam preparation." },
+    { name: "Eniya Sri R", rollNo: "26GEIR54", phone: "+91 98XXX XXXXX", dept: "EIE - A • Senior Mentor (26GEIR54)", badge: "KEC Senior Mentor • EIE", expertise: "Analytical Mathematics, C Coding & Peer Mentoring", quote: "Group discussions in the Central Library make tough topics simple and clear." },
+    { name: "Giridhar N", rollNo: "26MEIR35", phone: "+91 98XXX XXXXX", dept: "EIE - A • Senior Mentor (26MEIR35)", badge: "KEC Senior Mentor • EIE", expertise: "Circuit Analysis, Sensors & Technical Projects", quote: "Connect anytime for help with circuit diagrams, derivations, and lab records." },
+    { name: "Gokul R D", rollNo: "26MEIR30", phone: "+91 98XXX XXXXX", dept: "EIE - A • Senior Mentor (26MEIR30)", badge: "KEC Senior Mentor • EIE", expertise: "Programming, Problem Solving & GATE Awareness", quote: "Steady weekly practice is the key to balancing academics and skill development." },
+    { name: "Gowrirajan D", rollNo: "26MEIR25", phone: "+91 98XXX XXXXX", dept: "EIE - A • Senior Mentor (26MEIR25)", badge: "KEC Senior Mentor • EIE", expertise: "Engineering Physics, Linear Algebra & Exam Strategy", quote: "Happy to assist with doubt clearing and peer revision pods before CAT exams." }
+  ];
 
   // =========================================================================
   // FEATURED RECORDED VIDEOS (ADD YOUR OWN YOUTUBE / DRIVE / MP4 LINKS HERE)
@@ -614,11 +660,11 @@
     {
       title: "GATE CSE & IT Roadmap: Starting from 1st & 2nd Year",
       category: "GATE & PG Guidance",
-      speaker_name: "Arun Kumar S.",
-      department: "CSE • GATE AIR 142",
+      speaker_name: "Aathish C (26MEIR22)",
+      department: "EIE - A • Senior Mentor",
       duration: "24:15",
       video_url: "https://www.youtube.com/watch?v=8hly31xKli0",
-      description: "How to align daily semester subjects with GATE previous year questions and build strong problem-solving habits in Central Library pods."
+      description: "How to align daily semester subjects with competitive exam questions and build strong problem-solving habits in Central Library pods."
     },
     {
       title: "C Programming & Data Structures Lab Walkthrough",
@@ -779,30 +825,6 @@
     quote: `Available for academic mentoring, CAT & End-Semester portion guidance, and project reviews in ${deptFullTitles[deptCode]}.`
   }));
 
-  const featuredSeniors = [
-    {
-      name: "Arun Kumar S.",
-      dept: "CSE • Final Year",
-      badge: "GATE AIR 142 • IIT Madras Admit",
-      expertise: "Data Structures, Algorithms & GATE Strategy",
-      quote: "Consistency beats intensity. Solving 15 previous year GATE questions every evening in our library pod changed my rank completely."
-    },
-    {
-      name: "Priya Dharshini M.",
-      dept: "ECE • Final Year",
-      badge: "CAT 99.2%ile • IIM Call Getter",
-      expertise: "Quantitative Aptitude, DILR & GMAT Prep",
-      quote: "Don't wait until final year to start aptitude. Join our weekend mock analysis sessions to master time management early."
-    },
-    {
-      name: "Karthik Raja V.",
-      dept: "EIE • 2025 Alumni",
-      badge: "Core Instrumentation & PLC/SCADA Specialist",
-      expertise: "Sensors, Control Systems & Core Placements",
-      quote: "Strong fundamentals in CAT-1 and CAT-2 core subjects directly translate into cracking technical interviews and GATE."
-    }
-  ];
-
   async function initProtectedHome() {
     const { data: { session } } = await supabaseClient.auth.getSession();
     if (!session) {
@@ -824,18 +846,20 @@
     // 2. Load Live Registered Seniors & Faculty from Supabase
     const { data: liveMembers } = await supabaseClient
       .from('profiles')
-      .select('role, full_name, department, year_or_designation, target_exam_or_expertise, bio')
+      .select('role, full_name, department, year_or_designation, roll_or_emp_id, phone, target_exam_or_expertise, bio')
       .in('role', ['faculty', 'senior'])
-      .limit(20);
+      .limit(30);
 
     const liveSeniors = (liveMembers || [])
       .filter(m => m.role === 'senior')
       .map(s => ({
         name: s.full_name,
+        rollNo: s.roll_or_emp_id || "",
+        phone: s.phone || "+91 98XXX XXXXX",
         dept: `${s.department} • ${s.year_or_designation}`,
-        badge: "Verified KEC Senior Mentor",
-        expertise: s.target_exam_or_expertise || "GATE & Core Academics",
-        quote: s.bio || "Happy to help juniors with CAT exam preparation, lab records, and PG entrance roadmaps!"
+        badge: "Verified Portal Senior",
+        expertise: s.target_exam_or_expertise || "CAT & Core Academics",
+        quote: s.bio || "Happy to help juniors with CAT exam preparation, lab records, and study pods!"
       }));
 
     const liveFaculty = (liveMembers || [])
@@ -849,7 +873,9 @@
         quote: f.bio || "Available for academic mentoring, CAT exam doubts, and project guidance."
       }));
 
-    renderCarouselSlides("senior-slides-container", [...liveSeniors, ...featuredSeniors], "Senior");
+    allCombinedSeniors = [...liveSeniors, ...featuredSeniors];
+    document.getElementById("senior-count-badge").innerText = `${allCombinedSeniors.length} Seniors`;
+    renderCarouselSlides("senior-slides-container", allCombinedSeniors, "Senior");
 
     allCombinedFaculty = [...liveFaculty, ...formattedStaticFaculties];
     document.getElementById("faculty-count-badge").innerText = `${allCombinedFaculty.length} Faculty`;
@@ -958,7 +984,6 @@
       `;
     }).join('');
 
-    // Store current filtered list for modal lookup
     window._currentDisplayedVideos = videos;
   }
 
@@ -1007,12 +1032,10 @@
     }
   });
 
-  // Stop video audio when modal closes
   document.getElementById("videoPlayerModal").addEventListener("hidden.bs.modal", () => {
     document.getElementById("vp-embed-container").innerHTML = "";
   });
 
-  // Publish new recorded video
   document.getElementById("add-recorded-video-form").addEventListener("submit", async (e) => {
     e.preventDefault();
     if (!currentProfile) return;
@@ -1030,7 +1053,7 @@
 
     const { error } = await supabaseClient.from('recorded_videos').insert([newVideo]);
     if (error) {
-      alert("Database notice: " + error.message + "\n(Make sure you ran the recorded_videos SQL in Supabase!)");
+      alert("Database notice: " + error.message);
     } else {
       bootstrap.Modal.getInstance(document.getElementById("addVideoModal")).hide();
       e.target.reset();
@@ -1040,8 +1063,19 @@
   });
 
   // =========================================================================
-  // FACULTY & SENIOR CAROUSEL LOGIC
+  // SENIOR & FACULTY CAROUSEL FILTER & RENDER LOGIC
   // =========================================================================
+  function filterSeniorSlides() {
+    const query = document.getElementById("senior-search-input").value.toLowerCase().trim();
+    const filtered = allCombinedSeniors.filter(s =>
+      s.name.toLowerCase().includes(query) ||
+      (s.rollNo && s.rollNo.toLowerCase().includes(query)) ||
+      s.dept.toLowerCase().includes(query)
+    );
+    document.getElementById("senior-count-badge").innerText = `${filtered.length} Seniors`;
+    renderCarouselSlides("senior-slides-container", filtered, "Senior");
+  }
+
   function filterFacultySlides() {
     const deptFilter = document.getElementById("faculty-dept-filter").value;
     const searchQuery = document.getElementById("faculty-search-input").value.toLowerCase().trim();
@@ -1071,7 +1105,7 @@
       container.innerHTML = `
         <div class="carousel-item active">
           <div class="p-4 text-center text-muted bg-light rounded-4 border">
-            No matching faculty found. Try clearing the search filter.
+            No matching ${roleType.toLowerCase()} found. Try clearing the search filter.
           </div>
         </div>`;
       return;
@@ -1080,6 +1114,16 @@
     container.innerHTML = list.map((person, idx) => {
       const cleanName = person.name.replace(/^Dr\.\s*|^Prof\.\s*/i, '');
       const initials = cleanName.split(' ').filter(Boolean).map(n => n[0]).join('').substring(0, 2).toUpperCase();
+      const hasRealPhone = person.phone && !person.phone.includes("X");
+      const telHref = hasRealPhone ? `tel:${person.phone.replace(/[^+\d]/g, '')}` : "#";
+
+      const phoneBadgeHTML = person.phone
+        ? `<div class="phone-pill"><i class="fa-solid fa-phone text-primary"></i> <span>${safeHTML(person.phone)}</span></div>`
+        : "";
+
+      const secondaryActionHTML = !isFaculty && hasRealPhone
+        ? `<a href="${telHref}" class="btn btn-outline-primary btn-sm fw-semibold rounded-3"><i class="fa-solid fa-phone-volume me-1"></i> Call Senior</a>`
+        : `<a href="peer-learning.html" class="btn btn-outline-dark btn-sm fw-semibold rounded-3">Open Discussion Forum</a>`;
 
       return `
         <div class="carousel-item ${idx === 0 ? 'active' : ''}">
@@ -1096,6 +1140,7 @@
                     <h4 class="fw-bold text-dark mb-0">${safeHTML(person.name)}</h4>
                     <div class="small text-muted fw-medium">${safeHTML(person.dept)}</div>
                     <div class="small ${highlightClass} fw-semibold mt-1">${safeHTML(person.expertise)}</div>
+                    ${phoneBadgeHTML}
                   </div>
                 </div>
                 <p class="fst-italic text-secondary mb-0" style="font-size: 0.94rem;">
@@ -1109,9 +1154,7 @@
                           data-role="${roleType}">
                     <i class="fa-solid fa-comment-dots me-1"></i> ${btnLabel}
                   </button>
-                  <a href="peer-learning.html" class="btn btn-outline-dark btn-sm fw-semibold rounded-3">
-                    Open Discussion Forum
-                  </a>
+                  ${secondaryActionHTML}
                 </div>
               </div>
             </div>
