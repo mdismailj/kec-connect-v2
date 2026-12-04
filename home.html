@@ -6,88 +6,324 @@
   <title>Home | KEC CONNECT Executive Portal</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-  <link rel="stylesheet" href="kec-style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    :root {
+      --obsidian: #090d16;
+      --royal: #1e3a8a;
+      --emerald: #065f46;
+      --accent: #3b82f6;
+      --gold: #f59e0b;
+      --bg-pearl: #f3f5fa;
+      --border-soft: #e2e8f0;
+    }
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-pearl);
+      background-image: radial-gradient(at 0% 0%, rgba(59, 130, 246, 0.06) 0px, transparent 50%),
+                        radial-gradient(at 100% 0%, rgba(245, 158, 11, 0.05) 0px, transparent 50%);
+      color: #1e293b;
+    }
+    h1, h2, h3, h4, h5, h6, .navbar-brand {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    /* Frosted Glass Executive Navbar */
+    .navbar {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(226, 232, 240, 0.8);
+    }
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #0f172a, #2563eb);
+      color: #fbbf24;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+    }
+
+    /* Clean Welcome Bar */
+    .welcome-strip {
+      background: #ffffff;
+      border: 1px solid var(--border-soft);
+      border-radius: 16px;
+      padding: 1rem 1.5rem;
+      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.03);
+    }
+
+    /* TOP PRIORITY: Senior & Faculty Interaction Sliders */
+    .slider-wrapper {
+      background: #ffffff;
+      border: 1px solid var(--border-soft);
+      border-radius: 24px;
+      padding: 2rem;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.04);
+    }
+    .mentor-slide-card {
+      background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%);
+      border: 1px solid #dbeafe;
+      border-radius: 20px;
+      padding: 2rem;
+    }
+    .mentor-avatar {
+      width: 68px;
+      height: 68px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #1e3a8a, #2563eb);
+      color: #ffffff;
+      font-size: 1.5rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 20px rgba(37, 99, 235, 0.25);
+    }
+    .faculty-slide-card {
+      background: linear-gradient(135deg, #f8fafc 0%, #ecfdf5 100%);
+      border: 1px solid #a7f3d0;
+      border-radius: 20px;
+      padding: 2rem;
+    }
+    .faculty-avatar {
+      width: 68px;
+      height: 68px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #064e3b, #059669);
+      color: #fef3c7;
+      font-size: 1.5rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 20px rgba(5, 150, 105, 0.25);
+    }
+    .slider-nav-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #0f172a;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: 0.2s;
+    }
+    .slider-nav-btn:hover {
+      background: #0f172a;
+      color: #ffffff;
+      border-color: #0f172a;
+    }
+
+    /* RECORDED VIDEOS LOUNGE */
+    .video-card {
+      background: #ffffff;
+      border: 1px solid var(--border-soft);
+      border-radius: 18px;
+      overflow: hidden;
+      height: 100%;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .video-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 16px 32px rgba(15, 23, 42, 0.08);
+    }
+    .video-thumb {
+      height: 165px;
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      overflow: hidden;
+    }
+    .video-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.72;
+      transition: transform 0.3s ease;
+    }
+    .video-card:hover .video-thumb img {
+      transform: scale(1.05);
+    }
+    .play-circle-btn {
+      position: absolute;
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.95);
+      color: #1e3a8a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+      transition: transform 0.2s ease;
+    }
+    .video-thumb:hover .play-circle-btn {
+      transform: scale(1.1);
+      background: #fbbf24;
+      color: #0f172a;
+    }
+    .video-duration-pill {
+      position: absolute;
+      bottom: 10px;
+      right: 12px;
+      background: rgba(9, 13, 22, 0.85);
+      color: #ffffff;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 6px;
+    }
+    .video-cat-pill {
+      position: absolute;
+      top: 10px;
+      left: 12px;
+      background: rgba(37, 99, 235, 0.9);
+      color: #ffffff;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 50px;
+    }
+
+    /* Middle Cards */
+    .rich-card {
+      background: #ffffff;
+      border: 1px solid var(--border-soft);
+      border-radius: 20px;
+      padding: 1.6rem;
+      height: 100%;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.03);
+    }
+    .notice-row {
+      background: #f8fafc;
+      border-left: 4px solid #2563eb;
+      border-radius: 10px;
+      padding: 1rem 1.2rem;
+      margin-bottom: 0.85rem;
+    }
+    .role-badge-student { background: #dbeafe; color: #1e40af; }
+    .role-badge-senior { background: #fef3c7; color: #92400e; }
+    .role-badge-faculty { background: #dcfce7; color: #166534; }
+
+    /* BOTTOM SECTION: CAT & Semester Exam Structure Showcase */
+    .exam-hero-panel {
+      background: linear-gradient(135deg, #090d16 0%, #111827 55%, #1e3a8a 100%);
+      border-radius: 24px;
+      padding: 2.2rem;
+      color: #ffffff;
+      box-shadow: 0 20px 45px -15px rgba(15, 23, 42, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .exam-glass-box {
+      background: rgba(255, 255, 255, 0.06);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 16px;
+      padding: 1.35rem;
+      height: 100%;
+      transition: all 0.25s ease;
+    }
+    .exam-glass-box:hover {
+      background: rgba(255, 255, 255, 0.11);
+      border-color: rgba(251, 191, 36, 0.5);
+      transform: translateY(-4px);
+    }
+    .tag-gold {
+      background: rgba(245, 158, 11, 0.18);
+      color: #fbbf24;
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 50px;
+    }
+  </style>
 </head>
 <body>
 
 <!-- Executive Glass Navbar -->
-<nav class="navbar navbar-expand-lg kec-navbar sticky-top py-3">
+<nav class="navbar navbar-expand-lg sticky-top py-3">
   <div class="container">
-    <a class="navbar-brand fw-bold text-dark d-flex align-items-center gap-2 text-decoration-none" href="home.html">
+    <a class="navbar-brand fw-bold text-dark d-flex align-items-center gap-2" href="home.html">
       <span class="brand-mark"><i class="fa-solid fa-graduation-cap"></i></span>
-      <span>
-        <span class="d-block lh-1">KEC CONNECT</span>
-        <span class="brand-subtitle">Executive Portal</span>
-      </span>
+      <span>KEC CONNECT</span>
     </a>
-    <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#portalNav">
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#portalNav">
       <span class="navbar-toggler-icon"></span>
     </button>
     <div class="collapse navbar-collapse" id="portalNav">
-      <ul class="navbar-nav kec-nav-links mx-auto gap-1">
-        <li class="nav-item"><a class="nav-link active" href="home.html">Home</a></li>
-        <li class="nav-item"><a class="nav-link" href="peer-learning.html">Peer Learning</a></li>
-        <li class="nav-item"><a class="nav-link" href="academics.html">Regulations &amp; Portions</a></li>
-        <li class="nav-item"><a class="nav-link" href="dashboard.html">My Profile &amp; Directory</a></li>
-        <li class="nav-item"><a class="nav-link" href="contact.html">Coordinators</a></li>
+      <ul class="navbar-nav mx-auto">
+        <li class="nav-item"><a class="nav-link active fw-bold text-primary" href="home.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link fw-medium text-secondary" href="peer-learning.html">Peer Learning</a></li>
+        <li class="nav-item"><a class="nav-link fw-medium text-secondary" href="academics.html">Regulations & Portions</a></li>
+        <li class="nav-item"><a class="nav-link fw-medium text-secondary" href="dashboard.html">My Profile & Directory</a></li>
+        <li class="nav-item"><a class="nav-link fw-medium text-secondary" href="contact.html">Coordinators</a></li>
       </ul>
-      <button class="btn btn-outline-danger btn-sm fw-semibold px-3" onclick="logout()">
+      <button class="btn btn-outline-danger btn-sm fw-semibold px-3 rounded-3" onclick="logout()">
         <i class="fa-solid fa-right-from-bracket me-1"></i> Logout
       </button>
     </div>
   </div>
 </nav>
 
-<div class="container my-4 pb-4 kec-animate">
+<div class="container my-4">
 
-  <!-- 1. Compact Member Strip -->
-  <div class="member-strip d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+  <!-- Clean Member Welcome Strip -->
+  <div class="welcome-strip d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
     <div class="d-flex align-items-center gap-3">
       <div class="rounded-circle bg-primary bg-opacity-10 text-primary d-flex align-items-center justify-content-center fw-bold" style="width:46px; height:46px;">
-        <i class="fa-solid fa-user-check"></i>
+        <i class="fa-solid fa-user-graduate"></i>
       </div>
       <div>
         <div class="d-flex align-items-center gap-2">
           <h5 class="fw-bold text-dark mb-0">Welcome, <span id="user-name">Scholar</span></h5>
-          <span class="badge bg-primary bg-opacity-10 text-primary" id="user-role-badge">VERIFIED</span>
+          <span class="badge bg-primary bg-opacity-10 text-primary" id="user-role-badge">MEMBER</span>
         </div>
         <div class="small text-muted" id="user-dept-info">Kongu Engineering College • Perundurai</div>
       </div>
     </div>
 
-    <div class="d-flex flex-wrap align-items-center gap-2">
-      <div class="secure-badge" id="user-kec-id">KEC-XXX-2026-00000000-00</div>
-      <button class="btn btn-light border btn-sm fw-semibold" onclick="copyMyID()" title="Copy ID">
-        <i class="fa-regular fa-copy"></i>
-      </button>
+    <div class="d-flex align-items-center gap-2">
+      <a href="peer-learning.html" class="btn btn-outline-primary btn-sm fw-semibold px-3 rounded-3">Ask a Doubt</a>
       <a href="dashboard.html" class="btn btn-dark btn-sm fw-semibold px-3 rounded-3">My Workspace</a>
     </div>
   </div>
 
-  <!-- 2. TOP SECTION: CAT & SEMESTER EXAM STRUCTURE (R2026 - R2020) -->
-  <section class="exam-hero-panel mb-4">
-    <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+  <!-- 1. TOP SECTION: SENIOR MENTOR INTERACTION SLIDE -->
+  <section class="slider-wrapper mb-4">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
       <div>
-        <span class="tag-gold mb-2 d-inline-block"><i class="fa-solid fa-crown me-1"></i> KEC AUTONOMOUS ACADEMIC BLUEPRINT (R2026 – R2020)</span>
-        <h2 class="text-white fw-bold mb-1">CAT & End-Semester Examination Structure</h2>
-        <p class="small text-white-50 mb-0" id="home-exam-subtitle">Regulation 2026: Only 2 Continuous Assessment Tests (60 Marks • 2 Hrs each) + End-Semester Exam.</p>
+        <span class="text-primary fw-bold small text-uppercase"><i class="fa-solid fa-handshake-angle me-1"></i> Peer & Alumni Guidance</span>
+        <h4 class="fw-bold text-dark mb-0">Senior Mentor Interaction Lounge</h4>
       </div>
-      <div class="d-flex flex-wrap align-items-center gap-2">
-        <div class="btn-group btn-group-sm" role="group" aria-label="Regulation switch">
-          <button type="button" class="btn btn-warning text-dark fw-bold" id="home-reg-2026" onclick="setHomeExamReg('R2026')">R2026 (2 CATs)</button>
-          <button type="button" class="btn btn-outline-light fw-semibold" id="home-reg-legacy" onclick="setHomeExamReg('LEGACY')">R2024 – R2020</button>
-        </div>
-        <a href="academics.html" class="btn btn-warning text-dark fw-bold px-4 py-2 rounded-3 shadow-sm">
-          Explore Unit-Wise Portions <i class="fa-solid fa-arrow-right ms-1"></i>
-        </a>
+      <div class="d-flex align-items-center gap-2">
+        <button class="slider-nav-btn" type="button" data-bs-target="#seniorCarousel" data-bs-slide="prev" title="Previous Senior">
+          <i class="fa-solid fa-chevron-left"></i>
+        </button>
+        <button class="slider-nav-btn" type="button" data-bs-target="#seniorCarousel" data-bs-slide="next" title="Next Senior">
+          <i class="fa-solid fa-chevron-right"></i>
+        </button>
       </div>
     </div>
 
-    <div class="row g-3" id="home-exam-cards"></div>
+    <div id="seniorCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="6000">
+      <div class="carousel-inner" id="senior-slides-container">
+        <!-- Populated dynamically with Live Supabase Seniors + Featured Seniors -->
+      </div>
+    </div>
   </section>
 
-  <!-- 3. FACULTY ADVISORY & INTERACTION SLIDE (WITH DEPT FILTER & SEARCH) -->
+  <!-- 2. TOP SECTION: FACULTY ADVISORY & INTERACTION SLIDE (113 KEC FACULTIES) -->
   <section class="slider-wrapper mb-4">
     <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-3">
       <div>
@@ -126,32 +362,36 @@
     </div>
   </section>
 
-  <!-- 4. SENIOR MENTOR INTERACTION SLIDE (CAROUSEL) -->
+  <!-- 3. RECORDED LECTURES & SENIOR WALKTHROUGHS LOUNGE -->
   <section class="slider-wrapper mb-4">
-    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-3">
       <div>
-        <span class="text-primary fw-bold small text-uppercase"><i class="fa-solid fa-handshake-angle me-1"></i> Peer & Alumni Guidance</span>
-        <h4 class="fw-bold text-dark mb-0">Senior Mentor Interaction Lounge</h4>
+        <span class="text-danger fw-bold small text-uppercase"><i class="fa-solid fa-circle-play me-1"></i> On-Demand Video Library</span>
+        <h4 class="fw-bold text-dark mb-0">Recorded Lectures & Senior Walkthroughs</h4>
       </div>
-      <div class="d-flex align-items-center gap-2">
-        <button class="slider-nav-btn" type="button" data-bs-target="#seniorCarousel" data-bs-slide="prev" title="Previous Senior">
-          <i class="fa-solid fa-chevron-left"></i>
-        </button>
-        <button class="slider-nav-btn" type="button" data-bs-target="#seniorCarousel" data-bs-slide="next" title="Next Senior">
-          <i class="fa-solid fa-chevron-right"></i>
+
+      <div class="d-flex flex-wrap align-items-center gap-2">
+        <select id="video-category-filter" class="form-select form-select-sm fw-semibold" style="width: 195px;" onchange="filterRecordedVideos()">
+          <option value="ALL">All Video Categories</option>
+          <option value="CAT & Semester Prep">CAT & Semester Prep</option>
+          <option value="GATE & PG Guidance">GATE & PG Guidance</option>
+          <option value="Coding & Labs">Coding & Labs</option>
+          <option value="Senior Talks">Senior Talks</option>
+        </select>
+
+        <button class="btn btn-dark btn-sm fw-semibold px-3 rounded-3" data-bs-toggle="modal" data-bs-target="#addVideoModal">
+          <i class="fa-solid fa-plus me-1"></i> Add Recorded Video
         </button>
       </div>
     </div>
 
-    <div id="seniorCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="6000">
-      <div class="carousel-inner" id="senior-slides-container">
-        <!-- Populated dynamically with Live Supabase Seniors + Featured Seniors -->
-      </div>
+    <div class="row g-3" id="recorded-videos-grid">
+      <!-- Populated dynamically with Featured + Supabase Recorded Videos -->
     </div>
   </section>
 
-  <!-- 5. CAMPUS STUDY HUB & PRIORITY NOTICES -->
-  <div class="row g-4">
+  <!-- 4. MIDDLE SECTION: CAMPUS STUDY HUB & PRIORITY NOTICES -->
+  <div class="row g-4 mb-4">
     <div class="col-lg-5">
       <div class="rich-card d-flex flex-column justify-content-between">
         <div>
@@ -185,6 +425,136 @@
     </div>
   </div>
 
+  <!-- 5. BOTTOM SECTION: CAT & SEMESTER EXAM STRUCTURE (R2026 - R2020) -->
+  <section class="exam-hero-panel mb-4">
+    <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+      <div>
+        <span class="tag-gold mb-2 d-inline-block"><i class="fa-solid fa-crown me-1"></i> KEC AUTONOMOUS ACADEMIC BLUEPRINT (R2026 – R2020)</span>
+        <h2 class="text-white fw-bold mb-1">CAT & End-Semester Examination Structure</h2>
+        <p class="small text-white-50 mb-0">Official Continuous Assessment Test (CAT) weightage, unit distribution, and semester evaluation criteria.</p>
+      </div>
+      <a href="academics.html" class="btn btn-warning text-dark fw-bold px-4 py-2 rounded-3 shadow-sm">
+        Explore Unit-Wise Portions <i class="fa-solid fa-arrow-right ms-1"></i>
+      </a>
+    </div>
+
+    <div class="row g-3">
+      <div class="col-md-6 col-lg-3">
+        <div class="exam-glass-box">
+          <div class="d-flex justify-content-between align-items-center mb-2">
+            <span class="badge bg-primary">CAT - I</span>
+            <span class="small text-info fw-semibold">50 Marks • 1.5 Hrs</span>
+          </div>
+          <h5 class="text-white fw-bold mb-2">Units 1 & 2</h5>
+          <p class="small text-white-50 mb-0">Conducted around the 6th week. Covers Part-A (2-Mark fundamentals) & Part-B analytical questions.</p>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-3">
+        <div class="exam-glass-box">
+          <div class="d-flex justify-content-between align-items-center mb-2">
+            <span class="badge bg-info text-dark">CAT - II</span>
+            <span class="small text-info fw-semibold">50 Marks • 1.5 Hrs</span>
+          </div>
+          <h5 class="text-white fw-bold mb-2">Units 3 & 4</h5>
+          <p class="small text-white-50 mb-0">Conducted around the 11th week. Evaluates mid-semester core concepts under Bloom's Taxonomy levels.</p>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-3">
+        <div class="exam-glass-box">
+          <div class="d-flex justify-content-between align-items-center mb-2">
+            <span class="badge bg-warning text-dark">CAT - III / MODEL</span>
+            <span class="small text-warning fw-semibold">Unit 5 & Revision</span>
+          </div>
+          <h5 class="text-white fw-bold mb-2">Final Unit & Model</h5>
+          <p class="small text-white-50 mb-0">Covers Unit 5 & full syllabus readiness alongside tutorials, quizzes, and lab assessments (40% Internal).</p>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-3">
+        <div class="exam-glass-box" style="border-color: rgba(52, 211, 153, 0.35);">
+          <div class="d-flex justify-content-between align-items-center mb-2">
+            <span class="badge bg-success">END SEMESTER (ESE)</span>
+            <span class="small text-success fw-semibold">100 Marks • 3 Hrs</span>
+          </div>
+          <h5 class="text-white fw-bold mb-2">All 5 Units (100%)</h5>
+          <p class="small text-white-50 mb-0">60% External + 40% Internal weightage. Minimum <strong>75% attendance</strong> & 50% aggregate required to pass.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<!-- Theater Video Player Modal -->
+<div class="modal fade" id="videoPlayerModal" tabindex="-1">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content rounded-4 border-0 shadow-lg bg-dark text-white">
+      <div class="modal-header border-secondary pb-2">
+        <div>
+          <span class="badge bg-primary mb-1" id="vp-category">Lecture</span>
+          <h5 class="modal-title fw-bold mb-0" id="vp-title">Recorded Session</h5>
+        </div>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body p-3">
+        <div id="vp-embed-container" class="rounded-3 overflow-hidden bg-black"></div>
+        <div class="mt-3 d-flex justify-content-between align-items-center small text-white-50">
+          <span id="vp-speaker">Speaker</span>
+          <span id="vp-dept">Department</span>
+        </div>
+        <p class="small text-light mt-2 mb-0" id="vp-description"></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Add Recorded Video Modal -->
+<div class="modal fade" id="addVideoModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content rounded-4 border-0 shadow-lg">
+      <div class="modal-header border-bottom-0 pb-0">
+        <h5 class="modal-title fw-bold"><i class="fa-solid fa-video text-danger me-2"></i>Publish Recorded Video</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <p class="small text-muted mb-3">Paste a YouTube link, Google Drive video link, or direct MP4 URL to share with KEC students.</p>
+        <form id="add-recorded-video-form">
+          <div class="mb-2">
+            <label class="form-label small fw-semibold">Video Title</label>
+            <input type="text" id="rv-title" class="form-control form-control-sm" placeholder="e.g., Unit 1 & 2 Important Questions - C Programming" required>
+          </div>
+          <div class="row g-2 mb-2">
+            <div class="col-7">
+              <label class="form-label small fw-semibold">Category</label>
+              <select id="rv-category" class="form-select form-select-sm" required>
+                <option value="CAT & Semester Prep">CAT & Semester Prep</option>
+                <option value="GATE & PG Guidance">GATE & PG Guidance</option>
+                <option value="Coding & Labs">Coding & Labs</option>
+                <option value="Senior Talks">Senior Talks</option>
+              </select>
+            </div>
+            <div class="col-5">
+              <label class="form-label small fw-semibold">Duration</label>
+              <input type="text" id="rv-duration" class="form-control form-control-sm" placeholder="e.g., 24:15" required>
+            </div>
+          </div>
+          <div class="mb-2">
+            <label class="form-label small fw-semibold">Video Link (YouTube / Google Drive / MP4)</label>
+            <input type="text" id="rv-url" class="form-control form-control-sm" placeholder="https://www.youtube.com/watch?v=... or videos/demo.mp4" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label small fw-semibold">Short Summary</label>
+            <textarea id="rv-desc" rows="2" class="form-control form-control-sm" placeholder="Key topics covered in this recording..." required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary w-100 fw-semibold rounded-3">
+            Publish Video to Lounge <i class="fa-solid fa-cloud-arrow-up ms-1"></i>
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
 </div>
 
 <!-- Unified Interactive Modal: Consult Faculty OR Ask Senior Mentor -->
@@ -217,22 +587,49 @@
   </div>
 </div>
 
-<footer class="kec-footer">
-  <div class="container d-flex flex-column flex-sm-row justify-content-between align-items-center gap-2">
-    <div>&copy; 2026 <strong class="text-white">KEC CONNECT</strong> • Kongu Engineering College, Perundurai, Erode.</div>
-    <div class="d-flex gap-3">
-      <a href="about.html">About</a>
-      <a href="academics.html">Regulations</a>
-      <a href="contact.html">Coordinators</a>
-    </div>
-  </div>
-</footer>
-
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <script src="supabase-config.js"></script>
 <script>
+  const safeHTML = typeof escapeHTML === "function"
+    ? escapeHTML
+    : (str) => String(str ?? "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+
   let currentProfile = null;
   let allCombinedFaculty = [];
+  let allRecordedVideos = [];
+
+  // =========================================================================
+  // FEATURED RECORDED VIDEOS (ADD YOUR OWN YOUTUBE / DRIVE / MP4 LINKS HERE)
+  // =========================================================================
+  const featuredVideos = [
+    {
+      title: "CAT-1 & CAT-2 High-Scoring Strategy for Autonomous Exams",
+      category: "CAT & Semester Prep",
+      speaker_name: "Dr. S. Malliga",
+      department: "CSE • Senior Professor & HOD",
+      duration: "18:40",
+      video_url: "https://www.youtube.com/watch?v=rfscVS0vtbw",
+      description: "Complete breakdown of Part-A 2-mark fundamentals, Bloom's Taxonomy analytical questions, and time management for 50-mark CAT exams."
+    },
+    {
+      title: "GATE CSE & IT Roadmap: Starting from 1st & 2nd Year",
+      category: "GATE & PG Guidance",
+      speaker_name: "Arun Kumar S.",
+      department: "CSE • GATE AIR 142",
+      duration: "24:15",
+      video_url: "https://www.youtube.com/watch?v=8hly31xKli0",
+      description: "How to align daily semester subjects with GATE previous year questions and build strong problem-solving habits in Central Library pods."
+    },
+    {
+      title: "C Programming & Data Structures Lab Walkthrough",
+      category: "Coding & Labs",
+      speaker_name: "Dr. S. Varadhaganapathy",
+      department: "IT • Senior Professor & HOD",
+      duration: "31:10",
+      video_url: "https://www.youtube.com/watch?v=KJgsSFOSQv0",
+      description: "Hands-on walkthrough of pointers, arrays, and memory allocation concepts frequently tested in autonomous lab evaluations."
+    }
+  ];
 
   // =========================================================================
   // KEC FACULTY DIRECTORY (CSE - 54, MCA - 14, MBA - 15, IT - 30)
@@ -422,15 +819,24 @@
       document.getElementById("user-role-badge").innerText = profile.role.toUpperCase();
       document.getElementById("user-name").innerText = profile.full_name;
       document.getElementById("user-dept-info").innerText = `${profile.department} • ${profile.year_or_designation} (${profile.roll_or_emp_id})`;
-      document.getElementById("user-kec-id").innerText = profile.kec_connect_id;
     }
 
-    // 2. Load Live Registered Faculty & Seniors from Supabase
+    // 2. Load Live Registered Seniors & Faculty from Supabase
     const { data: liveMembers } = await supabaseClient
       .from('profiles')
       .select('role, full_name, department, year_or_designation, target_exam_or_expertise, bio')
       .in('role', ['faculty', 'senior'])
       .limit(20);
+
+    const liveSeniors = (liveMembers || [])
+      .filter(m => m.role === 'senior')
+      .map(s => ({
+        name: s.full_name,
+        dept: `${s.department} • ${s.year_or_designation}`,
+        badge: "Verified KEC Senior Mentor",
+        expertise: s.target_exam_or_expertise || "GATE & Core Academics",
+        quote: s.bio || "Happy to help juniors with CAT exam preparation, lab records, and PG entrance roadmaps!"
+      }));
 
     const liveFaculty = (liveMembers || [])
       .filter(m => m.role === 'faculty')
@@ -443,21 +849,16 @@
         quote: f.bio || "Available for academic mentoring, CAT exam doubts, and project guidance."
       }));
 
-    const liveSeniors = (liveMembers || [])
-      .filter(m => m.role === 'senior')
-      .map(s => ({
-        name: s.full_name,
-        dept: `${s.department} • ${s.year_or_designation}`,
-        badge: "Verified KEC Senior Mentor",
-        expertise: s.target_exam_or_expertise || "GATE & Core Academics",
-        quote: s.bio || "Happy to help juniors with CAT exam preparation, lab records, and PG entrance roadmaps!"
-      }));
-
-    allCombinedFaculty = [...liveFaculty, ...formattedStaticFaculties];
-    renderCarouselSlides("faculty-slides-container", allCombinedFaculty, "Faculty");
     renderCarouselSlides("senior-slides-container", [...liveSeniors, ...featuredSeniors], "Senior");
 
-    // 3. Load Priority Notices
+    allCombinedFaculty = [...liveFaculty, ...formattedStaticFaculties];
+    document.getElementById("faculty-count-badge").innerText = `${allCombinedFaculty.length} Faculty`;
+    renderCarouselSlides("faculty-slides-container", allCombinedFaculty, "Faculty");
+
+    // 3. Load Recorded Videos (Supabase + Featured)
+    await loadRecordedVideos();
+
+    // 4. Load Priority Notices
     const { data: notices } = await supabaseClient
       .from('announcements').select('*').order('created_at', { ascending: false }).limit(4);
 
@@ -470,15 +871,177 @@
     container.innerHTML = notices.map(n => `
       <div class="notice-row">
         <div class="d-flex justify-content-between align-items-center">
-          <strong class="text-dark">${escapeHTML(n.title)}</strong>
+          <strong class="text-dark">${safeHTML(n.title)}</strong>
           <span class="badge role-badge-${n.posted_by_role}">${n.posted_by_role.toUpperCase()}</span>
         </div>
-        <p class="mb-1 mt-1 text-secondary">${escapeHTML(n.message)}</p>
-        <div class="text-muted" style="font-size: 11px;">Posted by ${escapeHTML(n.posted_by_name)}</div>
+        <p class="mb-1 mt-1 text-secondary">${safeHTML(n.message)}</p>
+        <div class="text-muted" style="font-size: 11px;">Posted by ${safeHTML(n.posted_by_name)}</div>
       </div>
     `).join('');
   }
 
+  // =========================================================================
+  // RECORDED VIDEOS LOGIC (YOUTUBE, GOOGLE DRIVE & MP4 SUPPORT)
+  // =========================================================================
+  function extractYouTubeId(url) {
+    const match = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+    return match ? match[1] : null;
+  }
+
+  function extractDriveId(url) {
+    const match = url.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/);
+    return match ? match[1] : null;
+  }
+
+  async function loadRecordedVideos() {
+    let dbVideos = [];
+    try {
+      const { data } = await supabaseClient
+        .from('recorded_videos')
+        .select('*')
+        .order('created_at', { ascending: false })
+        .limit(12);
+      if (data) dbVideos = data;
+    } catch (err) {
+      // Falls back smoothly to featuredVideos if table is not created yet
+    }
+    allRecordedVideos = [...dbVideos, ...featuredVideos];
+    renderRecordedVideos(allRecordedVideos);
+  }
+
+  function filterRecordedVideos() {
+    const selectedCat = document.getElementById("video-category-filter").value;
+    const filtered = selectedCat === "ALL"
+      ? allRecordedVideos
+      : allRecordedVideos.filter(v => v.category === selectedCat);
+    renderRecordedVideos(filtered);
+  }
+
+  function renderRecordedVideos(videos) {
+    const grid = document.getElementById("recorded-videos-grid");
+    if (!videos || videos.length === 0) {
+      grid.innerHTML = `<div class="col-12"><div class="p-4 text-center text-muted bg-light rounded-4 border">No recorded videos in this category yet. Click <strong>Add Recorded Video</strong> to publish one!</div></div>`;
+      return;
+    }
+
+    grid.innerHTML = videos.map((v, index) => {
+      const ytId = extractYouTubeId(v.video_url || "");
+      const thumbImg = ytId
+        ? `<img src="https://img.youtube.com/vi/${ytId}/hqdefault.jpg" alt="${safeHTML(v.title)}">`
+        : `<div class="text-white-50 text-center px-3"><i class="fa-solid fa-film fa-2x mb-1"></i><div class="small fw-semibold">KEC Recorded Session</div></div>`;
+
+      return `
+        <div class="col-md-6 col-lg-4">
+          <div class="video-card d-flex flex-column justify-content-between">
+            <div>
+              <div class="video-thumb watch-video-trigger" data-index="${index}">
+                ${thumbImg}
+                <span class="video-cat-pill">${safeHTML(v.category)}</span>
+                <div class="play-circle-btn"><i class="fa-solid fa-play ms-1"></i></div>
+                <span class="video-duration-pill">${safeHTML(v.duration || '15:00')}</span>
+              </div>
+              <div class="p-3">
+                <h6 class="fw-bold text-dark mb-1">${safeHTML(v.title)}</h6>
+                <div class="small text-primary fw-semibold mb-2">
+                  <i class="fa-solid fa-user-tie me-1"></i>${safeHTML(v.speaker_name)} • <span class="text-muted fw-normal">${safeHTML(v.department)}</span>
+                </div>
+                <p class="small text-secondary mb-0">${safeHTML(v.description || '')}</p>
+              </div>
+            </div>
+            <div class="px-3 pb-3">
+              <button class="btn btn-outline-primary btn-sm w-100 fw-semibold rounded-3 watch-video-trigger" data-index="${index}">
+                <i class="fa-solid fa-circle-play me-1"></i> Watch Recording
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }).join('');
+
+    // Store current filtered list for modal lookup
+    window._currentDisplayedVideos = videos;
+  }
+
+  function buildEmbedPlayer(url) {
+    const ytId = extractYouTubeId(url);
+    if (ytId) {
+      return `<div class="ratio ratio-16x9"><iframe src="https://www.youtube.com/embed/${ytId}?autoplay=1" title="Recorded Video" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>`;
+    }
+    const driveId = extractDriveId(url);
+    if (driveId) {
+      return `<div class="ratio ratio-16x9"><iframe src="https://drive.google.com/file/d/${driveId}/preview" allow="autoplay" allowfullscreen></iframe></div>`;
+    }
+    return `<video controls autoplay class="w-100 d-block" style="max-height: 460px; background: #000;"><source src="${safeHTML(url)}" type="video/mp4">Your browser does not support video playback.</video>`;
+  }
+
+  document.addEventListener("click", function (e) {
+    const watchBtn = e.target.closest(".watch-video-trigger");
+    if (watchBtn) {
+      const idx = Number(watchBtn.getAttribute("data-index"));
+      const video = (window._currentDisplayedVideos || [])[idx];
+      if (!video) return;
+
+      document.getElementById("vp-category").innerText = video.category;
+      document.getElementById("vp-title").innerText = video.title;
+      document.getElementById("vp-speaker").innerText = "Speaker: " + video.speaker_name;
+      document.getElementById("vp-dept").innerText = video.department;
+      document.getElementById("vp-description").innerText = video.description || "";
+      document.getElementById("vp-embed-container").innerHTML = buildEmbedPlayer(video.video_url);
+
+      const playerModal = new bootstrap.Modal(document.getElementById("videoPlayerModal"));
+      playerModal.show();
+      return;
+    }
+
+    const mentorBtn = e.target.closest(".ask-mentor-trigger");
+    if (mentorBtn) {
+      const name = mentorBtn.getAttribute("data-name");
+      const role = mentorBtn.getAttribute("data-role");
+
+      document.getElementById("modal-mentor-name").innerText = name;
+      document.getElementById("target-mentor-name").value = name;
+      document.getElementById("target-mentor-role").value = role;
+
+      const modal = new bootstrap.Modal(document.getElementById("askMentorModal"));
+      modal.show();
+    }
+  });
+
+  // Stop video audio when modal closes
+  document.getElementById("videoPlayerModal").addEventListener("hidden.bs.modal", () => {
+    document.getElementById("vp-embed-container").innerHTML = "";
+  });
+
+  // Publish new recorded video
+  document.getElementById("add-recorded-video-form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    if (!currentProfile) return;
+
+    const newVideo = {
+      title: document.getElementById("rv-title").value.trim(),
+      category: document.getElementById("rv-category").value,
+      speaker_name: currentProfile.full_name,
+      department: `${currentProfile.department} • ${currentProfile.role.toUpperCase()}`,
+      duration: document.getElementById("rv-duration").value.trim(),
+      video_url: document.getElementById("rv-url").value.trim(),
+      description: document.getElementById("rv-desc").value.trim(),
+      posted_by_id: currentProfile.id
+    };
+
+    const { error } = await supabaseClient.from('recorded_videos').insert([newVideo]);
+    if (error) {
+      alert("Database notice: " + error.message + "\n(Make sure you ran the recorded_videos SQL in Supabase!)");
+    } else {
+      bootstrap.Modal.getInstance(document.getElementById("addVideoModal")).hide();
+      e.target.reset();
+      await loadRecordedVideos();
+      alert("Recorded video published to KEC CONNECT!");
+    }
+  });
+
+  // =========================================================================
+  // FACULTY & SENIOR CAROUSEL LOGIC
+  // =========================================================================
   function filterFacultySlides() {
     const deptFilter = document.getElementById("faculty-dept-filter").value;
     const searchQuery = document.getElementById("faculty-search-input").value.toLowerCase().trim();
@@ -524,30 +1087,30 @@
             <div class="row align-items-center g-4">
               <div class="col-md-8">
                 <div class="d-flex align-items-center gap-3 mb-3">
-                  <div class="${avatarClass} flex-shrink-0">${escapeHTML(initials)}</div>
+                  <div class="${avatarClass} flex-shrink-0">${safeHTML(initials)}</div>
                   <div>
                     <div class="d-flex flex-wrap align-items-center gap-2 mb-1">
-                      <span class="badge ${badgeClass} fw-bold"><i class="fa-solid fa-award me-1"></i>${escapeHTML(person.badge)}</span>
+                      <span class="badge ${badgeClass} fw-bold"><i class="fa-solid fa-award me-1"></i>${safeHTML(person.badge)}</span>
                       <span class="badge bg-dark bg-opacity-10 text-dark">${idx + 1} / ${list.length}</span>
                     </div>
-                    <h4 class="fw-bold text-dark mb-0">${escapeHTML(person.name)}</h4>
-                    <div class="small text-muted fw-medium">${escapeHTML(person.dept)}</div>
-                    <div class="small ${highlightClass} fw-semibold mt-1">${escapeHTML(person.expertise)}</div>
+                    <h4 class="fw-bold text-dark mb-0">${safeHTML(person.name)}</h4>
+                    <div class="small text-muted fw-medium">${safeHTML(person.dept)}</div>
+                    <div class="small ${highlightClass} fw-semibold mt-1">${safeHTML(person.expertise)}</div>
                   </div>
                 </div>
                 <p class="fst-italic text-secondary mb-0" style="font-size: 0.94rem;">
-                  "${escapeHTML(person.quote)}"
+                  "${safeHTML(person.quote)}"
                 </p>
               </div>
               <div class="col-md-4 text-md-end">
                 <div class="d-flex flex-column gap-2">
                   <button class="btn ${btnClass} fw-semibold rounded-3 py-2 ask-mentor-trigger"
-                          data-name="${escapeHTML(person.name)}"
+                          data-name="${safeHTML(person.name)}"
                           data-role="${roleType}">
                     <i class="fa-solid fa-comment-dots me-1"></i> ${btnLabel}
                   </button>
-                  <a href="academics.html" class="btn btn-outline-dark btn-sm fw-semibold rounded-3">
-                    View Portions & Syllabus
+                  <a href="peer-learning.html" class="btn btn-outline-dark btn-sm fw-semibold rounded-3">
+                    Open Discussion Forum
                   </a>
                 </div>
               </div>
@@ -557,20 +1120,6 @@
       `;
     }).join('');
   }
-
-  document.addEventListener("click", function (e) {
-    const btn = e.target.closest(".ask-mentor-trigger");
-    if (!btn) return;
-    const name = btn.getAttribute("data-name");
-    const role = btn.getAttribute("data-role");
-
-    document.getElementById("modal-mentor-name").innerText = name;
-    document.getElementById("target-mentor-name").value = name;
-    document.getElementById("target-mentor-role").value = role;
-
-    const modal = new bootstrap.Modal(document.getElementById("askMentorModal"));
-    modal.show();
-  });
 
   document.getElementById("quick-mentor-question-form").addEventListener("submit", async (e) => {
     e.preventDefault();
@@ -598,120 +1147,11 @@
     }
   });
 
-  function copyMyID() {
-    const id = document.getElementById("user-kec-id").innerText;
-    navigator.clipboard.writeText(id);
-    alert("Copied your Secure ID: " + id);
-  }
-
   async function logout() {
     await supabaseClient.auth.signOut();
     window.location.replace("index.html");
   }
 
-  function setHomeExamReg(mode) {
-    const isR2026 = mode === 'R2026';
-    const btn2026 = document.getElementById("home-reg-2026");
-    const btnLegacy = document.getElementById("home-reg-legacy");
-    const subtitle = document.getElementById("home-exam-subtitle");
-    const container = document.getElementById("home-exam-cards");
-
-    if (isR2026) {
-      btn2026.className = "btn btn-warning text-dark fw-bold";
-      btnLegacy.className = "btn btn-outline-light fw-semibold";
-      subtitle.innerText = "Regulation 2026: Only 2 Continuous Assessment Tests (60 Marks • 2 Hrs each) + Continuous Internals & End-Semester Exam.";
-      container.innerHTML = `
-        <div class="col-md-6 col-lg-3">
-          <div class="exam-glass-box">
-            <div class="d-flex justify-content-between align-items-center mb-2">
-              <span class="badge bg-primary">CAT - I (R2026)</span>
-              <span class="small text-info fw-semibold">60 Marks • 2 Hrs</span>
-            </div>
-            <h5 class="text-white fw-bold mb-2">First Half of Syllabus</h5>
-            <p class="small text-white-50 mb-0">Conducted for <strong>60 Marks (2 Hours)</strong>. Covers Units 1, 2 &amp; first half of Unit 3 under OBE Bloom's levels.</p>
-          </div>
-        </div>
-        <div class="col-md-6 col-lg-3">
-          <div class="exam-glass-box">
-            <div class="d-flex justify-content-between align-items-center mb-2">
-              <span class="badge bg-info text-dark">CAT - II (R2026)</span>
-              <span class="small text-info fw-semibold">60 Marks • 2 Hrs</span>
-            </div>
-            <h5 class="text-white fw-bold mb-2">Second Half of Syllabus</h5>
-            <p class="small text-white-50 mb-0">Conducted for <strong>60 Marks (2 Hours)</strong>. Covers remaining Unit 3, Unit 4 &amp; Unit 5. No CAT-III under R2026.</p>
-          </div>
-        </div>
-        <div class="col-md-6 col-lg-3">
-          <div class="exam-glass-box">
-            <div class="d-flex justify-content-between align-items-center mb-2">
-              <span class="badge bg-warning text-dark">CONTINUOUS INTERNALS</span>
-              <span class="small text-warning fw-semibold">2-CAT System</span>
-            </div>
-            <h5 class="text-white fw-bold mb-2">Tutorials, Quizzes &amp; Labs</h5>
-            <p class="small text-white-50 mb-0">With only 2 CATs in R2026, remaining internal marks come from assignments, skill labs, and OBE activities.</p>
-          </div>
-        </div>
-        <div class="col-md-6 col-lg-3">
-          <div class="exam-glass-box" style="border-color: rgba(52, 211, 153, 0.35);">
-            <div class="d-flex justify-content-between align-items-center mb-2">
-              <span class="badge bg-success">END SEMESTER (ESE)</span>
-              <span class="small text-success fw-semibold">100 Marks • 3 Hrs</span>
-            </div>
-            <h5 class="text-white fw-bold mb-2">All 5 Units (100%)</h5>
-            <p class="small text-white-50 mb-0">Final autonomous semester exam. Minimum <strong>75% attendance</strong> &amp; 50% aggregate required to pass.</p>
-          </div>
-        </div>
-      `;
-    } else {
-      btn2026.className = "btn btn-outline-light fw-semibold";
-      btnLegacy.className = "btn btn-warning text-dark fw-bold";
-      subtitle.innerText = "Regulations 2024 – 2020: Legacy 3-CAT Assessment Pattern (50 Marks • 1.5 Hrs) + End-Semester Exam.";
-      container.innerHTML = `
-        <div class="col-md-6 col-lg-3">
-          <div class="exam-glass-box">
-            <div class="d-flex justify-content-between align-items-center mb-2">
-              <span class="badge bg-primary">CAT - I</span>
-              <span class="small text-info fw-semibold">50 Marks • 1.5 Hrs</span>
-            </div>
-            <h5 class="text-white fw-bold mb-2">Units 1 &amp; 2</h5>
-            <p class="small text-white-50 mb-0">Conducted around the 6th week. Covers Part-A (2-Mark fundamentals) &amp; Part-B analytical questions.</p>
-          </div>
-        </div>
-        <div class="col-md-6 col-lg-3">
-          <div class="exam-glass-box">
-            <div class="d-flex justify-content-between align-items-center mb-2">
-              <span class="badge bg-info text-dark">CAT - II</span>
-              <span class="small text-info fw-semibold">50 Marks • 1.5 Hrs</span>
-            </div>
-            <h5 class="text-white fw-bold mb-2">Units 3 &amp; 4</h5>
-            <p class="small text-white-50 mb-0">Conducted around the 11th week. Evaluates mid-semester core concepts under Bloom's Taxonomy levels.</p>
-          </div>
-        </div>
-        <div class="col-md-6 col-lg-3">
-          <div class="exam-glass-box">
-            <div class="d-flex justify-content-between align-items-center mb-2">
-              <span class="badge bg-warning text-dark">CAT - III / MODEL</span>
-              <span class="small text-warning fw-semibold">Unit 5 &amp; Revision</span>
-            </div>
-            <h5 class="text-white fw-bold mb-2">Final Unit &amp; Model</h5>
-            <p class="small text-white-50 mb-0">Covers Unit 5 &amp; full syllabus readiness alongside tutorials, quizzes, and lab assessments (40% Internal).</p>
-          </div>
-        </div>
-        <div class="col-md-6 col-lg-3">
-          <div class="exam-glass-box" style="border-color: rgba(52, 211, 153, 0.35);">
-            <div class="d-flex justify-content-between align-items-center mb-2">
-              <span class="badge bg-success">END SEMESTER (ESE)</span>
-              <span class="small text-success fw-semibold">100 Marks • 3 Hrs</span>
-            </div>
-            <h5 class="text-white fw-bold mb-2">All 5 Units (100%)</h5>
-            <p class="small text-white-50 mb-0">60% External + 40% Internal weightage. Minimum <strong>75% attendance</strong> &amp; 50% aggregate required to pass.</p>
-          </div>
-        </div>
-      `;
-    }
-  }
-
-  setHomeExamReg('R2026');
   initProtectedHome();
 </script>
 </body>
