@@ -1,0 +1,14 @@
+{
+    // Use IntelliSense to learn about possible attributes.
+    // Hover to view descriptions of existing attributes.
+    // For more information, visit: https://go.microsoft.com/fwlink/?linkid=830387
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "chrome",
+            "request": "launch",
+            "name": "Open index.html",
+            "file": "c:\\Users\\DELL\\Downloads\\26EIE-A (1)-20261023T133751Z-1-001\\26EIE-A (1)\\KEC CONNECT (1)\\day2 (1)\\index.html"
+        }
+    ]
+}

@@ -106,12 +106,28 @@
         </div>
       </div>
       <div class="d-flex flex-wrap align-items-center gap-2">
-        <select id="faculty-dept-filter" class="form-select form-select-sm fw-semibold" style="width: 155px;" onchange="filterFaculty()">
+       <select id="faculty-dept-filter" class="form-select form-select-sm fw-semibold" style="width: 175px;" onchange="filterFaculty()">
           <option value="ALL">All Departments</option>
+          <option value="EIE">EIE</option>
+          <option value="ECE">ECE</option>
+          <option value="EEE">EEE</option>
           <option value="CSE">CSE</option>
           <option value="IT">IT</option>
+          <option value="AIDS">AI &amp; DS</option>
+          <option value="AIML">AI &amp; ML</option>
+          <option value="CSD">CSD</option>
+          <option value="MECH">MECH</option>
+          <option value="MTS">MTS</option>
+          <option value="AUTO">AUTO</option>
+          <option value="CIVIL">CIVIL</option>
+          <option value="CHEM">CHEM</option>
+          <option value="FT">FT</option>
+          <option value="ARCH">B.Arch</option>
+          <option value="CT-UG">CT-UG</option>
+          <option value="CT-PG">CT-PG (M.Sc.)</option>
           <option value="MCA">MCA</option>
           <option value="MBA">MBA</option>
+          <option value="S&H">S&amp;H</option>
         </select>
         <input type="text" id="faculty-search" class="form-control form-control-sm" style="width: 185px;" placeholder="Search faculty name..." onkeyup="filterFaculty()">
         <button class="btn btn-outline-secondary btn-sm" data-bs-target="#facultyCarousel" data-bs-slide="prev"><i class="fa-solid fa-chevron-left"></i></button>
