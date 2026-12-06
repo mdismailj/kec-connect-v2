@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Senior Mentor Lounge | KEC CONNECT</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="kec-style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body class="bg-light">
+
+<nav class="navbar navbar-expand-lg kec-navbar sticky-top py-3">
+  <div class="container">
+    <a class="navbar-brand fw-bold d-flex align-items-center gap-2 text-decoration-none" href="senior-home.html">
+      <span class="brand-icon"><i class="fa-solid fa-graduation-cap"></i></span>
+      <span>
+        <span class="d-block lh-1">KEC CONNECT</span>
+        <span class="brand-subtitle">Senior Mentor Lounge</span>
+      </span>
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#senNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="senNav">
+      <ul class="navbar-nav mx-auto">
+        <li class="nav-item"><a class="nav-link active fw-bold text-primary" href="senior-home.html">Mentor Lounge</a></li>
+        <li class="nav-item"><a class="nav-link fw-medium text-secondary" href="peer-learning.html">Answer Doubts</a></li>
+        <li class="nav-item"><a class="nav-link fw-medium text-secondary" href="academics.html">Regulations &amp; Portions</a></li>
+        <li class="nav-item"><a class="nav-link fw-medium text-secondary" href="dashboard.html">My Profile &amp; ID</a></li>
+      </ul>
+      <button class="btn btn-outline-danger btn-sm fw-semibold px-3" onclick="logout()">
+        <i class="fa-solid fa-right-from-bracket me-1"></i> Logout
+      </button>
+    </div>
+  </div>
+</nav>
+
+<div class="container my-4">
+
+  <!-- Senior Mentor Identity Strip -->
+  <div class="bg-white border rounded-4 p-3 px-4 mb-4 shadow-sm d-flex flex-wrap justify-content-between align-items-center gap-3">
+    <div class="d-flex align-items-center gap-3">
+      <div class="rounded-circle bg-warning bg-opacity-25 text-dark d-flex align-items-center justify-content-center fw-bold" style="width:46px; height:46px;">
+        <i class="fa-solid fa-handshake-angle"></i>
+      </div>
+      <div>
+        <div class="d-flex align-items-center gap-2">
+          <h5 class="fw-bold text-dark mb-0">Welcome, <span id="user-name">Senior Mentor</span></h5>
+          <span class="badge bg-warning text-dark fw-bold">VERIFIED SENIOR MENTOR</span>
+        </div>
+        <div class="small text-muted" id="user-dept-info">Kongu Engineering College • Perundurai</div>
+      </div>
+    </div>
+    <a href="peer-learning.html" class="btn btn-primary btn-sm fw-semibold px-3">Open Full Discussion Forum &rarr;</a>
+  </div>
+
+  <div class="row g-4 mb-4">
+    <!-- Left: Publish Recorded Walkthrough Video -->
+    <div class="col-lg-6">
+      <div class="bg-white border rounded-4 p-4 h-100 shadow-sm">
+        <span class="badge bg-danger bg-opacity-10 text-danger mb-2"><i class="fa-solid fa-video me-1"></i> Share Knowledge</span>
+        <h5 class="fw-bold text-dark mb-1">Upload Recorded Walkthrough Video</h5>
+        <p class="small text-muted mb-3">Share CAT prep tips, coding walkthroughs, or GATE roadmaps with juniors.</p>
+        <form id="senior-video-form">
+          <div class="mb-2">
+            <label class="form-label small fw-semibold">Session Title</label>
+            <input type="text" id="sv-title" class="form-control form-control-sm" placeholder="e.g., Unit 1 & 2 C Programming Important Programs" required>
+          </div>
+          <div class="row g-2 mb-2">
+            <div class="col-7">
+              <label class="form-label small fw-semibold">Category</label>
+              <select id="sv-category" class="form-select form-select-sm">
+                <option value="Senior Talks">Senior Talks</option>
+                <option value="CAT & Semester Prep">CAT &amp; Semester Prep</option>
+                <option value="Coding & Labs">Coding &amp; Labs</option>
+                <option value="GATE & PG Guidance">GATE &amp; PG Guidance</option>
+              </select>
+            </div>
+            <div class="col-5">
+              <label class="form-label small fw-semibold">Duration</label>
+              <input type="text" id="sv-duration" class="form-control form-control-sm" placeholder="20:00" required>
+            </div>
+          </div>
+          <div class="mb-2">
+            <label class="form-label small fw-semibold">YouTube / Google Drive Video Link</label>
+            <input type="url" id="sv-url" class="form-control form-control-sm" placeholder="https://www.youtube.com/watch?v=..." required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label small fw-semibold">Description</label>
+            <textarea id="sv-desc" rows="2" class="form-control form-control-sm" required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary btn-sm w-100 fw-semibold py-2">Publish Video to Student Portal</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Right: Announce Central Library Study Pod -->
+    <div class="col-lg-6">
+      <div class="bg-white border rounded-4 p-4 h-100 shadow-sm">
+        <span class="badge bg-primary bg-opacity-10 text-primary mb-2"><i class="fa-solid fa-bullhorn me-1"></i> Study Pod Broadcast</span>
+        <h5 class="fw-bold text-dark mb-1">Post Mentorship / Study Pod Notice</h5>
+        <p class="small text-muted mb-3">Announce evening Central Library GD sessions or mock tests for juniors.</p>
+        <form id="senior-notice-form">
+          <div class="mb-2">
+            <label class="form-label small fw-semibold">Notice Title</label>
+            <input type="text" id="sn-title" class="form-control form-control-sm" placeholder="e.g., EIE-A Evening C Lab Doubt Session at Central Library" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label small fw-semibold">Details (Venue, Time &amp; Topics)</label>
+            <textarea id="sn-message" rows="5" class="form-control form-control-sm" placeholder="Meet at 2nd Floor GD Hall, 4:45 PM..." required></textarea>
+          </div>
+          <button type="submit" class="btn btn-dark btn-sm w-100 fw-semibold py-2">Broadcast Notice to Students</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Incoming Student Doubts Queue -->
+  <div class="bg-white border rounded-4 p-4 shadow-sm">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <h5 class="fw-bold text-dark mb-0"><i class="fa-solid fa-circle-question text-primary me-2"></i>Recent Student Queries &amp; Mentorship Requests</h5>
+      <a href="peer-learning.html" class="btn btn-outline-primary btn-sm fw-semibold">Reply in Forum</a>
+    </div>
+    <div id="junior-doubts-list" class="small text-muted">Loading student doubts...</div>
+  </div>
+
+</div>
+
+<script src="supabase-config.js"></script>
+<script>
+  const safeHTML = (str) => String(str ?? "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+  let currentProfile = null;
+
+  async function initSeniorLounge() {
+    const sb = (typeof supabaseClient !== "undefined" && supabaseClient) ? supabaseClient : window.supabaseClient;
+    if (!sb) return window.location.replace("login.html");
+
+    const { data: { session } } = await sb.auth.getSession();
+    if (!session) return window.location.replace("login.html");
+
+    const { data: profile } = await sb.from("profiles").select("*").eq("id", session.user.id).single();
+    const role = (profile && profile.role) || (session.user.user_metadata && session.user.user_metadata.role) || "student";
+
+    // Role Guard: Only Senior Mentors allowed
+    if (role === "faculty") return window.location.replace("faculty-home.html");
+    if (role !== "senior") return window.location.replace("student-home.html");
+
+    currentProfile = profile || { id: session.user.id, full_name: session.user.email, role: "senior", department: "KEC", year_or_designation: "Senior Mentor", roll_or_emp_id: "" };
+    document.getElementById("user-name").innerText = currentProfile.full_name;
+    document.getElementById("user-dept-info").innerText = `${currentProfile.department} • ${currentProfile.year_or_designation} (${currentProfile.roll_or_emp_id})`;
+
+    const { data: doubts } = await sb.from("peer_doubts").select("*").order("created_at", { ascending: false }).limit(8);
+    document.getElementById("junior-doubts-list").innerHTML = (!doubts || !doubts.length)
+      ? `<p class="mb-0">No student doubts posted yet.</p>`
+      : doubts.map(d => `<div class="p-3 bg-light border-start border-4 border-warning rounded-3 mb-2"><div class="d-flex justify-content-between"><strong>${safeHTML(d.title)}</strong><span class="badge bg-primary bg-opacity-10 text-primary">${safeHTML(d.subject || "General")}</span></div><p class="mb-1 mt-1 text-secondary">${safeHTML(d.details)}</p><small class="text-muted">Asked by ${safeHTML(d.asked_by_name)}</small></div>`).join("");
+  }
+
+  document.getElementById("senior-video-form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const sb = (typeof supabaseClient !== "undefined" && supabaseClient) ? supabaseClient : window.supabaseClient;
+    const { error } = await sb.from("recorded_videos").insert([{
+      title: document.getElementById("sv-title").value.trim(),
+      category: document.getElementById("sv-category").value,
+      speaker_name: currentProfile.full_name,
+      department: `${currentProfile.department} • Senior Mentor`,
+      duration: document.getElementById("sv-duration").value.trim(),
+      video_url: document.getElementById("sv-url").value.trim(),
+      description: document.getElementById("sv-desc").value.trim(),
+      posted_by_id: currentProfile.id
+    }]);
+    if (error) alert(error.message);
+    else { alert("Recorded walkthrough published to Student Portal!"); e.target.reset(); }
+  });
+
+  document.getElementById("senior-notice-form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const sb = (typeof supabaseClient !== "undefined" && supabaseClient) ? supabaseClient : window.supabaseClient;
+    const { error } = await sb.from("announcements").insert([{
+      title: document.getElementById("sn-title").value.trim(),
+      message: document.getElementById("sn-message").value.trim(),
+      posted_by_name: currentProfile.full_name,
+      posted_by_role: "senior"
+    }]);
+    if (error) alert(error.message);
+    else { alert("Mentorship notice published!"); e.target.reset(); }
+  });
+
+  async function logout() {
+    const sb = (typeof supabaseClient !== "undefined" && supabaseClient) ? supabaseClient : window.supabaseClient;
+    if (sb) await sb.auth.signOut();
+    window.location.replace("login.html");
+  }
+
+  initSeniorLounge();
+</script>
+</body>
+</html>

@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Faculty Advisory Hub | KEC CONNECT</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="kec-style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body class="bg-light">
+
+<nav class="navbar navbar-expand-lg kec-navbar sticky-top py-3">
+  <div class="container">
+    <a class="navbar-brand fw-bold d-flex align-items-center gap-2 text-decoration-none" href="faculty-home.html">
+      <span class="brand-icon"><i class="fa-solid fa-graduation-cap"></i></span>
+      <span>
+        <span class="d-block lh-1">KEC CONNECT</span>
+        <span class="brand-subtitle">Faculty Advisory Hub</span>
+      </span>
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#facNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="facNav">
+      <ul class="navbar-nav mx-auto">
+        <li class="nav-item"><a class="nav-link active fw-bold text-primary" href="faculty-home.html">Faculty Hub</a></li>
+        <li class="nav-item"><a class="nav-link fw-medium text-secondary" href="peer-learning.html">Student Queries</a></li>
+        <li class="nav-item"><a class="nav-link fw-medium text-secondary" href="academics.html">Regulations &amp; Syllabus</a></li>
+        <li class="nav-item"><a class="nav-link fw-medium text-secondary" href="dashboard.html">My Profile &amp; ID</a></li>
+      </ul>
+      <button class="btn btn-outline-danger btn-sm fw-semibold px-3" onclick="logout()">
+        <i class="fa-solid fa-right-from-bracket me-1"></i> Logout
+      </button>
+    </div>
+  </div>
+</nav>
+
+<div class="container my-4">
+
+  <!-- Faculty Identity Strip -->
+  <div class="bg-white border rounded-4 p-3 px-4 mb-4 shadow-sm d-flex flex-wrap justify-content-between align-items-center gap-3">
+    <div class="d-flex align-items-center gap-3">
+      <div class="rounded-circle bg-success bg-opacity-10 text-success d-flex align-items-center justify-content-center fw-bold" style="width:46px; height:46px;">
+        <i class="fa-solid fa-chalkboard-user"></i>
+      </div>
+      <div>
+        <div class="d-flex align-items-center gap-2">
+          <h5 class="fw-bold text-dark mb-0">Welcome, <span id="user-name">Faculty</span></h5>
+          <span class="badge bg-success">VERIFIED KEC FACULTY</span>
+        </div>
+        <div class="small text-muted" id="user-dept-info">Kongu Engineering College • Perundurai</div>
+      </div>
+    </div>
+    <a href="academics.html" class="btn btn-outline-success btn-sm fw-semibold px-3">Manage R2026–R2020 Portions &rarr;</a>
+  </div>
+
+  <div class="row g-4 mb-4">
+    <!-- Left: Publish Official CAT / Department Circular -->
+    <div class="col-lg-6">
+      <div class="bg-white border rounded-4 p-4 h-100 shadow-sm">
+        <span class="badge bg-success bg-opacity-10 text-success mb-2"><i class="fa-solid fa-bullhorn me-1"></i> Official Circular</span>
+        <h5 class="fw-bold text-dark mb-1">Publish Official Department / CAT Notice</h5>
+        <p class="small text-muted mb-3">Notices posted here appear immediately on all Student &amp; Senior dashboards.</p>
+        <form id="faculty-notice-form">
+          <div class="mb-2">
+            <label class="form-label small fw-semibold">Circular / Notice Title</label>
+            <input type="text" id="fn-title" class="form-control form-control-sm" placeholder="e.g., CAT-1 Syllabus & Model Question Pattern (R2026)" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label small fw-semibold">Official Message</label>
+            <textarea id="fn-message" rows="5" class="form-control form-control-sm" placeholder="Enter exam instructions, portion coverage, or assignment deadlines..." required></textarea>
+          </div>
+          <button type="submit" class="btn btn-success btn-sm w-100 fw-semibold py-2">Publish Official Notice</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Right: Publish Recorded Lecture -->
+    <div class="col-lg-6">
+      <div class="bg-white border rounded-4 p-4 h-100 shadow-sm">
+        <span class="badge bg-primary bg-opacity-10 text-primary mb-2"><i class="fa-solid fa-video me-1"></i> Academic Video Library</span>
+        <h5 class="fw-bold text-dark mb-1">Publish Recorded Lecture / Lab Session</h5>
+        <p class="small text-muted mb-3">Add YouTube, Google Drive, or MP4 lecture links for student revision.</p>
+        <form id="faculty-video-form">
+          <div class="mb-2">
+            <label class="form-label small fw-semibold">Lecture Title</label>
+            <input type="text" id="fv-title" class="form-control form-control-sm" placeholder="e.g., Unit 2 Semiconductor Physics Complete Lecture" required>
+          </div>
+          <div class="row g-2 mb-2">
+            <div class="col-7">
+              <label class="form-label small fw-semibold">Category</label>
+              <select id="fv-category" class="form-select form-select-sm">
+                <option value="CAT & Semester Prep">CAT &amp; Semester Prep</option>
+                <option value="Coding & Labs">Coding &amp; Labs</option>
+                <option value="GATE & PG Guidance">GATE &amp; PG Guidance</option>
+              </select>
+            </div>
+            <div class="col-5">
+              <label class="form-label small fw-semibold">Duration</label>
+              <input type="text" id="fv-duration" class="form-control form-control-sm" placeholder="35:00" required>
+            </div>
+          </div>
+          <div class="mb-2">
+            <label class="form-label small fw-semibold">Video Link (YouTube / Google Drive / MP4)</label>
+            <input type="url" id="fv-url" class="form-control form-control-sm" placeholder="https://www.youtube.com/watch?v=..." required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label small fw-semibold">Lecture Summary</label>
+            <textarea id="fv-desc" rows="2" class="form-control form-control-sm" required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary btn-sm w-100 fw-semibold py-2">Publish Lecture Video</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Student & Senior Academic Queries -->
+  <div class="bg-white border rounded-4 p-4 shadow-sm">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <h5 class="fw-bold text-dark mb-0"><i class="fa-solid fa-comments text-success me-2"></i>Student &amp; Senior Academic Queries</h5>
+      <a href="peer-learning.html" class="btn btn-outline-success btn-sm fw-semibold">Respond in Forum</a>
+    </div>
+    <div id="faculty-queries-list" class="small text-muted">Loading queries...</div>
+  </div>
+
+</div>
+
+<script src="supabase-config.js"></script>
+<script>
+  const safeHTML = (str) => String(str ?? "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+  let currentProfile = null;
+
+  async function initFacultyHub() {
+    const sb = (typeof supabaseClient !== "undefined" && supabaseClient) ? supabaseClient : window.supabaseClient;
+    if (!sb) return window.location.replace("login.html");
+
+    const { data: { session } } = await sb.auth.getSession();
+    if (!session) return window.location.replace("login.html");
+
+    const { data: profile } = await sb.from("profiles").select("*").eq("id", session.user.id).single();
+    const role = (profile && profile.role) || (session.user.user_metadata && session.user.user_metadata.role) || "student";
+
+    // Role Guard: Only Faculty allowed
+    if (role === "senior") return window.location.replace("senior-home.html");
+    if (role !== "faculty") return window.location.replace("student-home.html");
+
+    currentProfile = profile || { id: session.user.id, full_name: session.user.email, role: "faculty", department: "KEC", year_or_designation: "Faculty", roll_or_emp_id: "" };
+    document.getElementById("user-name").innerText = currentProfile.full_name;
+    document.getElementById("user-dept-info").innerText = `${currentProfile.department} • ${currentProfile.year_or_designation} (${currentProfile.roll_or_emp_id})`;
+
+    const { data: doubts } = await sb.from("peer_doubts").select("*").order("created_at", { ascending: false }).limit(8);
+    document.getElementById("faculty-queries-list").innerHTML = (!doubts || !doubts.length)
+      ? `<p class="mb-0">No student queries pending right now.</p>`
+      : doubts.map(d => `<div class="p-3 bg-light border-start border-4 border-success rounded-3 mb-2"><div class="d-flex justify-content-between"><strong>${safeHTML(d.title)}</strong><span class="badge bg-success bg-opacity-10 text-success">${safeHTML(d.subject || "Academic")}</span></div><p class="mb-1 mt-1 text-secondary">${safeHTML(d.details)}</p><small class="text-muted">Asked by ${safeHTML(d.asked_by_name)}</small></div>`).join("");
+  }
+
+  document.getElementById("faculty-notice-form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const sb = (typeof supabaseClient !== "undefined" && supabaseClient) ? supabaseClient : window.supabaseClient;
+    const { error } = await sb.from("announcements").insert([{
+      title: document.getElementById("fn-title").value.trim(),
+      message: document.getElementById("fn-message").value.trim(),
+      posted_by_name: currentProfile.full_name,
+      posted_by_role: "faculty"
+    }]);
+    if (error) alert(error.message);
+    else { alert("Official Faculty notice published!"); e.target.reset(); }
+  });
+
+  document.getElementById("faculty-video-form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const sb = (typeof supabaseClient !== "undefined" && supabaseClient) ? supabaseClient : window.supabaseClient;
+    const { error } = await sb.from("recorded_videos").insert([{
+      title: document.getElementById("fv-title").value.trim(),
+      category: document.getElementById("fv-category").value,
+      speaker_name: currentProfile.full_name,
+      department: `${currentProfile.department} • Faculty`,
+      duration: document.getElementById("fv-duration").value.trim(),
+      video_url: document.getElementById("fv-url").value.trim(),
+      description: document.getElementById("fv-desc").value.trim(),
+      posted_by_id: currentProfile.id
+    }]);
+    if (error) alert(error.message);
+    else { alert("Recorded lecture published to Student Portal!"); e.target.reset(); }
+  });
+
+  async function logout() {
+    const sb = (typeof supabaseClient !== "undefined" && supabaseClient) ? supabaseClient : window.supabaseClient;
+    if (sb) await sb.auth.signOut();
+    window.location.replace("login.html");
+  }
+
+  initFacultyHub();
+</script>
+</body>
+</html>

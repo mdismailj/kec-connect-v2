@@ -3,77 +3,300 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Sign In | KEC CONNECT</title>
+  <title>Role-Based Sign In | KEC CONNECT Portal</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <link rel="stylesheet" href="kec-style.css">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
-<body class="justify-content-center py-4">
+<body class="d-flex flex-column min-vh-100">
 
-<div class="container py-3">
-  <div class="row justify-content-center">
-    <div class="col-lg-10 col-xl-9 kec-animate">
-      <div class="auth-wrapper row g-0">
-        <div class="col-md-5 auth-banner d-none d-md-flex">
-          <div>
-            <a href="index.html" class="text-white text-decoration-none fw-bold fs-5 d-flex align-items-center gap-2 mb-5">
-              <span class="brand-mark"><i class="fa-solid fa-graduation-cap"></i></span>
-              <span>KEC CONNECT</span>
-            </a>
-            <span class="gateway-pill mb-3"><i class="fa-solid fa-key text-warning"></i> Member Access</span>
-            <h2 class="text-white fw-bold mb-3">Welcome Back, Scholar.</h2>
-            <p class="small text-white-50" style="line-height: 1.7;">
-              Sign in to open the protected Home Portal, view your Secure KEC ID, join Peer Study Pods, and track CAT/Semester portions.
-            </p>
-          </div>
-          <div class="bg-white bg-opacity-10 p-3 rounded-4 border border-white border-opacity-10">
-            <div class="small fw-bold text-info mb-1"><i class="fa-solid fa-shield-check me-1"></i> Institutional Domain Lock</div>
-            <div class="small text-white-50">Restricted to verified <strong class="text-white">@kongu.edu</strong> &amp; <strong class="text-white">@kongu.ac.in</strong> accounts.</div>
-          </div>
+<nav class="navbar navbar-expand-lg kec-navbar sticky-top py-3">
+  <div class="container">
+    <a class="navbar-brand fw-bold d-flex align-items-center gap-2 text-decoration-none" href="index.html">
+      <span class="brand-icon"><i class="fa-solid fa-graduation-cap"></i></span>
+      <span>
+        <span class="d-block lh-1">KEC CONNECT</span>
+        <span class="brand-subtitle">Kongu Engineering College</span>
+      </span>
+    </a>
+    <div class="d-flex align-items-center gap-2">
+      <a href="index.html" class="btn btn-outline-secondary btn-sm px-3 py-2 fw-semibold">Home</a>
+      <a href="signup.html" class="btn btn-primary btn-sm px-3 py-2 fw-semibold">Register Now</a>
+    </div>
+  </div>
+</nav>
+
+<section class="hero-gateway py-5 flex-grow-1 d-flex align-items-center">
+  <div class="container">
+    <div class="row align-items-center g-5">
+
+      <!-- Left Column -->
+      <div class="col-lg-5 kec-animate">
+        <span class="gateway-pill mb-3">
+          <i class="fa-solid fa-shield-halved text-info"></i>
+          Role-Separated Portal Access
+        </span>
+        <h1 class="text-white fw-bold display-6 mb-3" style="line-height: 1.18;" id="left-hero-title">
+          Student Portal Sign In
+        </h1>
+        <p class="mb-4 fs-6" style="color: #cbd5e1; line-height: 1.75;" id="left-hero-desc">
+          Sign in to access your Student Workspace, connect with EIE-A Senior Mentors &amp; 113 KEC Faculty, and watch recorded lectures.
+        </p>
+
+        <div class="d-flex flex-column gap-2 pt-3 border-top border-white border-opacity-10 small" style="color: #94a3b8;">
+          <div><i class="fa-solid fa-user-graduate text-info me-2"></i><strong>Students</strong> &rarr; Student Workspace</div>
+          <div><i class="fa-solid fa-handshake-angle text-warning me-2"></i><strong>Senior Mentors</strong> &rarr; Senior Mentor Lounge</div>
+          <div><i class="fa-solid fa-chalkboard-user text-success me-2"></i><strong>Faculty</strong> &rarr; Faculty Advisory Hub</div>
         </div>
+      </div>
 
-        <div class="col-md-7 p-4 p-sm-5 bg-white">
-          <div class="d-flex justify-content-between align-items-center mb-4 pb-3 border-bottom">
-            <div>
-              <span class="badge bg-primary bg-opacity-10 text-primary fw-bold mb-1">Verified Login</span>
-              <h3 class="fw-bold text-dark mb-1">Portal Sign In</h3>
-              <p class="text-muted small mb-0">Enter your KEC credentials to access Home</p>
-            </div>
-            <img src="kec.png" alt="KEC Logo" class="shadow-sm border" style="height: 48px; width: 48px; object-fit: cover; border-radius: 12px;">
+      <!-- Right Column: Separate Role Login Card -->
+      <div class="col-lg-7 kec-animate">
+        <div class="bg-white rounded-4 shadow-lg p-4 p-md-5 border">
+          <div class="mb-3">
+            <span class="badge bg-primary bg-opacity-10 text-primary fw-bold text-uppercase px-3 py-2 rounded-pill mb-2" id="login-role-badge">
+              <i class="fa-solid fa-user-graduate me-1"></i> STUDENT SIGN IN
+            </span>
+            <h3 class="fw-bold text-dark mb-1" id="login-card-heading">Sign In as Student</h3>
+            <p class="text-muted small mb-0">Select your campus role tab below and enter your registered credentials.</p>
           </div>
 
-          <form id="login-form">
+          <!-- 3 Separate Login Role Tabs -->
+          <div class="btn-group w-100 mb-4" role="group" aria-label="Select Login Portal">
+            <button type="button" class="btn btn-primary btn-sm fw-semibold login-tab-btn" data-role="student" onclick="switchLoginRole('student', this)">
+              <i class="fa-solid fa-user-graduate me-1"></i> Student
+            </button>
+            <button type="button" class="btn btn-outline-primary btn-sm fw-semibold login-tab-btn" data-role="senior" onclick="switchLoginRole('senior', this)">
+              <i class="fa-solid fa-handshake-angle me-1"></i> Senior Mentor
+            </button>
+            <button type="button" class="btn btn-outline-primary btn-sm fw-semibold login-tab-btn" data-role="faculty" onclick="switchLoginRole('faculty', this)">
+              <i class="fa-solid fa-chalkboard-user me-1"></i> Faculty
+            </button>
+          </div>
+
+          <div id="login-alert" class="alert alert-danger py-2 px-3 small rounded-3 d-none" role="alert"></div>
+
+          <form id="login-form" novalidate>
+            <input type="hidden" id="selected-login-role" value="student">
+
             <div class="mb-3">
-              <label for="email" class="form-label small fw-semibold text-dark">KEC Email Address</label>
+              <label for="login-email" class="form-label small fw-semibold text-dark">Official Email Address</label>
               <div class="input-group">
-                <span class="input-group-text bg-light border-end-0 text-muted"><i class="fa-regular fa-envelope"></i></span>
-                <input type="email" id="email" class="form-control border-start-0 ps-1" placeholder="name@kongu.edu" required>
+                <span class="input-group-text bg-light text-muted"><i class="fa-regular fa-envelope"></i></span>
+                <input type="email" id="login-email" class="form-control" placeholder="name.26eie@kongu.edu" autocomplete="email" required>
               </div>
             </div>
+
             <div class="mb-4">
-              <label for="password" class="form-label small fw-semibold text-dark">Password</label>
+              <label for="login-password" class="form-label small fw-semibold text-dark">Password</label>
               <div class="input-group">
-                <span class="input-group-text bg-light border-end-0 text-muted"><i class="fa-solid fa-lock"></i></span>
-                <input type="password" id="password" class="form-control border-start-0 ps-1" placeholder="••••••••" required>
+                <span class="input-group-text bg-light text-muted"><i class="fa-solid fa-key"></i></span>
+                <input type="password" id="login-password" class="form-control" placeholder="Enter your password" autocomplete="current-password" required>
+                <button class="btn btn-outline-secondary" type="button" onclick="toggleLoginPassword()" aria-label="Show or hide password" title="Show / Hide Password">
+                  <i class="fa-solid fa-eye" id="login-pwd-icon"></i>
+                </button>
               </div>
             </div>
-            <button type="submit" class="btn btn-primary w-100 py-2.5 fw-semibold shadow-sm">
-              Sign In to Home Portal <i class="fa-solid fa-arrow-right ms-1"></i>
+
+            <button type="submit" id="login-btn" class="btn btn-primary w-100 py-2 fw-semibold shadow-sm">
+              <i class="fa-solid fa-lock-open me-2"></i> Enter Student Portal
             </button>
           </form>
 
-          <div class="text-center mt-4 pt-3 border-top small text-muted">
-            New to KEC CONNECT? <a href="signup.html" class="text-primary fw-semibold text-decoration-none">Create Account</a>
-            <div class="mt-2"><a href="index.html" class="text-secondary text-decoration-none"><i class="fa-solid fa-house me-1"></i> Back to Gateway</a></div>
+          <div class="text-center pt-3 mt-4 border-top">
+            <span class="small text-muted">Don't have an account for this role yet?</span>
+            <a href="signup.html" id="register-role-link" class="small fw-bold text-primary text-decoration-none ms-1">
+              Register Now <i class="fa-solid fa-arrow-right ms-1"></i>
+            </a>
           </div>
         </div>
       </div>
+
     </div>
   </div>
-</div>
+</section>
+
+<footer class="kec-footer mt-auto">
+  <div class="container d-flex flex-column flex-sm-row justify-content-between align-items-center gap-2">
+    <div>&copy; 2026 <strong class="text-white">KEC CONNECT</strong> • Kongu Engineering College, Perundurai, Erode.</div>
+    <div>Official Institutional Access Only (<span class="text-info fw-semibold">@kongu.edu</span>)</div>
+  </div>
+</footer>
 
 <script src="supabase-config.js"></script>
-<script src="login.js"></script>
+<script>
+  const ROLE_CONFIG = {
+    student: {
+      badge: '<i class="fa-solid fa-user-graduate me-1"></i> STUDENT SIGN IN',
+      heading: "Sign In as Student",
+      heroTitle: "Student Portal Sign In",
+      heroDesc: "Sign in to access your Student Workspace, connect with EIE-A Senior Mentors & 113 KEC Faculty, and watch recorded lectures.",
+      btnText: '<i class="fa-solid fa-lock-open me-2"></i> Enter Student Portal',
+      targetPage: "student-home.html"
+    },
+    senior: {
+      badge: '<i class="fa-solid fa-handshake-angle me-1"></i> SENIOR MENTOR SIGN IN',
+      heading: "Sign In as Senior Mentor",
+      heroTitle: "Senior Mentor Lounge Sign In",
+      heroDesc: "Sign in to answer junior doubts, host Central Library study pods, and upload recorded academic walkthroughs.",
+      btnText: '<i class="fa-solid fa-lock-open me-2"></i> Enter Senior Mentor Lounge',
+      targetPage: "senior-home.html"
+    },
+    faculty: {
+      badge: '<i class="fa-solid fa-chalkboard-user me-1"></i> FACULTY SIGN IN',
+      heading: "Sign In as Faculty",
+      heroTitle: "Faculty Advisory Hub Sign In",
+      heroDesc: "Sign in to publish official CAT circulars, upload recorded lectures, and mentor department students.",
+      btnText: '<i class="fa-solid fa-lock-open me-2"></i> Enter Faculty Advisory Hub',
+      targetPage: "faculty-home.html"
+    }
+  };
+
+  function getClient() {
+    if (typeof supabaseClient !== "undefined" && supabaseClient) return supabaseClient;
+    if (window.supabaseClient) return window.supabaseClient;
+    return null;
+  }
+
+  function showLoginAlert(message, type = "danger") {
+    const box = document.getElementById("login-alert");
+    box.className = `alert alert-${type} py-2 px-3 small rounded-3`;
+    box.innerText = message;
+    box.classList.remove("d-none");
+  }
+
+  function toggleLoginPassword() {
+    const input = document.getElementById("login-password");
+    const icon = document.getElementById("login-pwd-icon");
+    if (input.type === "password") {
+      input.type = "text";
+      icon.classList.remove("fa-eye");
+      icon.classList.add("fa-eye-slash");
+    } else {
+      input.type = "password";
+      icon.classList.remove("fa-eye-slash");
+      icon.classList.add("fa-eye");
+    }
+  }
+
+  function switchLoginRole(role, btnEl) {
+    const cfg = ROLE_CONFIG[role] || ROLE_CONFIG.student;
+    document.getElementById("selected-login-role").value = role;
+
+    document.querySelectorAll(".login-tab-btn").forEach(b => {
+      b.classList.remove("btn-primary");
+      b.classList.add("btn-outline-primary");
+    });
+    if (btnEl) {
+      btnEl.classList.remove("btn-outline-primary");
+      btnEl.classList.add("btn-primary");
+    }
+
+    document.getElementById("login-role-badge").innerHTML = cfg.badge;
+    document.getElementById("login-card-heading").innerText = cfg.heading;
+    document.getElementById("left-hero-title").innerText = cfg.heroTitle;
+    document.getElementById("left-hero-desc").innerText = cfg.heroDesc;
+    document.getElementById("login-btn").innerHTML = cfg.btnText;
+    document.getElementById("register-role-link").href = `signup.html?role=${role}`;
+    document.getElementById("login-alert").classList.add("d-none");
+  }
+
+  function redirectToRoleHome(role) {
+    if (role === "faculty") window.location.replace("faculty-home.html");
+    else if (role === "senior") window.location.replace("senior-home.html");
+    else window.location.replace("student-home.html");
+  }
+
+  window.addEventListener("DOMContentLoaded", async () => {
+    const params = new URLSearchParams(window.location.search);
+    const requestedRole = params.get("role");
+    if (requestedRole && ROLE_CONFIG[requestedRole]) {
+      const tabBtn = document.querySelector(`.login-tab-btn[data-role="${requestedRole}"]`);
+      switchLoginRole(requestedRole, tabBtn);
+    }
+
+    const sb = getClient();
+    if (!sb) {
+      showLoginAlert("Configuration error: supabase-config.js not loaded.");
+      return;
+    }
+    try {
+      const { data: { session } } = await sb.auth.getSession();
+      if (session) {
+        const { data: profile } = await sb.from("profiles").select("role").eq("id", session.user.id).single();
+        const actualRole = (profile && profile.role) || (session.user.user_metadata && session.user.user_metadata.role) || "student";
+        redirectToRoleHome(actualRole);
+      }
+    } catch (_) {}
+  });
+
+  document.getElementById("login-form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    const alertBox = document.getElementById("login-alert");
+    alertBox.classList.add("d-none");
+
+    const selectedRole = document.getElementById("selected-login-role").value;
+    const email = document.getElementById("login-email").value.trim();
+    const password = document.getElementById("login-password").value;
+    const btn = document.getElementById("login-btn");
+
+    if (!email || !password) {
+      showLoginAlert("Please enter both your email address and password.");
+      return;
+    }
+
+    const sb = getClient();
+    if (!sb) {
+      showLoginAlert("Supabase connection missing. Please check supabase-config.js.");
+      return;
+    }
+
+    btn.disabled = true;
+    btn.innerHTML = `<span class="spinner-border spinner-border-sm me-2" role="status"></span> Verifying ${selectedRole.toUpperCase()} Access...`;
+
+    try {
+      const timeoutGuard = new Promise((_, reject) =>
+        setTimeout(() => reject(new Error("Sign-in timed out. Check your internet connection or verify your Supabase project is active.")), 15000)
+      );
+
+      const { data, error } = await Promise.race([
+        sb.auth.signInWithPassword({ email, password }),
+        timeoutGuard
+      ]);
+
+      if (error) throw error;
+      if (!data || !data.session) throw new Error("Credentials verified, but no session was created.");
+
+      // Fetch user's verified role from profiles table (or auth metadata fallback)
+      const { data: profile } = await sb
+        .from("profiles")
+        .select("role")
+        .eq("id", data.user.id)
+        .single();
+
+      const actualRole = (profile && profile.role) || (data.user.user_metadata && data.user.user_metadata.role) || "student";
+
+      if (actualRole !== selectedRole) {
+        await sb.auth.signOut();
+        const roleLabel = actualRole === "faculty" ? "Faculty" : actualRole === "senior" ? "Senior Mentor" : "Student";
+        throw new Error(`This account is registered as "${roleLabel}". Please switch to the ${roleLabel} tab above to sign in.`);
+      }
+
+      redirectToRoleHome(actualRole);
+    } catch (err) {
+      let msg = err && err.message ? err.message : "Sign-in failed. Check your credentials.";
+      if (msg.toLowerCase().includes("email not confirmed")) {
+        msg = "Email not confirmed yet. Check your inbox or disable 'Confirm email' in Supabase Authentication settings.";
+      } else if (msg.toLowerCase().includes("invalid login credentials")) {
+        msg = "Invalid email or password. Use the eye icon to check your password and try again.";
+      }
+      showLoginAlert(msg, "danger");
+      btn.disabled = false;
+      btn.innerHTML = ROLE_CONFIG[selectedRole].btnText;
+    }
+  });
+</script>
 </body>
 </html>

@@ -3,183 +3,393 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Role Registration | KEC CONNECT</title>
+  <title>Create Account | KEC CONNECT Portal</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <link rel="stylesheet" href="kec-style.css">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
-<body class="py-4">
+<body class="d-flex flex-column min-vh-100">
 
-<div class="container py-2">
-  <div class="row justify-content-center">
-    <div class="col-lg-8 col-xl-7 kec-animate">
-      <div class="reg-card">
-        <div class="d-flex justify-content-between align-items-center border-bottom pb-3 mb-4">
-          <div>
-            <span class="badge bg-primary bg-opacity-10 text-primary fw-bold mb-1">
-              <i class="fa-solid fa-shield-halved me-1"></i>Kongu Engineering College • Verified Onboarding
+<nav class="navbar navbar-expand-lg kec-navbar sticky-top py-3">
+  <div class="container">
+    <a class="navbar-brand fw-bold d-flex align-items-center gap-2 text-decoration-none" href="index.html">
+      <span class="brand-icon"><i class="fa-solid fa-graduation-cap"></i></span>
+      <span>
+        <span class="d-block lh-1">KEC CONNECT</span>
+        <span class="brand-subtitle">Kongu Engineering College</span>
+      </span>
+    </a>
+    <div class="d-flex align-items-center gap-2">
+      <a href="index.html" class="btn btn-outline-secondary btn-sm px-3 py-2 fw-semibold">Home</a>
+      <a href="login.html" class="btn btn-outline-primary btn-sm px-3 py-2 fw-semibold">Sign In</a>
+    </div>
+  </div>
+</nav>
+
+<section class="hero-gateway py-5 flex-grow-1 d-flex align-items-center">
+  <div class="container">
+    <div class="row align-items-center g-5">
+
+      <!-- Left Column -->
+      <div class="col-lg-5 kec-animate">
+        <span class="gateway-pill mb-3">
+          <i class="fa-solid fa-fingerprint text-warning"></i>
+          3-Tier Cryptographic Identity
+        </span>
+        <h1 class="text-white fw-bold display-6 mb-3" style="line-height: 1.18;">
+          Create Account &amp; Generate Secure ID
+        </h1>
+        <p class="mb-4 fs-6" style="color: #cbd5e1; line-height: 1.75;">
+          Register with your official <code class="text-info bg-white bg-opacity-10 px-2 py-1 rounded">@kongu.edu</code> email to generate your tamper-proof SHA-256 KEC CONNECT ID and enter your role-specific workspace.
+        </p>
+
+        <div class="d-flex flex-column gap-2 pt-3 border-top border-white border-opacity-10 small" style="color: #94a3b8;">
+          <div><i class="fa-solid fa-user-graduate text-info me-2"></i><strong>Students:</strong> Opens Student Workspace</div>
+          <div><i class="fa-solid fa-handshake-angle text-warning me-2"></i><strong>Senior Mentors:</strong> Opens Senior Mentor Lounge</div>
+          <div><i class="fa-solid fa-chalkboard-user text-success me-2"></i><strong>Faculty:</strong> Opens Faculty Advisory Hub</div>
+        </div>
+      </div>
+
+      <!-- Right Column: Registration Form Card -->
+      <div class="col-lg-7 kec-animate">
+        <div class="bg-white rounded-4 shadow-lg p-4 p-md-5 border">
+          <div class="mb-3">
+            <span class="badge bg-primary bg-opacity-10 text-primary fw-bold text-uppercase px-3 py-2 rounded-pill mb-2">
+              <i class="fa-solid fa-id-card-clip me-1"></i> Portal Onboarding
             </span>
-            <h3 class="fw-bold text-dark mb-0">KEC CONNECT Registration</h3>
+            <h3 class="fw-bold text-dark mb-1">Register New Member</h3>
+            <p class="text-muted small mb-0">Choose your campus role and fill in your institutional details.</p>
           </div>
-          <img src="kec.png" alt="KEC Logo" class="shadow-sm border" style="height: 50px; width: 50px; object-fit: cover; border-radius: 12px;">
-        </div>
 
-        <label class="form-label small fw-bold text-uppercase text-muted mb-2">Select Your Portal Role</label>
-        <div class="row g-2 mb-4">
-          <div class="col-4">
-            <div class="role-btn active" id="tab-student" onclick="selectRole('student')">
-              <i class="fa-solid fa-user-graduate d-block fs-5 mb-1"></i> Student
-            </div>
+          <!-- 3-Tier Role Pills -->
+          <div class="btn-group w-100 mb-3" role="group" aria-label="Select Role">
+            <button type="button" class="btn btn-primary btn-sm fw-semibold role-selector-btn" data-role="student" onclick="setRole('student', this)">
+              <i class="fa-solid fa-user-graduate me-1"></i> Student
+            </button>
+            <button type="button" class="btn btn-outline-primary btn-sm fw-semibold role-selector-btn" data-role="senior" onclick="setRole('senior', this)">
+              <i class="fa-solid fa-handshake-angle me-1"></i> Senior Mentor
+            </button>
+            <button type="button" class="btn btn-outline-primary btn-sm fw-semibold role-selector-btn" data-role="faculty" onclick="setRole('faculty', this)">
+              <i class="fa-solid fa-chalkboard-user me-1"></i> Faculty
+            </button>
           </div>
-          <div class="col-4">
-            <div class="role-btn" id="tab-senior" onclick="selectRole('senior')">
-              <i class="fa-solid fa-chalkboard-user d-block fs-5 mb-1"></i> Senior Mentor
-            </div>
-          </div>
-          <div class="col-4">
-            <div class="role-btn" id="tab-faculty" onclick="selectRole('faculty')">
-              <i class="fa-solid fa-user-tie d-block fs-5 mb-1"></i> Faculty
-            </div>
-          </div>
-        </div>
 
-        <form id="signup-form">
-          <input type="hidden" id="role" value="student">
+          <div id="signup-alert" class="alert alert-danger py-2 px-3 small rounded-3 d-none" role="alert"></div>
 
-          <div class="row g-3">
-            <div class="col-md-6">
-              <label for="full_name" class="form-label small fw-semibold">Full Name</label>
-              <input type="text" id="full_name" class="form-control" placeholder="Enter full name" required>
-            </div>
-            <div class="col-md-6">
-              <label for="roll_or_emp_id" id="id-label" class="form-label small fw-semibold">Student Roll Number</label>
-              <input type="text" id="roll_or_emp_id" class="form-control" placeholder="e.g., 26EIR001" required>
-            </div>
+          <form id="signup-form" novalidate>
+            <input type="hidden" id="reg-role" value="student">
 
-            <div class="col-md-6">
-              <label for="department" class="form-label small fw-semibold">KEC Department</label>
-              <select id="department" class="form-select" required>
-                <option value="">Select KEC Department</option>
-                <optgroup label="B.E. / B.Tech / B.Arch (Engineering &amp; Tech)">
-                  <option value="EIE">B.E. Electronics and Instrumentation Engineering (EIE)</option>
-                  <option value="ECE">B.E. Electronics and Communication Engineering (ECE)</option>
-                  <option value="EEE">B.E. Electrical and Electronics Engineering (EEE)</option>
-                  <option value="VLSI">B.E. Electronics Engineering (VLSI Design &amp; Tech)</option>
-                  <option value="CSE">B.E. Computer Science and Engineering (CSE)</option>
-                  <option value="CSD">B.E. Computer Science and Design (CSD)</option>
-                  <option value="IT">B.Tech Information Technology (IT)</option>
-                  <option value="AI&amp;DS">B.Tech Artificial Intelligence and Data Science (AI &amp; DS)</option>
-                  <option value="AI&amp;ML">B.Tech Artificial Intelligence and Machine Learning (AI &amp; ML)</option>
-                  <option value="MECH">B.E. Mechanical Engineering (MECH)</option>
-                  <option value="MTS">B.E. Mechatronics Engineering (MTS)</option>
-                  <option value="AUTO">B.E. Automobile Engineering (AUTO)</option>
-                  <option value="CIVIL">B.E. Civil Engineering (CIVIL)</option>
-                  <option value="CHEM">B.Tech Chemical Engineering (CHEM)</option>
-                  <option value="FT">B.Tech Food Technology (FT)</option>
-                  <option value="ARCH">B.Arch Architecture</option>
-                </optgroup>
-                <optgroup label="PG &amp; Computer Technology">
-                  <option value="CT-UG">B.Sc Computer Technology (CSD / IS / SS)</option>
-                  <option value="CT-PG">M.Sc Software Systems (5 Years Integrated)</option>
-                  <option value="MBA">MBA - Master of Business Administration</option>
-                  <option value="MCA">MCA - Master of Computer Applications</option>
-                </optgroup>
-                <optgroup label="Science &amp; Humanities">
-                  <option value="S&amp;H">Science &amp; Humanities (Physics / Chemistry / Maths / English)</option>
-                </optgroup>
-              </select>
-            </div>
-
-            <div class="col-md-6">
-              <label for="year_or_designation" id="year-label" class="form-label small fw-semibold">Current Year of Study</label>
-              <input type="text" id="year_or_designation" class="form-control" placeholder="e.g., 1st Year / 2nd Year" required>
-            </div>
-
-            <div class="col-md-6">
-              <label for="target_exam" id="exam-label" class="form-label small fw-semibold">Target PG Exam / Study Focus</label>
-              <input type="text" id="target_exam" class="form-control" placeholder="e.g., GATE, GMAT, CAT, Core" required>
-            </div>
-
-            <div class="col-md-6">
-              <label for="email" class="form-label small fw-semibold">Official KEC Email</label>
-              <input type="email" id="email" class="form-control" placeholder="name@kongu.edu" required>
-            </div>
-
-            <div class="col-12 d-none" id="access-code-box">
-              <div class="p-3 bg-warning bg-opacity-10 border border-warning rounded-3">
-                <label for="access_code" class="form-label small fw-bold text-dark mb-1">
-                  <i class="fa-solid fa-key me-1"></i> <span id="code-label">Faculty Security Verification Code</span>
-                </label>
-                <input type="password" id="access_code" class="form-control" placeholder="Enter institutional verification code">
+            <div class="row g-2 mb-2">
+              <div class="col-md-6">
+                <label for="reg-name" class="form-label small fw-semibold text-dark mb-1">Full Name</label>
+                <input type="text" id="reg-name" class="form-control form-control-sm" placeholder="e.g., Mohamed Ismail J" required>
+              </div>
+              <div class="col-md-6">
+                <label for="reg-dept" class="form-label small fw-semibold text-dark mb-1">Department</label>
+                <select id="reg-dept" class="form-select form-select-sm" required>
+                  <option value="EIE">EIE (Electronics &amp; Instrumentation)</option>
+                  <option value="CSE">CSE (Computer Science &amp; Engg)</option>
+                  <option value="IT">IT (Information Technology)</option>
+                  <option value="ECE">ECE (Electronics &amp; Communication)</option>
+                  <option value="EEE">EEE (Electrical &amp; Electronics)</option>
+                  <option value="MECH">Mechanical Engineering</option>
+                  <option value="CIVIL">Civil Engineering</option>
+                  <option value="CHEM">Chemical Engineering</option>
+                  <option value="FT">Food Technology</option>
+                  <option value="MCA">MCA</option>
+                  <option value="MBA">MBA</option>
+                </select>
               </div>
             </div>
 
-            <div class="col-md-6">
-              <label for="password" class="form-label small fw-semibold">Strong Password</label>
-              <input type="password" id="password" class="form-control" placeholder="Aa@12345" required>
-              <div class="form-text" style="font-size: 11px;">Min 8 chars: 1 Upper, 1 Lower, 1 Number, 1 Special (@$!%*?&amp;#)</div>
+            <div class="row g-2 mb-2">
+              <div class="col-md-6">
+                <label id="roll-label" for="reg-roll" class="form-label small fw-semibold text-dark mb-1">Admission / Roll Number</label>
+                <input type="text" id="reg-roll" class="form-control form-control-sm" placeholder="e.g., 26GEIR86" required>
+              </div>
+              <div class="col-md-6">
+                <label id="year-label" for="reg-year" class="form-label small fw-semibold text-dark mb-1">Year &amp; Section</label>
+                <input type="text" id="reg-year" class="form-control form-control-sm" placeholder="e.g., I Year - EIE A" required>
+              </div>
             </div>
-            <div class="col-md-6">
-              <label for="confirmPassword" class="form-label small fw-semibold">Confirm Password</label>
-              <input type="password" id="confirmPassword" class="form-control" placeholder="Re-enter password" required>
+
+            <div class="row g-2 mb-2">
+              <div class="col-md-6">
+                <label for="reg-phone" class="form-label small fw-semibold text-dark mb-1">Mobile Number</label>
+                <input type="tel" id="reg-phone" class="form-control form-control-sm" placeholder="e.g., +91 98765 43210">
+              </div>
+              <div class="col-md-6">
+                <label for="reg-expertise" class="form-label small fw-semibold text-dark mb-1">Focus Area / Expertise</label>
+                <input type="text" id="reg-expertise" class="form-control form-control-sm" placeholder="e.g., C Programming, GATE, CAT">
+              </div>
             </div>
+
+            <!-- Role Verification Code (Hidden for Student) -->
+            <div class="mb-2 d-none" id="code-group">
+              <label id="code-label" for="reg-code" class="form-label small fw-semibold text-danger mb-1">
+                Senior Mentor Verification Code
+              </label>
+              <input type="password" id="reg-code" class="form-control form-control-sm" placeholder="Enter authorized verification code" autocomplete="off">
+            </div>
+
+            <div class="row g-2 mb-3">
+              <div class="col-md-6">
+                <label for="reg-email" class="form-label small fw-semibold text-dark mb-1">Official Email (@kongu.edu)</label>
+                <input type="email" id="reg-email" class="form-control form-control-sm" placeholder="name.26eie@kongu.edu" autocomplete="email" required>
+              </div>
+              <div class="col-md-6">
+                <label for="reg-password" class="form-label small fw-semibold text-dark mb-1">Password (Min 6 chars)</label>
+                <div class="input-group input-group-sm">
+                  <input type="password" id="reg-password" class="form-control" placeholder="Create password" minlength="6" autocomplete="new-password" required>
+                  <button class="btn btn-outline-secondary" type="button" onclick="toggleSignupPassword()" aria-label="Show or hide password" title="Show / Hide Password">
+                    <i class="fa-solid fa-eye" id="signup-pwd-icon"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <button type="submit" id="signup-btn" class="btn btn-primary w-100 py-2 fw-semibold shadow-sm">
+              Create Account &amp; Get Secure ID <i class="fa-solid fa-arrow-right ms-2"></i>
+            </button>
+          </form>
+
+          <div class="text-center pt-3 mt-3 border-top">
+            <span class="small text-muted">Already have a Secure ID?</span>
+            <a href="login.html" class="small fw-bold text-primary text-decoration-none ms-1">
+              Member Sign In <i class="fa-solid fa-arrow-right ms-1"></i>
+            </a>
           </div>
-
-          <button type="submit" id="submit-btn" class="btn btn-primary w-100 py-2.5 fw-semibold mt-4 shadow-sm">
-            Register &amp; Generate Secure ID <i class="fa-solid fa-shield-halved ms-1"></i>
-          </button>
-        </form>
-
-        <div class="text-center mt-4 pt-3 border-top small text-muted">
-          Already have a KEC CONNECT ID? <a href="login.html" class="text-primary fw-semibold text-decoration-none">Sign In</a> | <a href="index.html" class="text-secondary text-decoration-none">Gateway</a>
         </div>
       </div>
+
     </div>
   </div>
-</div>
+</section>
 
-<!-- Instant Cryptographic Secure ID Modal -->
-<div class="modal fade" id="secureIdModal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1">
-  <div class="modal-dialog modal-dialog-centered">
-    <div class="modal-content rounded-4 border-0 shadow-lg">
-      <div class="modal-body p-4 text-center">
-        <div class="mb-2 text-success fs-1"><i class="fa-solid fa-circle-check"></i></div>
-        <h4 class="fw-bold text-dark mb-1">Registration Verified!</h4>
-        <p class="small text-muted mb-3">Your tamper-proof cryptographic KEC CONNECT ID has been generated.</p>
-
-        <div class="secure-id-card text-start mb-3">
-          <div class="d-flex justify-content-between align-items-center mb-2">
-            <span class="badge bg-info text-dark fw-bold" id="modal-role">STUDENT</span>
-            <span class="small text-white-50"><i class="fa-solid fa-lock me-1"></i>SHA-256 Verified</span>
-          </div>
-          <h5 class="text-white fw-bold mb-0" id="modal-name">Member Name</h5>
-          <div class="small text-white-50 mb-3" id="modal-dept">DEPT • ROLL</div>
-
-          <div class="bg-white bg-opacity-10 p-3 rounded-3 border border-white border-opacity-25 mb-2">
-            <div class="text-white-50 text-uppercase" style="font-size: 10px;">Your Individual Secure ID</div>
-            <div class="fs-5 fw-bold text-info font-monospace" id="modal-secure-id">KEC-STU-2026-00000000-00</div>
-          </div>
-          <div class="text-white-50 font-monospace" style="font-size: 10px;">
-            Digital Signature: <span id="modal-sig" class="text-white">---</span>
-          </div>
-        </div>
-
-        <div class="d-flex gap-2">
-          <button type="button" class="btn btn-outline-primary w-50 fw-semibold" onclick="copySecureID()">
-            <i class="fa-regular fa-copy me-1"></i> Copy ID
-          </button>
-          <a href="home.html" class="btn btn-primary w-50 fw-semibold">
-            Enter Home Portal <i class="fa-solid fa-arrow-right ms-1"></i>
-          </a>
-        </div>
-      </div>
-    </div>
+<footer class="kec-footer mt-auto">
+  <div class="container d-flex flex-column flex-sm-row justify-content-between align-items-center gap-2">
+    <div>&copy; 2026 <strong class="text-white">KEC CONNECT</strong> • Kongu Engineering College, Perundurai, Erode.</div>
+    <div>Official Institutional Access Only (<span class="text-info fw-semibold">@kongu.edu</span>)</div>
   </div>
-</div>
+</footer>
 
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <script src="supabase-config.js"></script>
-<script src="signup.js"></script>
+<script>
+  const ROLE_KEYS = {
+    senior: "KEC-SEN-2026",
+    faculty: "KEC-FAC-2026"
+  };
+
+  function getClient() {
+    if (typeof supabaseClient !== "undefined" && supabaseClient) return supabaseClient;
+    if (window.supabaseClient) return window.supabaseClient;
+    return null;
+  }
+
+  function showSignupAlert(message, type = "danger") {
+    const box = document.getElementById("signup-alert");
+    box.className = `alert alert-${type} py-2 px-3 small rounded-3`;
+    box.innerText = message;
+    box.classList.remove("d-none");
+  }
+
+  function toggleSignupPassword() {
+    const input = document.getElementById("reg-password");
+    const icon = document.getElementById("signup-pwd-icon");
+    if (input.type === "password") {
+      input.type = "text";
+      icon.classList.remove("fa-eye");
+      icon.classList.add("fa-eye-slash");
+    } else {
+      input.type = "password";
+      icon.classList.remove("fa-eye-slash");
+      icon.classList.add("fa-eye");
+    }
+  }
+
+  function setRole(role, btnEl) {
+    document.getElementById("reg-role").value = role;
+    document.querySelectorAll(".role-selector-btn").forEach(b => {
+      b.classList.remove("btn-primary");
+      b.classList.add("btn-outline-primary");
+    });
+    if (btnEl) {
+      btnEl.classList.remove("btn-outline-primary");
+      btnEl.classList.add("btn-primary");
+    }
+
+    const rollLabel = document.getElementById("roll-label");
+    const rollInput = document.getElementById("reg-roll");
+    const yearLabel = document.getElementById("year-label");
+    const yearInput = document.getElementById("reg-year");
+    const codeGroup = document.getElementById("code-group");
+    const codeLabel = document.getElementById("code-label");
+    const codeInput = document.getElementById("reg-code");
+
+    codeInput.value = "";
+
+    if (role === "student") {
+      rollLabel.innerText = "Admission / Roll Number";
+      rollInput.placeholder = "e.g., 26GEIR86";
+      yearLabel.innerText = "Year & Section";
+      yearInput.placeholder = "e.g., I Year - EIE A";
+      codeGroup.classList.add("d-none");
+    } else if (role === "senior") {
+      rollLabel.innerText = "Senior Roll Number";
+      rollInput.placeholder = "e.g., 26MEIR22";
+      yearLabel.innerText = "Year / Batch";
+      yearInput.placeholder = "e.g., Final Year / Senior Mentor";
+      codeLabel.innerText = "Senior Mentor Verification Code";
+      codeGroup.classList.remove("d-none");
+    } else if (role === "faculty") {
+      rollLabel.innerText = "Faculty Employee ID";
+      rollInput.placeholder = "e.g., KEC-CSE-104";
+      yearLabel.innerText = "Academic Designation";
+      yearInput.placeholder = "e.g., Assistant Professor";
+      codeLabel.innerText = "Faculty Verification Code";
+      codeGroup.classList.remove("d-none");
+    }
+  }
+
+  window.addEventListener("DOMContentLoaded", () => {
+    const requestedRole = new URLSearchParams(window.location.search).get("role");
+    if (requestedRole && ["student", "senior", "faculty"].includes(requestedRole)) {
+      const btn = document.querySelector(`.role-selector-btn[data-role="${requestedRole}"]`);
+      setRole(requestedRole, btn);
+    }
+  });
+
+  async function generateSha256SecureId(role, rollOrEmpId, email) {
+    const prefix = role === "faculty" ? "FAC" : role === "senior" ? "SEN" : "STU";
+    const seed = `${role}|${rollOrEmpId}|${email}|${Date.now()}`;
+    if (window.crypto && window.crypto.subtle) {
+      const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(seed));
+      const hex = Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("").toUpperCase();
+      return `KEC-${prefix}-2026-${hex.substring(0, 8)}-${hex.substring(8, 10)}`;
+    }
+    const rand8 = Math.floor(10000000 + Math.random() * 90000000);
+    const rand2 = Math.floor(10 + Math.random() * 90);
+    return `KEC-${prefix}-2026-${rand8}-${rand2}`;
+  }
+
+  function redirectToRoleHome(role) {
+    if (role === "faculty") window.location.replace("faculty-home.html");
+    else if (role === "senior") window.location.replace("senior-home.html");
+    else window.location.replace("student-home.html");
+  }
+
+  document.getElementById("signup-form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    const alertBox = document.getElementById("signup-alert");
+    alertBox.classList.add("d-none");
+
+    const role = document.getElementById("reg-role").value;
+    const fullName = document.getElementById("reg-name").value.trim();
+    const department = document.getElementById("reg-dept").value;
+    const rollOrEmpId = document.getElementById("reg-roll").value.trim().toUpperCase();
+    const yearOrDesignation = document.getElementById("reg-year").value.trim();
+    const phone = document.getElementById("reg-phone").value.trim();
+    const expertise = document.getElementById("reg-expertise").value.trim();
+    const email = document.getElementById("reg-email").value.trim().toLowerCase();
+    const password = document.getElementById("reg-password").value;
+    const enteredCode = document.getElementById("reg-code").value.trim();
+    const btn = document.getElementById("signup-btn");
+
+    if (!fullName || !rollOrEmpId || !yearOrDesignation || !email || !password) {
+      showSignupAlert("Please fill in all required fields.");
+      return;
+    }
+
+    if (!email.endsWith("@kongu.edu") && !email.endsWith("@kongu.ac.in")) {
+      showSignupAlert("Please register using your official @kongu.edu institutional email address.");
+      return;
+    }
+
+    if (password.length < 6) {
+      showSignupAlert("Password must be at least 6 characters long.");
+      return;
+    }
+
+    if (role === "senior" && enteredCode !== ROLE_KEYS.senior) {
+      showSignupAlert("Invalid Senior Mentor verification code.");
+      return;
+    }
+
+    if (role === "faculty" && enteredCode !== ROLE_KEYS.faculty) {
+      showSignupAlert("Invalid Faculty verification code.");
+      return;
+    }
+
+    const sb = getClient();
+    if (!sb) {
+      showSignupAlert("Configuration error: supabase-config.js not loaded.");
+      return;
+    }
+
+    btn.disabled = true;
+    btn.innerHTML = `<span class="spinner-border spinner-border-sm me-2" role="status"></span> Generating SHA-256 ID...`;
+
+    try {
+      const kecConnectId = await generateSha256SecureId(role, rollOrEmpId, email);
+
+      const timeoutGuard = new Promise((_, reject) =>
+        setTimeout(() => reject(new Error("Registration timed out. Check your internet connection or Supabase project status.")), 15000)
+      );
+
+      const { data, error } = await Promise.race([
+        sb.auth.signUp({
+          email,
+          password,
+          options: {
+            data: {
+              full_name: fullName,
+              role,
+              department,
+              roll_or_emp_id: rollOrEmpId,
+              year_or_designation: yearOrDesignation,
+              kec_connect_id: kecConnectId
+            }
+          }
+        }),
+        timeoutGuard
+      ]);
+
+      if (error) throw error;
+
+      if (data && data.user) {
+        const { error: profileErr } = await sb.from("profiles").upsert([{
+          id: data.user.id,
+          full_name: fullName,
+          role,
+          department,
+          roll_or_emp_id: rollOrEmpId,
+          year_or_designation: yearOrDesignation,
+          kec_connect_id: kecConnectId,
+          phone: phone || null,
+          target_exam_or_expertise: expertise || null
+        }]);
+        if (profileErr) console.warn("Profile sync notice:", profileErr.message);
+      }
+
+      if (data && data.session) {
+        redirectToRoleHome(role);
+      } else {
+        showSignupAlert(`Secure ID (${kecConnectId}) generated! Check your @kongu.edu inbox to confirm your email, then sign in.`, "success");
+        btn.disabled = false;
+        btn.innerHTML = `Create Account &amp; Get Secure ID <i class="fa-solid fa-arrow-right ms-2"></i>`;
+      }
+    } catch (err) {
+      let msg = err && err.message ? err.message : "Registration failed. Please try again.";
+      if (msg.toLowerCase().includes("already registered")) {
+        msg = "This @kongu.edu email is already registered. Click 'Member Sign In' below.";
+      }
+      showSignupAlert(msg, "danger");
+      btn.disabled = false;
+      btn.innerHTML = `Create Account &amp; Get Secure ID <i class="fa-solid fa-arrow-right ms-2"></i>`;
+    }
+  });
+</script>
 </body>
 </html>

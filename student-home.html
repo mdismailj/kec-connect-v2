@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Workspace | KEC CONNECT</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="kec-style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    .slider-wrapper { background: #fff; border: 1px solid #e2e8f0; border-radius: 20px; padding: 1.75rem; box-shadow: 0 8px 24px rgba(15,23,42,0.04); }
+    .mentor-slide-card { background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #dbeafe; border-radius: 18px; padding: 1.75rem; }
+    .faculty-slide-card { background: linear-gradient(135deg, #f8fafc 0%, #ecfdf5 100%); border: 1px solid #a7f3d0; border-radius: 18px; padding: 1.75rem; }
+    .avatar-box { width: 64px; height: 64px; border-radius: 16px; color: #fff; font-size: 1.35rem; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+    .phone-pill { display: inline-flex; align-items: center; gap: 6px; background: #fff; border: 1px solid #bfdbfe; color: #1e3a8a; font-size: 0.8rem; font-weight: 600; padding: 3px 11px; border-radius: 50px; margin-top: 6px; }
+    .video-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 16px; overflow: hidden; height: 100%; transition: transform 0.2s; }
+    .video-card:hover { transform: translateY(-4px); box-shadow: 0 12px 24px rgba(15,23,42,0.08); }
+    .video-thumb { height: 160px; background: #0f172a; position: relative; display: flex; align-items: center; justify-content: center; cursor: pointer; overflow: hidden; }
+    .video-thumb img { width: 100%; height: 100%; object-fit: cover; opacity: 0.75; }
+    .play-circle { position: absolute; width: 50px; height: 50px; border-radius: 50%; background: #fff; color: #1e3a8a; display: flex; align-items: center; justify-content: center; box-shadow: 0 6px 20px rgba(0,0,0,0.35); }
+    .exam-hero-panel { background: linear-gradient(135deg, #090d16 0%, #111827 55%, #1e3a8a 100%); border-radius: 22px; padding: 2rem; color: #fff; }
+    .exam-glass-box { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); border-radius: 14px; padding: 1.25rem; height: 100%; }
+  </style>
+</head>
+<body class="bg-light">
+
+<nav class="navbar navbar-expand-lg kec-navbar sticky-top py-3">
+  <div class="container">
+    <a class="navbar-brand fw-bold d-flex align-items-center gap-2 text-decoration-none" href="student-home.html">
+      <span class="brand-icon"><i class="fa-solid fa-graduation-cap"></i></span>
+      <span>
+        <span class="d-block lh-1">KEC CONNECT</span>
+        <span class="brand-subtitle">Student Academic Workspace</span>
+      </span>
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#stuNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="stuNav">
+      <ul class="navbar-nav mx-auto">
+        <li class="nav-item"><a class="nav-link active fw-bold text-primary" href="student-home.html">Student Home</a></li>
+        <li class="nav-item"><a class="nav-link fw-medium text-secondary" href="peer-learning.html">Peer Learning</a></li>
+        <li class="nav-item"><a class="nav-link fw-medium text-secondary" href="academics.html">Regulations &amp; Portions</a></li>
+        <li class="nav-item"><a class="nav-link fw-medium text-secondary" href="dashboard.html">My Profile &amp; ID</a></li>
+        <li class="nav-item"><a class="nav-link fw-medium text-secondary" href="contact.html">Coordinators</a></li>
+      </ul>
+      <button class="btn btn-outline-danger btn-sm fw-semibold px-3" onclick="logout()">
+        <i class="fa-solid fa-right-from-bracket me-1"></i> Logout
+      </button>
+    </div>
+  </div>
+</nav>
+
+<div class="container my-4">
+
+  <!-- Student Identity Strip -->
+  <div class="bg-white border rounded-4 p-3 px-4 mb-4 shadow-sm d-flex flex-wrap justify-content-between align-items-center gap-3">
+    <div class="d-flex align-items-center gap-3">
+      <div class="rounded-circle bg-primary bg-opacity-10 text-primary d-flex align-items-center justify-content-center fw-bold" style="width:46px; height:46px;">
+        <i class="fa-solid fa-user-graduate"></i>
+      </div>
+      <div>
+        <div class="d-flex align-items-center gap-2">
+          <h5 class="fw-bold text-dark mb-0">Welcome, <span id="user-name">Student</span></h5>
+          <span class="badge bg-primary">STUDENT PORTAL</span>
+        </div>
+        <div class="small text-muted" id="user-dept-info">Kongu Engineering College • Perundurai</div>
+      </div>
+    </div>
+    <div class="d-flex gap-2">
+      <a href="peer-learning.html" class="btn btn-primary btn-sm fw-semibold px-3">Ask a Doubt</a>
+      <a href="dashboard.html" class="btn btn-outline-dark btn-sm fw-semibold px-3">My Secure ID</a>
+    </div>
+  </div>
+
+  <!-- 1. SENIOR MENTOR INTERACTION LOUNGE -->
+  <section class="slider-wrapper mb-4">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+      <div>
+        <span class="text-primary fw-bold small text-uppercase"><i class="fa-solid fa-handshake-angle me-1"></i> Senior Guidance</span>
+        <div class="d-flex align-items-center gap-2">
+          <h4 class="fw-bold text-dark mb-0">Senior Mentor Interaction Lounge</h4>
+          <span class="badge bg-primary bg-opacity-10 text-primary" id="senior-count-badge">20 Seniors</span>
+        </div>
+      </div>
+      <div class="d-flex align-items-center gap-2">
+        <input type="text" id="senior-search" class="form-control form-control-sm" style="width: 210px;" placeholder="Search senior or roll no..." onkeyup="filterSeniors()">
+        <button class="btn btn-outline-secondary btn-sm" data-bs-target="#seniorCarousel" data-bs-slide="prev"><i class="fa-solid fa-chevron-left"></i></button>
+        <button class="btn btn-outline-secondary btn-sm" data-bs-target="#seniorCarousel" data-bs-slide="next"><i class="fa-solid fa-chevron-right"></i></button>
+      </div>
+    </div>
+    <div id="seniorCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="5500">
+      <div class="carousel-inner" id="senior-slides"></div>
+    </div>
+  </section>
+
+  <!-- 2. FACULTY ADVISORY LOUNGE -->
+  <section class="slider-wrapper mb-4">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+      <div>
+        <span class="text-success fw-bold small text-uppercase"><i class="fa-solid fa-user-tie me-1"></i> Academic &amp; Project Guidance</span>
+        <div class="d-flex align-items-center gap-2">
+          <h4 class="fw-bold text-dark mb-0">Faculty Advisory Lounge</h4>
+          <span class="badge bg-success bg-opacity-10 text-success" id="faculty-count-badge">Faculty</span>
+        </div>
+      </div>
+      <div class="d-flex flex-wrap align-items-center gap-2">
+        <select id="faculty-dept-filter" class="form-select form-select-sm fw-semibold" style="width: 155px;" onchange="filterFaculty()">
+          <option value="ALL">All Departments</option>
+          <option value="CSE">CSE</option>
+          <option value="IT">IT</option>
+          <option value="MCA">MCA</option>
+          <option value="MBA">MBA</option>
+        </select>
+        <input type="text" id="faculty-search" class="form-control form-control-sm" style="width: 185px;" placeholder="Search faculty name..." onkeyup="filterFaculty()">
+        <button class="btn btn-outline-secondary btn-sm" data-bs-target="#facultyCarousel" data-bs-slide="prev"><i class="fa-solid fa-chevron-left"></i></button>
+        <button class="btn btn-outline-secondary btn-sm" data-bs-target="#facultyCarousel" data-bs-slide="next"><i class="fa-solid fa-chevron-right"></i></button>
+      </div>
+    </div>
+    <div id="facultyCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="5000">
+      <div class="carousel-inner" id="faculty-slides"></div>
+    </div>
+  </section>
+
+  <!-- 3. RECORDED LECTURES & WALKTHROUGHS -->
+  <section class="slider-wrapper mb-4">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+      <div>
+        <span class="text-danger fw-bold small text-uppercase"><i class="fa-solid fa-circle-play me-1"></i> On-Demand Learning</span>
+        <h4 class="fw-bold text-dark mb-0">Recorded Lectures &amp; Senior Walkthroughs</h4>
+      </div>
+      <select id="video-cat-filter" class="form-select form-select-sm fw-semibold" style="width: 195px;" onchange="filterVideos()">
+        <option value="ALL">All Video Categories</option>
+        <option value="CAT & Semester Prep">CAT &amp; Semester Prep</option>
+        <option value="GATE & PG Guidance">GATE &amp; PG Guidance</option>
+        <option value="Coding & Labs">Coding &amp; Labs</option>
+        <option value="Senior Talks">Senior Talks</option>
+      </select>
+    </div>
+    <div class="row g-3" id="videos-grid"></div>
+  </section>
+
+  <!-- 4. PRIORITY NOTICES -->
+  <div class="slider-wrapper mb-4">
+    <h5 class="fw-bold text-dark mb-3"><i class="fa-solid fa-bullhorn text-danger me-2"></i>Official Faculty &amp; Campus Notices</h5>
+    <div id="notices-list" class="small text-muted">Loading notices...</div>
+  </div>
+
+  <!-- 5. CAT & END-SEMESTER EXAM BLUEPRINT -->
+  <section class="exam-hero-panel mb-4">
+    <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+      <div>
+        <span class="badge bg-warning text-dark fw-bold mb-2">KEC AUTONOMOUS BLUEPRINT (R2026 – R2020)</span>
+        <h3 class="text-white fw-bold mb-1">CAT &amp; End-Semester Examination Structure</h3>
+        <p class="small text-white-50 mb-0">Continuous Assessment Test weightage, unit coverage, and passing criteria.</p>
+      </div>
+      <a href="academics.html" class="btn btn-warning text-dark fw-bold px-4">Explore Unit Portions &rarr;</a>
+    </div>
+    <div class="row g-3">
+      <div class="col-md-3"><div class="exam-glass-box"><span class="badge bg-primary mb-2">CAT - I (50 Marks)</span><h6 class="text-white fw-bold">Units 1 &amp; 2</h6><p class="small text-white-50 mb-0">6th week assessment covering Part-A 2-marks &amp; Part-B analytical questions.</p></div></div>
+      <div class="col-md-3"><div class="exam-glass-box"><span class="badge bg-info text-dark mb-2">CAT - II (50 Marks)</span><h6 class="text-white fw-bold">Units 3 &amp; 4</h6><p class="small text-white-50 mb-0">11th week mid-semester core concepts under Bloom's Taxonomy levels.</p></div></div>
+      <div class="col-md-3"><div class="exam-glass-box"><span class="badge bg-warning text-dark mb-2">CAT - III / MODEL</span><h6 class="text-white fw-bold">Unit 5 &amp; Revision</h6><p class="small text-white-50 mb-0">Full syllabus readiness + tutorials &amp; lab records (40% Internal weightage).</p></div></div>
+      <div class="col-md-3"><div class="exam-glass-box"><span class="badge bg-success mb-2">END SEMESTER (100)</span><h6 class="text-white fw-bold">All 5 Units (100%)</h6><p class="small text-white-50 mb-0">60% External + 40% Internal. Minimum 75% attendance &amp; 50% aggregate required.</p></div></div>
+    </div>
+  </section>
+
+</div>
+
+<!-- Ask Mentor / Faculty Modal -->
+<div class="modal fade" id="askModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content rounded-4 border-0 shadow">
+      <div class="modal-header border-0 pb-0">
+        <h5 class="modal-title fw-bold">Ask <span id="modal-target-name" class="text-primary">Mentor</span></h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <form id="ask-form">
+          <input type="hidden" id="target-name">
+          <input type="hidden" id="target-role">
+          <div class="mb-2">
+            <label class="form-label small fw-semibold">Topic / Subject</label>
+            <input type="text" id="q-title" class="form-control form-control-sm" placeholder="e.g., Unit 2 Doubt / Lab Program Help" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label small fw-semibold">Your Question</label>
+            <textarea id="q-details" rows="3" class="form-control form-control-sm" required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary w-100 fw-semibold">Send Question</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Video Player Modal -->
+<div class="modal fade" id="videoModal" tabindex="-1">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content rounded-4 border-0 bg-dark text-white">
+      <div class="modal-header border-secondary">
+        <h5 class="modal-title fw-bold" id="vp-title">Recorded Session</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body p-3">
+        <div id="vp-container" class="rounded-3 overflow-hidden bg-black"></div>
+        <p class="small text-white-50 mt-2 mb-0" id="vp-desc"></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="supabase-config.js"></script>
+<script>
+  const safeHTML = (str) => String(str ?? "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+  let currentProfile = null, allSeniors = [], allFaculty = [], allVideos = [];
+
+  const eieSeniors = [
+    { name: "Aathish C", rollNo: "26MEIR22", phone: "+91 98XXX XXXXX", dept: "EIE - A • Senior Mentor (26MEIR22)", badge: "KEC Senior • EIE", expertise: "Engineering Physics, C Programming & CAT Prep", quote: "Happy to guide juniors with CAT-1 & CAT-2 notes and lab records." },
+    { name: "Abhinav K", rollNo: "26MEIR20", phone: "+91 98XXX XXXXX", dept: "EIE - A • Senior Mentor (26MEIR20)", badge: "KEC Senior • EIE", expertise: "Linear Algebra, Sensors & Core Instrumentation", quote: "Consistent practice in tutorial sheets makes CAT exams easy to score." },
+    { name: "Abinaya T", rollNo: "26MEIR43", phone: "+91 98XXX XXXXX", dept: "EIE - A • Senior Mentor (26MEIR43)", badge: "KEC Senior • EIE", expertise: "Circuit Theory, C Labs & Semester Exam Strategy", quote: "Reach out anytime for unit-wise important questions and lab viva prep." },
+    { name: "Akshitha G S", rollNo: "26GEIR68", phone: "+91 98XXX XXXXX", dept: "EIE - A • Senior Mentor (26GEIR68)", badge: "KEC Senior • EIE", expertise: "Digital Logic, Mathematics & GATE Foundation", quote: "Clear conceptual fundamentals help both semester grades and GATE." },
+    { name: "Anish P", rollNo: "26GEIR84", phone: "+91 98XXX XXXXX", dept: "EIE - A • Senior Mentor (26GEIR84)", badge: "KEC Senior • EIE", expertise: "Embedded Systems, IoT & Technical Workshops", quote: "Join our library pods for hands-on electronics mini-projects." },
+    { name: "Bharath Nirmal B", rollNo: "26MEIR29", phone: "+91 98XXX XXXXX", dept: "EIE - A • Senior Mentor (26MEIR29)", badge: "KEC Senior • EIE", expertise: "Measurements & Analytical Prep", quote: "Solving previous question papers is the best way to master Part-B." },
+    { name: "Bhavadharani S", rollNo: "26GEIR62", phone: "+91 98XXX XXXXX", dept: "EIE - A • Senior Mentor (26GEIR62)", badge: "KEC Senior • EIE", expertise: "Technical English & Presentation Skills", quote: "Connect for seminar tips, assignment guidance, and CAT revision." },
+    { name: "Boopesh R", rollNo: "26GEIR77", phone: "+91 98XXX XXXXX", dept: "EIE - A • Senior Mentor (26GEIR77)", badge: "KEC Senior • EIE", expertise: "C Programming & Lab Execution", quote: "Dry-running every C program on paper helps you debug faster in lab exams." },
+    { name: "Chandraprakash S", rollNo: "26GEIR58", phone: "+91 98XXX XXXXX", dept: "EIE - A • Senior Mentor (26GEIR58)", badge: "KEC Senior • EIE", expertise: "Engineering Physics & Problem Solving", quote: "Available for peer doubt clearing sessions before CAT-1 and CAT-2." },
+    { name: "Deepthi U S", rollNo: "26MEIR23", phone: "+91 98XXX XXXXX", dept: "EIE - A • Senior Mentor (26MEIR23)", badge: "KEC Senior • EIE", expertise: "Linear Algebra, Calculus & Formula Sheets", quote: "Organized unit-wise formula sheets save huge revision time." },
+    { name: "Devathanish B", rollNo: "26GEIR90", phone: "+91 98XXX XXXXX", dept: "EIE - A • Senior Mentor (26GEIR90)", badge: "KEC Senior • EIE", expertise: "Microcontrollers & Industrial Automation", quote: "Let's collaborate on hardware prototypes and peer coding challenges." },
+    { name: "Devibala A N", rollNo: "26GEIR85", phone: "+91 98XXX XXXXX", dept: "EIE - A • Senior Mentor (26GEIR85)", badge: "KEC Senior • EIE", expertise: "Electronics Fundamentals & Time Management", quote: "Start preparing Unit 1 and Unit 2 early to stay stress-free." },
+    { name: "Dharanesh V", rollNo: "26GEIR103", phone: "+91 98XXX XXXXX", dept: "EIE - A • Senior Mentor (26GEIR103)", badge: "KEC Senior • EIE", expertise: "Programming in C & Aptitude", quote: "Always glad to help juniors with programming logic." },
+    { name: "Dharnesh S", rollNo: "26MEIR10", phone: "+91 98XXX XXXXX", dept: "EIE - A • Senior Mentor (26MEIR10)", badge: "KEC Senior • EIE", expertise: "Physics Lab & Core Instrumentation", quote: "Focus on understanding the working principle behind every lab experiment." },
+    { name: "Dharshini S", rollNo: "26GEIR50", phone: "+91 98XXX XXXXX", dept: "EIE - A • Senior Mentor (26GEIR50)", badge: "KEC Senior • EIE", expertise: "Mathematics & Part-A 2-Mark Mastery", quote: "Scoring full marks in Part-A sets up an easy O or A+ grade." },
+    { name: "Dhivyasri J", rollNo: "26GEIR83", phone: "+91 98XXX XXXXX", dept: "EIE - A • Senior Mentor (26GEIR83)", badge: "KEC Senior • EIE", expertise: "Core EIE Subjects & Viva Prep", quote: "Reach out for study materials and CAT exam preparation." },
+    { name: "Eniya Sri R", rollNo: "26GEIR54", phone: "+91 98XXX XXXXX", dept: "EIE - A • Senior Mentor (26GEIR54)", badge: "KEC Senior • EIE", expertise: "Analytical Mathematics & C Coding", quote: "Group discussions in Central Library make tough topics simple." },
+    { name: "Giridhar N", rollNo: "26MEIR35", phone: "+91 98XXX XXXXX", dept: "EIE - A • Senior Mentor (26MEIR35)", badge: "KEC Senior • EIE", expertise: "Circuit Analysis & Technical Projects", quote: "Connect anytime for help with circuit diagrams and derivations." },
+    { name: "Gokul R D", rollNo: "26MEIR30", phone: "+91 98XXX XXXXX", dept: "EIE - A • Senior Mentor (26MEIR30)", badge: "KEC Senior • EIE", expertise: "Programming & GATE Awareness", quote: "Steady weekly practice is the key to balancing academics." },
+    { name: "Gowrirajan D", rollNo: "26MEIR25", phone: "+91 98XXX XXXXX", dept: "EIE - A • Senior Mentor (26MEIR25)", badge: "KEC Senior • EIE", expertise: "Engineering Physics & Exam Strategy", quote: "Happy to assist with doubt clearing before CAT exams." }
+  ];
+
+  const baseFaculty = [
+    { name: "Dr. S. Malliga", deptCode: "CSE", dept: "Computer Science & Engineering (CSE) • Senior Professor & HOD", badge: "HOD • CSE", expertise: "Core Computing, Algorithms & GATE CSE", quote: "Available for academic mentoring and CAT/ESE portion guidance." },
+    { name: "Dr. R. Thamilselvan", deptCode: "CSE", dept: "Computer Science & Engineering (CSE) • Senior Professor & COE", badge: "COE • KEC", expertise: "Autonomous Examinations & Regulations", quote: "Follow R2026–R2020 continuous assessment guidelines closely." },
+    { name: "Dr. S. Varadhaganapathy", deptCode: "IT", dept: "Information Technology (IT) • Senior Professor & HOD", badge: "HOD • IT", expertise: "Full-Stack Web, AI & GATE IT", quote: "Build strong practical lab fundamentals alongside theory." },
+    { name: "Dr. A. Tamilarasi", deptCode: "MCA", dept: "Master of Computer Applications (MCA) • Senior Professor & HOD", badge: "HOD • MCA", expertise: "Enterprise Software & Data Science", quote: "Guidance available for software projects and PG prep." },
+    { name: "Dr. P. Karthikeyan", deptCode: "MBA", dept: "Master of Business Administration (MBA) • Professor & HOD", badge: "HOD • MBA", expertise: "Management Strategy, Analytics & CAT Prep", quote: "Early quantitative and analytical prep opens top PG opportunities." }
+  ];
+
+  const starterVideos = [
+    { title: "CAT-1 & CAT-2 High-Scoring Strategy", category: "CAT & Semester Prep", speaker_name: "Dr. S. Malliga", department: "CSE • HOD", duration: "18:40", video_url: "https://www.youtube.com/watch?v=rfscVS0vtbw", description: "Part-A 2-mark fundamentals and Part-B time management for 50-mark CAT exams." },
+    { title: "GATE Roadmap Starting from 1st & 2nd Year", category: "GATE & PG Guidance", speaker_name: "Aathish C (26MEIR22)", department: "EIE - A • Senior", duration: "24:15", video_url: "https://www.youtube.com/watch?v=8hly31xKli0", description: "How to align daily semester subjects with GATE PYQs." },
+    { title: "C Programming & Pointers Lab Walkthrough", category: "Coding & Labs", speaker_name: "Dr. S. Varadhaganapathy", department: "IT • HOD", duration: "31:10", video_url: "https://www.youtube.com/watch?v=KJgsSFOSQv0", description: "Hands-on walkthrough of pointers, arrays, and memory allocation." }
+  ];
+
+  async function initStudentWorkspace() {
+    const sb = (typeof supabaseClient !== "undefined" && supabaseClient) ? supabaseClient : window.supabaseClient;
+    if (!sb) return window.location.replace("login.html");
+
+    const { data: { session } } = await sb.auth.getSession();
+    if (!session) return window.location.replace("login.html");
+
+    const { data: profile } = await sb.from("profiles").select("*").eq("id", session.user.id).single();
+    const role = (profile && profile.role) || (session.user.user_metadata && session.user.user_metadata.role) || "student";
+
+    // Role Guard: Redirect non-students to their own pages
+    if (role === "faculty") return window.location.replace("faculty-home.html");
+    if (role === "senior") return window.location.replace("senior-home.html");
+
+    currentProfile = profile || { id: session.user.id, full_name: session.user.email, role: "student", department: "KEC", year_or_designation: "Student", roll_or_emp_id: "" };
+    document.getElementById("user-name").innerText = currentProfile.full_name;
+    document.getElementById("user-dept-info").innerText = `${currentProfile.department} • ${currentProfile.year_or_designation} (${currentProfile.roll_or_emp_id})`;
+
+    const { data: members } = await sb.from("profiles").select("*").in("role", ["senior", "faculty"]).limit(40);
+    const liveSeniors = (members || []).filter(m => m.role === "senior").map(s => ({
+      name: s.full_name, rollNo: s.roll_or_emp_id || "", phone: s.phone || "+91 98XXX XXXXX",
+      dept: `${s.department} • ${s.year_or_designation}`, badge: "Verified Portal Senior",
+      expertise: s.target_exam_or_expertise || "CAT & Core Academics", quote: s.bio || "Happy to help juniors!"
+    }));
+    const liveFaculty = (members || []).filter(m => m.role === "faculty").map(f => ({
+      name: f.full_name, deptCode: f.department, dept: `${f.department} • ${f.year_or_designation}`,
+      badge: "Verified Portal Faculty", expertise: f.target_exam_or_expertise || "Academic Guidance",
+      quote: f.bio || "Available for academic mentoring and project guidance."
+    }));
+
+    allSeniors = [...liveSeniors, ...eieSeniors];
+    document.getElementById("senior-count-badge").innerText = `${allSeniors.length} Seniors`;
+    renderSlides("senior-slides", allSeniors, "Senior");
+
+    allFaculty = [...liveFaculty, ...baseFaculty];
+    document.getElementById("faculty-count-badge").innerText = `${allFaculty.length} Faculty`;
+    renderSlides("faculty-slides", allFaculty, "Faculty");
+
+    let dbVideos = [];
+    try {
+      const { data } = await sb.from("recorded_videos").select("*").order("created_at", { ascending: false }).limit(12);
+      if (data) dbVideos = data;
+    } catch (_) {}
+    allVideos = [...dbVideos, ...starterVideos];
+    renderVideos(allVideos);
+
+    const { data: notices } = await sb.from("announcements").select("*").order("created_at", { ascending: false }).limit(4);
+    document.getElementById("notices-list").innerHTML = (!notices || !notices.length)
+      ? `<p class="mb-0">No urgent notices right now.</p>`
+      : notices.map(n => `<div class="p-3 bg-light border-start border-4 border-primary rounded-3 mb-2"><strong>${safeHTML(n.title)}</strong> <span class="badge bg-secondary ms-1">${safeHTML(n.posted_by_role).toUpperCase()}</span><p class="mb-1 mt-1 text-secondary">${safeHTML(n.message)}</p><small class="text-muted">Posted by ${safeHTML(n.posted_by_name)}</small></div>`).join("");
+  }
+
+  function filterSeniors() {
+    const q = document.getElementById("senior-search").value.toLowerCase().trim();
+    const list = allSeniors.filter(s => s.name.toLowerCase().includes(q) || (s.rollNo && s.rollNo.toLowerCase().includes(q)));
+    document.getElementById("senior-count-badge").innerText = `${list.length} Seniors`;
+    renderSlides("senior-slides", list, "Senior");
+  }
+
+  function filterFaculty() {
+    const dept = document.getElementById("faculty-dept-filter").value;
+    const q = document.getElementById("faculty-search").value.toLowerCase().trim();
+    const list = allFaculty.filter(f => (dept === "ALL" || f.deptCode === dept) && f.name.toLowerCase().includes(q));
+    document.getElementById("faculty-count-badge").innerText = `${list.length} Faculty`;
+    renderSlides("faculty-slides", list, "Faculty");
+  }
+
+  function renderSlides(id, list, roleType) {
+    const isFac = roleType === "Faculty";
+    const el = document.getElementById(id);
+    if (!list.length) { el.innerHTML = `<div class="carousel-item active"><div class="p-4 text-center text-muted bg-light rounded-4">No matching ${roleType} found.</div></div>`; return; }
+    el.innerHTML = list.map((p, i) => {
+      const initials = p.name.replace(/^Dr\.\s*/i, "").split(" ").filter(Boolean).map(n => n[0]).join("").substring(0, 2).toUpperCase();
+      const phoneHTML = p.phone ? `<div class="phone-pill"><i class="fa-solid fa-phone text-primary"></i> ${safeHTML(p.phone)}</div>` : "";
+      return `<div class="carousel-item ${i === 0 ? "active" : ""}"><div class="${isFac ? "faculty-slide-card" : "mentor-slide-card"}"><div class="row align-items-center g-3"><div class="col-md-8"><div class="d-flex align-items-center gap-3 mb-2"><div class="avatar-box flex-shrink-0" style="background:${isFac ? "#059669" : "#2563eb"}">${safeHTML(initials)}</div><div><span class="badge ${isFac ? "bg-success" : "bg-warning text-dark"} mb-1">${safeHTML(p.badge)}</span><h5 class="fw-bold text-dark mb-0">${safeHTML(p.name)}</h5><div class="small text-muted">${safeHTML(p.dept)}</div><div class="small fw-semibold ${isFac ? "text-success" : "text-primary"}">${safeHTML(p.expertise)}</div>${phoneHTML}</div></div><p class="fst-italic small text-secondary mb-0">"${safeHTML(p.quote)}"</p></div><div class="col-md-4 text-md-end"><button class="btn ${isFac ? "btn-success" : "btn-primary"} btn-sm fw-semibold px-3 py-2 ask-trigger" data-name="${safeHTML(p.name)}" data-role="${roleType}"><i class="fa-solid fa-comment-dots me-1"></i> ${isFac ? "Consult Faculty" : "Ask This Senior"}</button></div></div></div></div>`;
+    }).join("");
+  }
+
+  function filterVideos() {
+    const cat = document.getElementById("video-cat-filter").value;
+    renderVideos(cat === "ALL" ? allVideos : allVideos.filter(v => v.category === cat));
+  }
+
+  function renderVideos(list) {
+    window._videos = list;
+    document.getElementById("videos-grid").innerHTML = list.map((v, i) => {
+      const yt = (v.video_url || "").match(/(?:v=|youtu\.be\/|embed\/)([a-zA-Z0-9_-]{11})/);
+      const thumb = yt ? `<img src="https://img.youtube.com/vi/${yt[1]}/hqdefault.jpg" alt="">` : `<i class="fa-solid fa-film fa-2x text-white-50"></i>`;
+      return `<div class="col-md-4"><div class="video-card d-flex flex-column justify-content-between"><div><div class="video-thumb watch-trigger" data-idx="${i}">${thumb}<div class="play-circle"><i class="fa-solid fa-play ms-1"></i></div><span class="badge bg-dark position-absolute bottom-0 end-0 m-2">${safeHTML(v.duration || "15:00")}</span></div><div class="p-3"><span class="badge bg-primary bg-opacity-10 text-primary mb-1">${safeHTML(v.category)}</span><h6 class="fw-bold text-dark mb-1">${safeHTML(v.title)}</h6><div class="small text-muted mb-1">${safeHTML(v.speaker_name)} • ${safeHTML(v.department)}</div><p class="small text-secondary mb-0">${safeHTML(v.description || "")}</p></div></div><div class="px-3 pb-3"><button class="btn btn-outline-primary btn-sm w-100 fw-semibold watch-trigger" data-idx="${i}">Watch Lecture</button></div></div></div>`;
+    }).join("");
+  }
+
+  document.addEventListener("click", (e) => {
+    const askBtn = e.target.closest(".ask-trigger");
+    if (askBtn) {
+      document.getElementById("modal-target-name").innerText = askBtn.dataset.name;
+      document.getElementById("target-name").value = askBtn.dataset.name;
+      document.getElementById("target-role").value = askBtn.dataset.role;
+      new bootstrap.Modal(document.getElementById("askModal")).show();
+    }
+    const watchBtn = e.target.closest(".watch-trigger");
+    if (watchBtn) {
+      const v = window._videos[Number(watchBtn.dataset.idx)];
+      if (!v) return;
+      document.getElementById("vp-title").innerText = v.title;
+      document.getElementById("vp-desc").innerText = v.description || "";
+      const yt = (v.video_url || "").match(/(?:v=|youtu\.be\/|embed\/)([a-zA-Z0-9_-]{11})/);
+      document.getElementById("vp-container").innerHTML = yt
+        ? `<div class="ratio ratio-16x9"><iframe src="https://www.youtube.com/embed/${yt[1]}?autoplay=1" allowfullscreen></iframe></div>`
+        : `<video controls autoplay class="w-100"><source src="${safeHTML(v.video_url)}" type="video/mp4"></video>`;
+      new bootstrap.Modal(document.getElementById("videoModal")).show();
+    }
+  });
+
+  document.getElementById("videoModal").addEventListener("hidden.bs.modal", () => { document.getElementById("vp-container").innerHTML = ""; });
+
+  document.getElementById("ask-form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const sb = (typeof supabaseClient !== "undefined" && supabaseClient) ? supabaseClient : window.supabaseClient;
+    const tName = document.getElementById("target-name").value;
+    const tRole = document.getElementById("target-role").value;
+    const { error } = await sb.from("peer_doubts").insert([{
+      title: `[For ${tRole}: ${tName}] ` + document.getElementById("q-title").value.trim(),
+      subject: tRole === "Faculty" ? "Faculty Guidance" : "Senior Mentorship",
+      details: document.getElementById("q-details").value.trim(),
+      asked_by_id: currentProfile.id,
+      asked_by_name: currentProfile.full_name,
+      asked_by_role: "student"
+    }]);
+    if (error) alert(error.message);
+    else { alert("Question sent!"); window.location.href = "peer-learning.html"; }
+  });
+
+  async function logout() {
+    const sb = (typeof supabaseClient !== "undefined" && supabaseClient) ? supabaseClient : window.supabaseClient;
+    if (sb) await sb.auth.signOut();
+    window.location.replace("login.html");
+  }
+
+  initStudentWorkspace();
+</script>
+</body>
+</html>

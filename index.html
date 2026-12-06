@@ -39,7 +39,7 @@
           One Unified Portal for Peer Learning &amp; Academic Excellence.
         </h1>
         <p class="mb-4 fs-6" style="color: #cbd5e1; line-height: 1.75;">
-          <strong>KEC CONNECT</strong> brings together Students, Senior Mentors, and Faculty of Kongu Engineering College. Register with your official <code class="text-info bg-white bg-opacity-10 px-2 py-1 rounded">@kongu.edu</code> email to generate your tamper-proof Secure ID and enter the portal.
+          <strong>KEC CONNECT</strong> provides dedicated workspaces for <strong>Students, Senior Mentors, and Faculty</strong> of Kongu Engineering College. Register with your official <code class="text-info bg-white bg-opacity-10 px-2 py-1 rounded">@kongu.edu</code> email to generate your SHA-256 Secure ID.
         </p>
 
         <div class="d-flex flex-wrap gap-3 mb-4">
@@ -52,7 +52,7 @@
         </div>
 
         <div class="d-flex flex-wrap gap-4 pt-2 border-top border-white border-opacity-10 small" style="color: #94a3b8;">
-          <div><i class="fa-solid fa-lock text-info me-1"></i> Registration &amp; login required for portal access</div>
+          <div><i class="fa-solid fa-lock text-info me-1"></i> Separate Student, Senior &amp; Faculty portals</div>
           <div><i class="fa-solid fa-fingerprint text-warning me-1"></i> SHA-256 Verified Identity</div>
         </div>
       </div>
@@ -75,41 +75,44 @@
 
 <section class="container my-5 py-3">
   <div class="text-center mb-5">
-    <span class="badge bg-primary bg-opacity-10 text-primary fw-bold text-uppercase px-3 py-2 rounded-pill mb-2">Platform Overview</span>
-    <h2 class="fw-bold mt-1">What Awaits Inside KEC CONNECT</h2>
+    <span class="badge bg-primary bg-opacity-10 text-primary fw-bold text-uppercase px-3 py-2 rounded-pill mb-2">3-Tier Role Architecture</span>
+    <h2 class="fw-bold mt-1">Dedicated Portals for Every Campus Role</h2>
     <p class="text-muted mx-auto mb-0" style="max-width: 620px;">
-      Purpose-built for continuous assessments, autonomous regulations, and collaborative department-wide mentorship.
+      Each verified member logs into a tailored workspace designed for their exact academic responsibilities.
     </p>
   </div>
 
   <div class="row g-4">
     <div class="col-md-4">
       <div class="info-box p-4 h-100">
-        <div class="icon-circle bg-primary bg-opacity-10 text-primary"><i class="fa-solid fa-people-group"></i></div>
-        <h5 class="fw-bold mb-2">Peer-to-Peer Learning</h5>
-        <p class="text-muted small mb-0" style="line-height: 1.65;">
-          Host or join live study pods across KEC departments, solve technical doubts collaboratively, and share verified notes.
+        <div class="icon-circle bg-primary bg-opacity-10 text-primary"><i class="fa-solid fa-user-graduate"></i></div>
+        <h5 class="fw-bold mb-2">Student Workspace</h5>
+        <p class="text-muted small mb-3" style="line-height: 1.65;">
+          Connect with EIE-A senior mentors, consult 113 KEC faculty, watch recorded lectures, and track CAT &amp; ESE portions.
         </p>
+        <a href="login.html?role=student" class="btn btn-outline-primary btn-sm fw-semibold">Student Login &rarr;</a>
       </div>
     </div>
 
     <div class="col-md-4">
       <div class="info-box p-4 h-100">
-        <div class="icon-circle bg-success bg-opacity-10 text-success"><i class="fa-solid fa-book-open"></i></div>
-        <h5 class="fw-bold mb-2">Regulations &amp; CAT Portions</h5>
-        <p class="text-muted small mb-0" style="line-height: 1.65;">
-          Access KEC Autonomous Regulations (R2026 – R2020), CAT-1 / CAT-2 / End-Semester blueprints, and live unit-wise portions.
+        <div class="icon-circle bg-warning bg-opacity-10 text-warning"><i class="fa-solid fa-handshake-angle"></i></div>
+        <h5 class="fw-bold mb-2">Senior Mentor Lounge</h5>
+        <p class="text-muted small mb-3" style="line-height: 1.65;">
+          Answer junior academic queries, host Central Library study pods, and upload recorded subject walkthroughs.
         </p>
+        <a href="login.html?role=senior" class="btn btn-outline-dark btn-sm fw-semibold">Senior Mentor Login &rarr;</a>
       </div>
     </div>
 
     <div class="col-md-4">
       <div class="info-box p-4 h-100">
-        <div class="icon-circle bg-warning bg-opacity-10 text-warning"><i class="fa-solid fa-id-card-clip"></i></div>
-        <h5 class="fw-bold mb-2">3-Tier Cryptographic Identity</h5>
-        <p class="text-muted small mb-0" style="line-height: 1.65;">
-          Separate onboarding for <strong>Students, Senior Mentors, and Faculty</strong> with SHA-256 verified individual KEC CONNECT IDs.
+        <div class="icon-circle bg-success bg-opacity-10 text-success"><i class="fa-solid fa-chalkboard-user"></i></div>
+        <h5 class="fw-bold mb-2">Faculty Advisory Hub</h5>
+        <p class="text-muted small mb-3" style="line-height: 1.65;">
+          Publish priority CAT notices, upload recorded lectures, respond to department queries, and guide student projects.
         </p>
+        <a href="login.html?role=faculty" class="btn btn-outline-success btn-sm fw-semibold">Faculty Login &rarr;</a>
       </div>
     </div>
   </div>
@@ -124,9 +127,21 @@
 
 <script src="supabase-config.js"></script>
 <script>
+  function routeByRole(role) {
+    if (role === "faculty") window.location.replace("faculty-home.html");
+    else if (role === "senior") window.location.replace("senior-home.html");
+    else window.location.replace("student-home.html");
+  }
+
   async function checkExistingSession() {
-    const { data: { session } } = await supabaseClient.auth.getSession();
-    if (session) window.location.replace("home.html");
+    if (typeof supabaseClient === "undefined" || !supabaseClient) return;
+    try {
+      const { data: { session } } = await supabaseClient.auth.getSession();
+      if (!session) return;
+      const { data: profile } = await supabaseClient.from("profiles").select("role").eq("id", session.user.id).single();
+      const role = (profile && profile.role) || (session.user.user_metadata && session.user.user_metadata.role) || "student";
+      routeByRole(role);
+    } catch (_) {}
   }
   checkExistingSession();
 </script>
