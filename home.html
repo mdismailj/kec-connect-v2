@@ -3,38 +3,180 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Routing Workspace | KEC CONNECT</title>
+  <title>Workspace Router | KEC CONNECT Portal</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <link rel="stylesheet" href="kec-style.css">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
-<body class="d-flex align-items-center justify-content-center min-vh-100 bg-light">
-  <div class="text-center p-4">
-    <div class="spinner-border text-primary mb-3" role="status"></div>
-    <h6 class="fw-bold text-dark mb-1">Opening Your Role Workspace...</h6>
-    <p class="small text-muted mb-0">Verifying Student, Senior Mentor, or Faculty access</p>
+<body class="d-flex flex-column min-vh-100 bg-light">
+
+<nav class="navbar navbar-expand-lg kec-navbar sticky-top py-3">
+  <div class="container">
+    <a class="navbar-brand fw-bold d-flex align-items-center gap-2 text-decoration-none" href="index.html">
+      <span class="brand-icon"><i class="fa-solid fa-graduation-cap"></i></span>
+      <span>
+        <span class="d-block lh-1">KEC CONNECT</span>
+        <span class="brand-subtitle">Kongu Engineering College</span>
+      </span>
+    </a>
+    <button class="btn btn-outline-danger btn-sm fw-semibold px-3" onclick="forceLogout()">
+      <i class="fa-solid fa-right-from-bracket me-1"></i> Sign Out
+    </button>
   </div>
+</nav>
 
-  <script src="supabase-config.js"></script>
-  <script>
-    (async function routeUserWorkspace() {
-      const sb = (typeof supabaseClient !== "undefined" && supabaseClient) ? supabaseClient : window.supabaseClient;
-      if (!sb) {
+<main class="container flex-grow-1 d-flex align-items-center justify-content-center py-5">
+  <div class="bg-white border rounded-4 shadow-sm p-4 p-md-5 text-center" style="max-width: 480px; width: 100%;">
+    <div id="router-spinner" class="spinner-border text-primary mb-3" style="width: 2.6rem; height: 2.6rem;" role="status"></div>
+    <h5 class="fw-bold text-dark mb-1" id="router-title">Verifying @kongu.edu Access...</h5>
+    <p class="small text-muted mb-3" id="router-subtitle">
+      Checking your institutional credentials and opening your role workspace.
+    </p>
+
+    <div id="router-error" class="alert alert-danger py-2 px-3 small rounded-3 d-none text-start" role="alert"></div>
+
+    <div id="router-fallback" class="d-none pt-2">
+      <a href="login.html" class="btn btn-primary btn-sm fw-semibold px-4">
+        <i class="fa-solid fa-arrow-left me-1"></i> Back to Sign In
+      </a>
+    </div>
+  </div>
+</main>
+
+<footer class="kec-footer mt-auto">
+  <div class="container d-flex flex-column flex-sm-row justify-content-between align-items-center gap-2">
+    <div>&copy; 2026 <strong class="text-white">KEC CONNECT</strong> • Kongu Engineering College, Perundurai, Erode.</div>
+    <div>Official Institutional Access Only (<span class="text-info fw-semibold">@kongu.edu</span>)</div>
+  </div>
+</footer>
+
+<script src="supabase-config.js"></script>
+<script>
+  const ALLOWED_DOMAIN = "@kongu.edu";
+
+  function getClient() {
+    if (typeof supabaseClient !== "undefined" && supabaseClient) return supabaseClient;
+    if (window.supabaseClient) return window.supabaseClient;
+    return null;
+  }
+
+  function showRouterError(message) {
+    document.getElementById("router-spinner").classList.add("d-none");
+    document.getElementById("router-title").innerText = "Access Verification Failed";
+    document.getElementById("router-subtitle").innerText = "Unable to open your portal workspace.";
+    const errBox = document.getElementById("router-error");
+    errBox.innerText = message;
+    errBox.classList.remove("d-none");
+    document.getElementById("router-fallback").classList.remove("d-none");
+  }
+
+  async function generateSha256SecureId(role, rollOrEmpId, email) {
+    const prefix = role === "faculty" ? "FAC" : role === "senior" ? "SEN" : "STU";
+    const seed = `${role}|${rollOrEmpId}|${email}|${Date.now()}`;
+    if (window.crypto && window.crypto.subtle) {
+      const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(seed));
+      const hex = Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("").toUpperCase();
+      return `KEC-${prefix}-2026-${hex.substring(0, 8)}-${hex.substring(8, 10)}`;
+    }
+    const rand8 = Math.floor(10000000 + Math.random() * 90000000);
+    const rand2 = Math.floor(10 + Math.random() * 90);
+    return `KEC-${prefix}-2026-${rand8}-${rand2}`;
+  }
+
+  function inferDepartmentFromEmail(email) {
+    const match = email.match(/\.2[0-9]([a-z]{2,5})@kongu\.edu$/i);
+    return match ? match[1].toUpperCase() : "EIE";
+  }
+
+  function redirectToRoleWorkspace(role) {
+    if (role === "faculty") {
+      window.location.replace("faculty-home.html");
+    } else if (role === "senior") {
+      window.location.replace("senior-home.html");
+    } else {
+      window.location.replace("student-home.html");
+    }
+  }
+
+  async function forceLogout() {
+    const sb = getClient();
+    if (sb) {
+      try { await sb.auth.signOut(); } catch (_) {}
+    }
+    window.location.replace("login.html");
+  }
+
+  (async function routeUserWorkspace() {
+    const sb = getClient();
+    if (!sb) {
+      showRouterError("Configuration error: supabase-config.js did not load.");
+      return;
+    }
+
+    try {
+      const timeoutGuard = new Promise((_, reject) =>
+        setTimeout(() => reject(new Error("Connection timed out while verifying session. Check your internet or Supabase project status.")), 15000)
+      );
+
+      const { data: { session }, error: sessionError } = await Promise.race([
+        sb.auth.getSession(),
+        timeoutGuard
+      ]);
+
+      if (sessionError) throw sessionError;
+
+      if (!session || !session.user) {
         window.location.replace("login.html");
         return;
       }
-      const { data: { session } } = await sb.auth.getSession();
-      if (!session) {
-        window.location.replace("login.html");
+
+      const userEmail = (session.user.email || "").trim().toLowerCase();
+
+      // Strict @kongu.edu college email enforcement (blocks personal Gmail accounts on Google OAuth)
+      if (!userEmail.endsWith(ALLOWED_DOMAIN)) {
+        await sb.auth.signOut();
+        window.location.replace("login.html?error=college_only");
         return;
       }
-      const { data: profile } = await sb.from("profiles").select("role").eq("id", session.user.id).single();
-      const role = (profile && profile.role) || (session.user.user_metadata && session.user.user_metadata.role) || "student";
 
-      if (role === "faculty") window.location.replace("faculty-home.html");
-      else if (role === "senior") window.location.replace("senior-home.html");
-      else window.location.replace("student-home.html");
-    })();
-  </script>
+      let { data: profile } = await sb
+        .from("profiles")
+        .select("*")
+        .eq("id", session.user.id)
+        .single();
+
+      // Auto-create Student profile with SHA-256 Secure ID on first-time @kongu.edu Google Sign-In
+      if (!profile) {
+        const meta = session.user.user_metadata || {};
+        const role = meta.role || "student";
+        const emailPrefix = userEmail.split("@")[0];
+        const rollOrEmpId = meta.roll_or_emp_id || emailPrefix.toUpperCase();
+        const department = meta.department || inferDepartmentFromEmail(userEmail);
+        const kecConnectId = meta.kec_connect_id || await generateSha256SecureId(role, rollOrEmpId, userEmail);
+
+        const newProfile = {
+          id: session.user.id,
+          full_name: meta.full_name || meta.name || emailPrefix,
+          role: role,
+          department: department,
+          roll_or_emp_id: rollOrEmpId,
+          year_or_designation: meta.year_or_designation || "I Year",
+          kec_connect_id: kecConnectId
+        };
+
+        await sb.from("profiles").upsert([newProfile]);
+        profile = newProfile;
+      }
+
+      document.getElementById("router-title").innerText = `Welcome, ${profile.full_name}`;
+      document.getElementById("router-subtitle").innerText = `Opening your ${profile.role.toUpperCase()} workspace...`;
+
+      redirectToRoleWorkspace(profile.role);
+    } catch (err) {
+      showRouterError(err && err.message ? err.message : "Unable to verify your session. Please sign in again.");
+    }
+  })();
+</script>
 </body>
 </html>
