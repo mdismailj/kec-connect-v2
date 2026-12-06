@@ -133,12 +133,21 @@
 
       const userEmail = (session.user.email || "").trim().toLowerCase();
 
-      // Strict @kongu.edu college email enforcement (blocks personal Gmail accounts on Google OAuth)
       if (!userEmail.endsWith(ALLOWED_DOMAIN)) {
+        sessionStorage.removeItem("kec_oauth_signup_meta");
         await sb.auth.signOut();
         window.location.replace("login.html?error=college_only");
         return;
       }
+
+      let pendingMeta = null;
+      try {
+        const raw = sessionStorage.getItem("kec_oauth_signup_meta");
+        if (raw) {
+          pendingMeta = JSON.parse(raw);
+          sessionStorage.removeItem("kec_oauth_signup_meta");
+        }
+      } catch (_) {}
 
       let { data: profile } = await sb
         .from("profiles")
@@ -146,13 +155,14 @@
         .eq("id", session.user.id)
         .single();
 
-      // Auto-create Student profile with SHA-256 Secure ID on first-time @kongu.edu Google Sign-In
       if (!profile) {
         const meta = session.user.user_metadata || {};
-        const role = meta.role || "student";
+        const role = (pendingMeta && pendingMeta.role) || meta.role || "student";
         const emailPrefix = userEmail.split("@")[0];
-        const rollOrEmpId = meta.roll_or_emp_id || emailPrefix.toUpperCase();
-        const department = meta.department || inferDepartmentFromEmail(userEmail);
+        const rollOrEmpId = (pendingMeta && pendingMeta.roll_or_emp_id) || meta.roll_or_emp_id || emailPrefix.toUpperCase();
+        const department = (pendingMeta && pendingMeta.department) || meta.department || inferDepartmentFromEmail(userEmail);
+        const defaultDesignation = role === "faculty" ? "Faculty" : role === "senior" ? "Senior Mentor" : "I Year";
+        const yearOrDesignation = (pendingMeta && pendingMeta.year_or_designation) || meta.year_or_designation || defaultDesignation;
         const kecConnectId = meta.kec_connect_id || await generateSha256SecureId(role, rollOrEmpId, userEmail);
 
         const newProfile = {
@@ -161,8 +171,10 @@
           role: role,
           department: department,
           roll_or_emp_id: rollOrEmpId,
-          year_or_designation: meta.year_or_designation || "I Year",
-          kec_connect_id: kecConnectId
+          year_or_designation: yearOrDesignation,
+          kec_connect_id: kecConnectId,
+          phone: (pendingMeta && pendingMeta.phone) || null,
+          target_exam_or_expertise: (pendingMeta && pendingMeta.target_exam_or_expertise) || null
         };
 
         await sb.from("profiles").upsert([newProfile]);
